@@ -23,6 +23,16 @@
 
 ---
 
+## Live Report Showcase / 旗舰研报实机渲染预览
+
+> **One command (`JSON -> HTML`), zero external CDNs, publication-grade desktop & mobile visual report** — below is a real rendered preview from [`examples/spcx-fundamental-report-sample.html`](examples/spcx-fundamental-report-sample.html) (see [all 3 full-section previews below](#example-report-preview--示例研报预览)):
+
+![Flagship Report Cover & 5-Band CBOE Options OI Walls](docs/screenshots/01-hero-oi-walls.png)
+
+*金融期刊刊头决策仪 × 5 档价格区位 × CBOE 全周期期权 OI 铁墙全景图 / Editorial Cover Verdict Panel & Dynamic 5-Band Price Zones × CBOE Options OI Walls*
+
+---
+
 ## Why This Skill? / 为什么选择这套方案？（核心优势）
 
 相比“直接让大模型凭训练记忆写分析”或“动辄数千美元/年的传统机构付费终端”，本方案具有 5 大结构性优势：
@@ -109,8 +119,17 @@ Use the us-stock-research skill to run a full 4-layer fundamental, SEC forensic,
 
 ### Example Report Preview / 示例研报预览
 
-直接用任意浏览器打开 [`examples/spcx-fundamental-report-sample.html`](examples/spcx-fundamental-report-sample.html) 即可体验完整成品效果（零构建步骤、零外部资源）。  
-该示例由 `render_report_html.py` 直接基于脱敏样本 [`skills/us-stock-research/assets/sample_spcx_data.json`](skills/us-stock-research/assets/sample_spcx_data.json) 实时渲染生成。
+下载后用任意浏览器打开 [`examples/spcx-fundamental-report-sample.html`](examples/spcx-fundamental-report-sample.html) 即可体验完整交互成品（零构建步骤、零外部 CDN、悬停 Tooltip、一键打印导出 PDF）。  
+以下 3 张实机高清截图均由 `render_report_html.py` 基于脱敏样本 [`skills/us-stock-research/assets/sample_spcx_data.json`](skills/us-stock-research/assets/sample_spcx_data.json) 实时渲染后在 `1440px` 桌面视口截取：
+
+#### 1. 封面决策仪 × 5 档价格区位 × CBOE 期权 OI 铁墙全景 / Executive Cover & 5-Band CBOE OI Walls
+![Cover & 5-Band CBOE Options OI Walls](docs/screenshots/01-hero-oi-walls.png)
+
+#### 2. 季度营收与毛利率曲线 × OCF/CapEx/FCF 剪刀差 × 业务分部与 3×2 财务质量 / Revenue, Cash-Flow Scissors, Segments & Quality Grid
+![Quarterly Revenue, Gross Margin, Cash-Flow Scissors & Segment Breakdown](docs/screenshots/02-financials-cashflow.png)
+
+#### 3. SEC 一手原文审计红黑榜 × 卖方目标价刻度与评级 × 13F 前十大机构持仓 / SEC Forensic Audit, Street Consensus & 13F Top 10
+![SEC Forensic Audit, Wall Street Consensus Scale & Q3 13F Top 10 Holders](docs/screenshots/03-sec-consensus-13f.png)
 
 ---
 
@@ -121,6 +140,11 @@ us-stock-research-skill/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── docs/
+│   └── screenshots/
+│       ├── 01-hero-oi-walls.png             # Preview 1: Cover hero & 5-band CBOE OI walls
+│       ├── 02-financials-cashflow.png       # Preview 2: Revenue/GM, OCF/CapEx/FCF, segments & quality grid
+│       └── 03-sec-consensus-13f.png         # Preview 3: SEC audit cards, consensus scale, brokers & 13F top 10
 ├── skills/
 │   └── us-stock-research/
 │       ├── SKILL.md                         # Standard Agent Skill entry point
