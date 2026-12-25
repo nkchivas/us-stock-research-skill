@@ -1,7 +1,7 @@
 # US Stock Research Skill (`us-stock-research`)
 
-> **Institutional-Grade US Equity Fundamental Research Methodology × 8 Free Public Data Sources (Zero API Keys) × Flagship Single-File HTML Report Generator**  
-> **美股机构级四层投研方法论 × 8 大权威免费公开数据源（零 API Key） × 单文件大画幅金融期刊 HTML 研报生成器**
+> **Institutional-Grade US Equity Fundamental Research Methodology × 11 Free Public Data Sources (Zero API Keys) × Flagship Single-File HTML Report Generator**  
+> **美股机构级四层投研方法论 × 11 大权威免费公开数据源（零 API Key） × 单文件大画幅金融期刊 HTML 研报生成器**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
@@ -29,23 +29,23 @@
 
 | 对比维度 | 传统纯提示词 AI 研报 | 传统机构付费终端 | **本方案 (`us-stock-research`)** |
 | :--- | :--- | :--- | :--- |
-| **数据真实性** | 易产生财报数字幻觉、数据陈旧 | 极高，但封闭难以直接喂给 Agent | **先实采、后分析**：4 脚本并发拉取 8 大权威公开源，每个数字标注采样日与出处 |
+| **数据真实性** | 易产生财报数字幻觉、数据陈旧 | 极高，但封闭难以直接喂给 Agent | **先实采、后分析**：5 脚本并发拉取 11 大权威公开源，每个数字标注采样日与出处 |
 | **使用成本与门槛** | 低，但质量不稳定 | 昂贵（`$2,000–$24,000+/年`） | **完全免费、零 API Key、零第三方依赖**（纯 Python 3.10+ 标准库，clone 即跑） |
 | **排雷穿透深度** | 只看新闻摘要与表层 PE | 需人工翻阅几十页 PDF | **直穿 SEC EDGAR 原文**：Form 4 XML 精准识别 `G` 捐赠/`F` 缴税/`S` 抛售，自动定位 10-Q 六大高危附注 |
-| **多维决策闭环** | 观点空泛，缺少价位与止损 | 偏重数据陈列，缺少行动框架 | **基本面 × 期权 OI 铁墙 × 宏观水龙头 × 13F/卖方共识**，合成 5 档价格带与盈亏比决策卡 |
+| **多维决策闭环** | 观点空泛，缺少价位与止损 | 偏重数据陈列，缺少行动框架 | **基本面 × 期权 OI 铁墙 × 宏观水龙头 × 13F/共识 × 双语/Reddit 舆论**，合成 5 档价格带与盈亏比决策卡 |
 | **交付与展示体验** | 冗长纯文本，手机端难以扫读 | 截图拼凑，格式不统一 | **一键生成大画幅金融期刊单文件 HTML**：4 张动态原生 SVG、零外部 CDN、桌面/手机双端适配、一键存 PDF |
 
 ### 四层机构级投研闭环（Four-Layer Framework）
 1. **第一层 · 硬基本面与 SEC 原文审计**：完整三表、含短期投资双口径净负债、OCF/CapEx/FCF 剪刀差、ROIC/ROCE、SBC 稀释与回购/增发、同业估值对比，并用 SEC 10-Q/10-K 六大核心附注与 8-K 做穿透式排雷（分部、大客户集中度、商誉并购、隐藏 SBC、表外租债、诉讼监管）。
 2. **第二层 · 真金白银仓位与市场定价**：Form 4 原文 XML 交易代码分类（防把慈善捐赠误判为抛售）、卖方一致目标价与大行近期评级、13F 前十大机构持仓、FRED 利率与高收益债信用利差、CFTC 每周期货持仓（资管 vs 杠杆对冲基金）、CBOE 个股期权链 OI 铁墙与 IV30。
-3. **第三层 · 海内外舆论温度与背离过滤**：强制搜集反方/批判性论据，识别市场 FOMO 拥挤区与被主流忽视的财报附注预期差。
+3. **第三层 · 海内外舆论温度与背离过滤**：通过 `fetch_news_sentiment.py` 零配置拉取中英双语新闻、英文反方/空头排雷报道与 Reddit/StockTwits 海外散户热度，并配合通用三档搜索手册识别市场 FOMO 拥挤区与被主流忽视的财报附注预期差。
 4. **第四层 · 可执行价格区位与风控决策**：将估值锚、技术位与 CBOE 期权 OI 墙合成为 **5 档价格区位地图**，给出明确评级（`适合分批建仓 / 观望等回调 / 逢高减仓 / 回避`）、分批建仓价位、止损线、盈亏比（R:R）以及财报与基本面证伪红线。
 
 ---
 
-## Data Sources Architecture / 8 大权威公开数据源全景说明
+## Data Sources Architecture / 11 大权威公开数据源全景说明
 
-本方案采用**“1 个核心基本面主源 + 7 个权威交叉印证源”**的分布式只读架构，全部数据源均免费、免 Key、独立容错降级：
+本方案采用**“1 个核心基本面主源 + 10 个权威交叉印证与舆论源”**的分布式只读架构，全部数据源均免费、免 Key、独立容错降级：
 
 | 数据源 | 官方网站 | 对应脚本 | 采集核心数据维度 | 更新频率 | 口径说明与局限性 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -55,10 +55,44 @@
 | **FRED** *(美联储宏观源)* | [fred.stlouisfed.org](https://fred.stlouisfed.org) | `fetch_market_sentiment.py` | 圣路易斯联储官方宏观流动性序列：10Y 美债收益率（`DGS10`）、10Y-2Y 利差（`T10Y2Y`）、高收益债 OAS 信用利差（`BAMLH0A0HYM2`）、VIX 收盘（`VIXCLS`）、芝加哥联储金融条件指数（`NFCI`） | 日频（T+1）/ 周频 | 官方数据通常滞后 1 个交易日，用于判断宏观估值水龙头与信用风险 |
 | **CFTC** *(机构期货源)* | [cftc.gov](https://www.cftc.gov) | `fetch_market_sentiment.py` | 官方金融期货交易商持仓报告（TFF COT）：E-Mini S&P 500 与 Nasdaq 100 资管机构（Asset Manager）及杠杆基金（Leveraged Funds）多空净持仓与周变动 | 周频（周五公布截至周二持仓） | 官方免费替代自 2026 年起转为付费的 NAAIM 暴露指数，存在 3 天报告滞后 |
 | **CNN Fear & Greed** *(情绪温度计)* | [edition.cnn.com/markets/fear-and-greed](https://edition.cnn.com/markets/fear-and-greed) | `fetch_market_sentiment.py` | 美股恐贪综合评分与 7 大细分因子（市场动量、股价强度、宽度、期权贪婪、避险需求、垃圾债需求、波动率）及 1D/1W/1M/1Y 历史对比 | 盘中准实时 | 反映市场整体情绪温度与极端拥挤信号，不代表个股基本面 |
-| **Yahoo Finance** *(共识与 13F 主源)* | [finance.yahoo.com](https://finance.yahoo.com) | `fetch_consensus_holdings.py` | 华尔街卖方分析师覆盖人数、目标价均值/中位数/最高/最低、近 4 月评级趋势、近期大行评级与目标价动态、**13F 前十大机构与前五大基金持仓明细** | 目标价日频；13F 季度（T+45 滞后） | 13F 不含空头及季中调仓；对双层股权公司（A/B 股），机构持股占比分母口径须结合 10-Q 总股本核验 |
+| **Yahoo Finance** *(共识、13F 与资讯)* | [finance.yahoo.com](https://finance.yahoo.com) | `fetch_consensus_holdings.py`<br>`fetch_news_sentiment.py` | 华尔街卖方分析师覆盖人数、目标价均值/中位数/最高/最低、近 4 月评级趋势、近期大行评级动态、**13F 前十大机构与前五大基金持仓明细**，以及英文财经直达资讯（Search JSON + Headline RSS） | 资讯/目标价日频；13F 季度（T+45 滞后） | 13F 不含空头及季中调仓；对双层股权公司（A/B 股），机构持股占比分母口径须结合 10-Q 总股本核验 |
 | **StockAnalysis & Finviz** *(交叉核验备源)* | [stockanalysis.com](https://stockanalysis.com)<br>[finviz.com](https://finviz.com) | `fetch_consensus_holdings.py` | 卖方目标价均值/中位数/区间交叉校验（自动对比 Yahoo 防止单源偏差）+ 机构持股占比与卖空比例（Short Float）辅助校验，并在主源受限时自动容灾降级 | 日频 | 公开网页结构化解析备源，用于增强稳健性（已主动规避存在 Akamai 拦截的 `api.nasdaq.com`） |
+| **Google News RSS** *(中英双语 + 反方排雷)* | [news.google.com](https://news.google.com) | `fetch_news_sentiment.py` | 并发抓取三路财经新闻：① 英文主流媒体综合（`en-US`）；② **英文反方/空头/诉讼/降级/估值风险专项**（自动拼接风险词并打标签）；③ 中文财经舆论（`zh-CN` 主源 + `zh-TW` 自动补充） | 实时滚动 | 链接为 Google News 跳转页，用于快速扫读媒体共识与反方线索，具体财务数字须以 SEC 原文为准 |
+| **Reddit & ApeWisdom** *(海外社区热度)* | [reddit.com](https://www.reddit.com)<br>[apewisdom.io](https://apewisdom.io) | `fetch_news_sentiment.py` | 双通道覆盖海外散户社区：① 尝试直连 `r/stocks+investing+wallstreetbets+SecurityAnalysis` 检索热帖与赞评数；② **ApeWisdom** 公开 API 量化抓取 Reddit 全站美股讨论排名、24h 提及数、点赞数及 24h 增幅 | 直连实时；ApeWisdom 小时级滚动 | Reddit 免登录接口在云主机/代理 IP 下可能返回 `403/429`，脚本不崩溃且自动保留 ApeWisdom 热度量化 + 提示宿主 Agent 用 `WebSearch` 补抓原帖 |
+| **StockTwits** *(散户实时多空比)* | [stocktwits.com](https://stocktwits.com) | `fetch_news_sentiment.py` | 个股公开讨论流：关注人数（Watchlist）与最新 30 条样本中显式标注 `Bullish` / `Bearish` 的实时散户多空比及精选短评 | 实时滚动 | 反映美股短线散户情绪温度计，极值看多（如 `>80%`）可作为防追高反向参考 |
 
 > **透明边界提示**：逐月 EPS 一致预期历史修正曲线、分业务/分地区结构化 CSV、以及财报电话会完整逐字稿目前暂无稳定免 Key 官方免费接口；本 Skill 明确禁止模型编造上述缺失数据，要求通过 SEC 10-Q/8-K 原文与公开财报纪要交叉补齐。
+
+---
+
+## How to Run Sentiment Search / 脱离特定环境如何指挥 AI 做舆论搜索
+
+本 Skill **不依赖任何特定私有机型、付费社交 API 或专属插件**。任何人在安装本 Skill 后，都可以按以下 **「三档渐进式舆论检索路径」** 在 Claude Code、Codex、Cursor、Antigravity 或 Cindy 中直接指挥 AI 完成第 3 层海内外舆论分析：
+
+1. **档位 1 · 零配置脚本基线（开箱即跑，无需联网插件）**：  
+   直接运行 `python scripts/fetch_news_sentiment.py TICKER --company "Company" --cn-name "中文名" --days 30 --limit 8`，一次性拉齐 Google News 英文综合、英文反方/空头排雷、中文财经媒体、Yahoo Finance News、Reddit 热度/热帖与 StockTwits 散户多空比。
+2. **档位 2 · 宿主 Agent 自带联网搜索扩展（推荐补强）**：  
+   如果宿主 Agent 自带 `WebSearch` 或浏览器工具（如 Claude Code / Cursor / Codex / Cindy），让 AI 按 [references/research-framework.md](skills/us-stock-research/references/research-framework.md) 中的 4 组标准检索词（英文多头、英文空头/诉讼/降级、中文财经社区、`site:reddit.com` 原帖）做二次扩展，尤其适合在 Reddit 直连因 IP 限流降级时补读热帖原文。
+3. **档位 3 · 可选 X (Twitter) 实时社交插件**：  
+   如果你的 Agent 环境恰好安装了 X/Twitter 搜索插件，可额外采样实时 FinTwit 多空观点并保留原帖 URL；未安装时跳过即可，完全不影响报告完整度。
+
+### 可直接复制发给 AI 的指挥模板（Copy-Paste Prompts）
+
+**中文指令示例（发给 Claude Code / Codex / Cursor / Cindy）：**
+```text
+请使用 us-stock-research skill 对 NVIDIA ($NVDA) 做一次完整四层机构级投研，并输出旗舰 HTML 研报：
+1. 并行运行 skills/us-stock-research/scripts/ 下的 5 个免 Key 脚本（其中舆论脚本传 --company "Nvidia" --cn-name "英伟达"）；
+2. 第 3 层舆论分析除了汇总 fetch_news_sentiment.py 的中英双语新闻、反方排雷、Reddit 热度与 StockTwits 多空比外，请再用你自带的 WebSearch 补充检索英文空头/降级/估值风险观点、中文社区讨论以及 site:reddit.com/r/stocks 近期热帖；
+3. 严禁编造任何未查到的数字，把新闻/社区舆论与 SEC 10-Q/8-K 附注交叉对照，指出市场忽视的预期差，最后调用 render_report_html.py 生成单文件 HTML 报告。
+```
+
+**English Prompt Example (for Claude Code / Codex / Cursor / OpenClaw):**
+```text
+Use the us-stock-research skill to run a full 4-layer fundamental, SEC forensic, positioning, and sentiment analysis on NVIDIA ($NVDA) and render a standalone HTML report:
+1. Run all 5 zero-key Python scripts in skills/us-stock-research/scripts/ in parallel (pass --company "Nvidia" --cn-name "英伟达" to fetch_news_sentiment.py).
+2. For Layer 3 sentiment, combine fetch_news_sentiment.py outputs (Google News EN/Bear/ZH, Yahoo Finance News, Reddit/ApeWisdom buzz, StockTwits) with your built-in WebSearch using English bull, English bear/downgrade/lawsuit, Chinese financial media, and site:reddit.com queries.
+3. Never fabricate missing figures; cross-check retail narratives against SEC 10-Q/8-K footnotes, highlight overlooked risks, and render the final HTML via render_report_html.py.
+```
 
 ---
 
@@ -97,10 +131,11 @@ us-stock-research-skill/
 │       │   ├── fetch_consensus_holdings.py  # Yahoo/StockAnalysis/Finviz: sell-side targets, ratings & 13F top holders
 │       │   ├── fetch_sec_filings.py         # SEC EDGAR: Form 4 XML, 8-K & 10-Q/10-K 6-theme note extraction
 │       │   ├── fetch_market_sentiment.py    # FRED, CFTC COT, CNN Fear & Greed, CBOE options OI walls & IV30
+│       │   ├── fetch_news_sentiment.py      # Google News (EN/Bear/ZH), Yahoo News, Reddit/ApeWisdom & StockTwits
 │       │   └── render_report_html.py        # JSON -> standalone flagship financial journal HTML report
 │       ├── references/
-│       │   ├── research-framework.md        # Complete 4-layer research framework & Markdown template
-│       │   ├── data-sources.md              # Public data sources manual, update cadences & boundaries
+│       │   ├── research-framework.md        # Complete 4-layer research framework, Layer 3 search guide & template
+│       │   ├── data-sources.md              # 5-script public data sources manual, update cadences & boundaries
 │       │   └── html-schema.md               # Full JSON schema for render_report_html.py
 │       └── assets/
 │           └── sample_spcx_data.json        # Sanitized pure-fundamental SPCX sample payload
@@ -152,20 +187,23 @@ python scripts/fetch_sec_filings.py NVDA --form4-limit 8 --8k-limit 6
 # 4. FRED / CFTC / CNN / CBOE: Macro rates/credit + COT + options chain OI walls
 python scripts/fetch_market_sentiment.py NVDA
 
-# 5. Watchlist batch earnings & ex-dividend calendar screening (powered by Backpack)
+# 5. Google News (EN/Bear/ZH) + Yahoo News + Reddit/ApeWisdom + StockTwits sentiment
+python scripts/fetch_news_sentiment.py NVDA --company "Nvidia" --cn-name "英伟达" --days 30 --limit 8
+
+# 6. Watchlist batch earnings & ex-dividend calendar screening (powered by Backpack)
 python scripts/fetch_backpack_stock.py --calendar-days 30 --tickers NVDA,GOOGL,META,AMZN,MSFT
 
-# 6. Render a flagship single-file HTML research report from structured JSON
+# 7. Render a flagship single-file HTML research report from structured JSON
 python scripts/render_report_html.py assets/sample_spcx_data.json -o ../../examples/spcx-fundamental-report-sample.html --validate
 ```
 
-All four data scripts support `--json` for structured machine consumption.
+All five data scripts support `--json` for structured machine consumption.
 
 ---
 
 ## Disclaimer / 免责声明
 
-This repository and all generated reports are strictly for **independent investment research and educational methodology sharing**. Nothing herein constitutes investment advice, a solicitation to buy or sell any security, or automated trading instructions. All public market and regulatory data carry inherent reporting delays (e.g., 13F T+45 lag, CFTC weekly lag, CBOE 15-min delayed quotes); always verify material figures directly against official SEC filings before making financial decisions.  
+This repository and all generated reports are strictly for **independent investment research and educational methodology sharing**. Nothing herein constitutes investment advice, a solicitation to buy or sell any security, or automated trading instructions. All public market, community, and regulatory data carry inherent reporting delays (e.g., 13F T+45 lag, CFTC weekly lag, CBOE 15-min delayed quotes); always verify material figures directly against official SEC filings before making financial decisions.  
 *Disclosure: The Backpack Exchange link included in the acknowledgments section (`https://backpack.exchange/join/mpolaris`) is a referral link.*
 
 Licensed under the [MIT License](LICENSE).

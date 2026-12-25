@@ -1,6 +1,6 @@
-# 四件套免 Key 公开数据源手册（实测核验版）
+# 五件套免 Key 公开数据源手册（实测核验版）
 
-本仓库内置 4 个**零第三方依赖（纯 Python 3 标准库）、免 API Key、纯只读 GET** 的美股公开数据采集脚本，各子模块均内置独立容错降级机制，绝不编造缺失值。
+本仓库内置 5 个**零第三方依赖（纯 Python 3.10+ 标准库）、免 API Key、纯只读 GET** 的美股公开数据采集脚本，覆盖基本面三表、SEC 原文、卖方共识与 13F、宏观与期权链，以及中英双语新闻与海外社区舆论。各子模块均内置独立容错降级机制，绝不编造缺失值。
 
 ---
 
@@ -27,6 +27,10 @@ python scripts/fetch_sec_filings.py NVDA --filing 10-K --json
 # 4. 宏观利率/信用利差 (FRED) + CFTC 每周 COT + CNN 恐贪 + CBOE 期权链与 OI 墙
 python scripts/fetch_market_sentiment.py NVDA
 python scripts/fetch_market_sentiment.py NVDA --json
+
+# 5. 中英双语新闻、英文反方/空头排雷 + Reddit/StockTwits 海外社区舆论聚合
+python scripts/fetch_news_sentiment.py NVDA --company "Nvidia" --cn-name "英伟达" --days 30 --limit 8
+python scripts/fetch_news_sentiment.py SPCX --company "SpaceX" --cn-name "SpaceX" --json
 ```
 
 ---
@@ -41,7 +45,7 @@ python scripts/fetch_market_sentiment.py NVDA --json
 | **外部美股历史 K 线** | `GET /api/v1/klines?symbol={TICKER}.US_USDC&interval=1d&startTime=...&source=External` | 日频 | 传 `source=External` 获取全美股外部市场 OHLCV（用于重算 MA10/20/50/100、HV、ATR，建议剔除零成交量休市日） |
 | **公司档案、快照、估值与同业** | `GET /wapi/v1/stocks/snapshots`、`/{TICKER}/profile`、`/{TICKER}/stats`、`/{TICKER}/related` | 准实时 / 日频 | `/wapi/v1/stocks/*` 属官网前端公开接口，非正式 Exchange API 文档接口，脚本已做独立容错降级 |
 | **完整财务三表与质量指标** | `incomeStatement`、`balanceSheetStatement`、`cashFlowStatement`、`keyMetricsTtm`、`ratiosTtm`、`earningsForecast` | 季频 / 年频 | **双口径净负债提示**：财报 `netDebt` 通常仅扣现金及等价物，不含短期投资；脚本并列输出 `cashAndShortTermInvestments` 与广义净负债 |
-| **内部人统计、SEC 链接与日历** | `insider/statistics`、`secFilings`、`earningsCalendar`、`dividendsCalendar` | 事件驱动 / 日频 | 内部人详情须再用 `fetch_sec_filings.py` 核验 Form 4 原文 XML 交易代码 |
+| **内部人统计、SEC 链接、新闻与日历** | `insider/statistics`、`secFilings`、`news`、`earningsCalendar`、`dividendsCalendar` | 事件驱动 / 日频 | 内部人详情须再用 `fetch_sec_filings.py` 核验 Form 4 原文 XML 交易代码 |
 
 ### 2.2 `fetch_consensus_holdings.py` — 卖方目标价、评级与 13F 机构持仓
 
@@ -73,6 +77,17 @@ python scripts/fetch_market_sentiment.py NVDA --json
 | **CBOE 全市场 Put/Call** | Total / Index / Equity / ETP / VIX Daily Put-Call Ratio | 日频盘后 T+1（自动向前追溯最多 6 天） | 仅汇总全市场成交比，不区分主买与主卖 |
 | **CBOE 个股延迟期权链** | `quotes/{TICKER}.json` + `options/{TICKER}.json` | 标称 15 分钟延迟 / OI 日频 | **CDN 缓存滞后告警**：部分中等流动性标的的 `options/*.json` 在 CDN 可能滞后，脚本会自动比对报价时间戳并触发 `⚠️ 时效警告` |
 
+### 2.5 `fetch_news_sentiment.py` — 中英双语新闻、反方排雷与海外社区舆论
+
+| 渠道 | 公开接口路径与参数 | 更新频率 | 反爬容错与口径局限 |
+| :--- | :--- | :---: | :--- |
+| **Google News RSS（英文综合）** | `https://news.google.com/rss/search?q=(TICKER OR "Company") stock when:{days}d&hl=en-US&gl=US&ceid=US:en` | 实时滚动 | 免 Key、高稳定；链接为 Google News 跳转 URL；自动清洗 `META_TITLE_QUOTE` 噪声标题并按标题去重 |
+| **Google News RSS（英文反方/空头排雷）** | 同上接口，自动拼接 `(risk OR "bear case" OR downgrade OR lawsuit OR investigation OR valuation OR short)` | 实时滚动 | 专为第 3 层「强制找反方观点」设计，自动标注命中的风险词标签（如 `downgrade`、`lawsuit`、`valuation`） |
+| **Google News RSS（中文财经）** | 主源 `hl=zh-CN&gl=CN&ceid=CN:zh-Hans`，条数不足时自动补充 `hl=zh-TW&gl=TW&ceid=TW:zh-Hant` | 实时滚动 | 建议显式传入 `--cn-name`（如 `英伟达`、`特斯拉`、`苹果`）以显著提升中文媒体召回率 |
+| **Yahoo Finance News** | 主源 `query2/query1.finance.yahoo.com/v1/finance/search?q={TICKER}&newsCount=...`；备源 `feeds.finance.yahoo.com/rss/2.0/headline?s={TICKER}` | 实时滚动 | 双节点容灾 + RSS 自动补充；提供直达财经媒体原链接与精确 UTC 发布时间 |
+| **Reddit 海外投资社区（双通道）** | **通道 A（直连）**：`www.reddit.com/r/stocks+investing+wallstreetbets+SecurityAnalysis/search.json`（依次降级 `old.reddit.com` 与 `r/stocks/search.rss`）<br>**通道 B（热度聚合）**：`https://apewisdom.io/api/v1.0/filter/all-stocks/page/{1..3}` | 直连实时；ApeWisdom 小时级滚动（24h 窗口） | Reddit 公开免登录接口在部分云主机/代理 IP 下常返回 `HTTP 403/429`，脚本不崩溃且如实标注降级原因；同时通过 **ApeWisdom** 稳定提供 Reddit 全站美股热度排名、24h 提及数、点赞数及 24h 变动；如需帖子原文可由宿主 Agent 用 `WebSearch` 补搜 `site:reddit.com` |
+| **StockTwits 散户多空脉搏** | `https://api.stocktwits.com/api/2/streams/symbol/{TICKER}.json` | 实时滚动 | 返回 Watchlist 关注人数及最新 30 条帖子中显式标注 `Bullish` / `Bearish` 的散户多空比；部分冷门股或高频访问可能限流，已做独立降级 |
+
 ---
 
 ## 三、明确不可免费获取的数据边界（严禁编造）
@@ -80,3 +95,4 @@ python scripts/fetch_market_sentiment.py NVDA --json
 1. **NAAIM Exposure Index**：自 2026 年起已转为付费订阅制，不编造数值，使用 CFTC 官方 TFF 金融期货持仓替代观察机构拥挤度。
 2. **投行 CTA 实时触发点位、毫秒级期权扫单流（Sweeps）与暗池大单（Dark Pool Prints）**：属付费机构数据，仅可在有明确原始出处时引用。
 3. **财报电话会完整逐字稿（Earnings Call Transcripts）与逐月 EPS 一致预期修正时间序列**：无免费官方公开 API，需结合 8-K 新闻稿与外部公开纪要交叉核验。
+4. **社交媒体全量付费情绪流（X / Twitter 官方付费检索 API）**：不属于零 Key 脚本范围；用户若在宿主环境中安装了 X 插件或浏览器登录态，可作为第 3 档可选补充，未安装时完全不影响主流程运行。
