@@ -1,29 +1,82 @@
 # US Stock Research Skill (`us-stock-research`)
 
-> **Institutional-Grade US Equity Fundamental Research Methodology + Four Zero-API-Key Public Data Scripts + Standalone Flagship HTML Report Generator**  
-> **美股机构级四层投研方法论 × 四件套免 API Key 公开数据脚本 × 单文件大画幅金融期刊 HTML 研报生成器**
+> **Institutional-Grade US Equity Fundamental Research Methodology × 8 Free Public Data Sources (Zero API Keys) × Flagship Single-File HTML Report Generator**  
+> **美股机构级四层投研方法论 × 8 大权威免费公开数据源（零 API Key） × 单文件大画幅金融期刊 HTML 研报生成器**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-1F7A47.svg)](#zero-api-key-data-scripts)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-1F7A47.svg)](#zero-api-key-data-scripts--命令行快速实测)
+[![Powered by Backpack Data](https://img.shields.io/badge/Core%20Data-Backpack%20Exchange-0B2545.svg)](https://backpack.exchange/join/mpolaris)
 
 ---
 
-## Highlights / 核心亮点
+## Special Thanks & Core Data Partner / 核心数据源致谢 · Backpack Exchange
 
-- **Zero API Keys, Zero Third-Party Packages（零 API Key、零第三方依赖）**：全部 4 个数据脚本与 HTML 研报渲染器仅依赖 Python 标准库，开箱即用、纯只读公开 GET 请求，各源独立容错降级。
-- **Four-Layer Institutional Framework（四层投研闭环）**：
-  1. **硬基本面与 SEC 原文审计**：完整三表、双口径净负债（含短期投资）、OCF/CapEx/FCF 质量、ROIC、SBC/回购稀释、同业估值对比，外加 SEC 10-Q/10-K 六大核心附注与 8-K 扫描；
-  2. **真金白银仓位与一致预期**：Form 4 原文 XML 精准区分 `P/S/G/M/C/F/A` 与 `10b5-1`（避免把高管慈善捐赠误判为抛售）、卖方目标价与大行评级动态、13F 前十大机构持仓、FRED 利率/信用利差、CFTC 每周 COT 期货仓位、CBOE 个股期权链 OI 墙与 IV30；
-  3. **海内外舆论温度与背离过滤**：强制寻找反方/批判性观点，识别 FOMO 拥挤区与被市场忽视的财报附注预期差；
-  4. **结构化四件套决策卡**：基本面核心逻辑、1–3 个月催化与证伪红线、5 档价格带与分批建仓盈亏比测算、明确评级（`适合分批建仓 / 观望等回调 / 逢高减仓 / 回避`）。
-- **Flagship Single-File HTML Report Renderer（大画幅金融期刊 HTML 生成器）**：
-  - `1260px` 宽主容器、温润纸感底色 + 深墨蓝/黄铜金金融期刊视觉系统、零外部 CDN、顶部实时阅读进度条、ScrollSpy 目录、一键打印/另存 PDF、桌面（`1440px`）与手机（`390px`）双端适配；
-  - **4 张全动态原生 SVG 图表**（由 JSON 动态计算坐标与防碰撞排布，支持任意美股标的与缺省板块优雅降级）：
-    1. 5 档价格区位 × CBOE 期权 OI 铁墙图（含悬停 Tooltip）；
-    2. 季度营收增长 + 毛利率双轴曲线图（预期柱自带斜线与纯白圆角衬底）；
-    3. OCF / CapEx / FCF 现金流剪刀差图（同时兼容正 FCF 与负 FCF 标的）；
-    4. 卖方目标价共识刻度（极端高目标自动断轴）+ 机构评级分布条。
+> **本项目得以实现「零 API Key、零付费终端即可拉取完整美股财务三表与机构级指标」，最核心的基石来自 [Backpack Exchange](https://backpack.exchange/join/mpolaris) 免费开放的高质量美股数据接口。**
+>
+> 特别感谢 **Backpack** 为社区免费提供覆盖 6,000+ 只美股的实时参考价快照、外部历史 OHLCV K 线、华尔街财报一致预期与 Beat/Miss 历史、季/年完整三大财务报表（利润表 / 61 字段资产负债表 / 47 字段现金流量表）、60+ 深度比率与 ROIC/EV/SBC/CCC 机构级质量指标，以及全市场财报/除息日历——让个人投资者与开源 AI Agent 也能拥有媲美专业终端的数据底盘。
+>
+> 如果这套投研 Skill 对你有帮助，欢迎通过我的推荐链接注册体验 Backpack，支持开源维护：  
+> 👉 **[注册体验 Backpack Exchange → `https://backpack.exchange/join/mpolaris`](https://backpack.exchange/join/mpolaris)**
+>
+> *Special thanks to **[Backpack Exchange](https://backpack.exchange/join/mpolaris)** for freely providing comprehensive US equity fundamentals, 3 financial statements, consensus earnings forecasts, quality metrics, and market calendars without requiring paid API keys. If you find this skill useful, consider signing up via my referral link above.*
+
+---
+
+## Why This Skill? / 为什么选择这套方案？（核心优势）
+
+相比“直接让大模型凭训练记忆写分析”或“动辄数千美元/年的传统机构付费终端”，本方案具有 5 大结构性优势：
+
+| 对比维度 | 传统纯提示词 AI 研报 | 传统机构付费终端 | **本方案 (`us-stock-research`)** |
+| :--- | :--- | :--- | :--- |
+| **数据真实性** | 易产生财报数字幻觉、数据陈旧 | 极高，但封闭难以直接喂给 Agent | **先实采、后分析**：4 脚本并发拉取 8 大权威公开源，每个数字标注采样日与出处 |
+| **使用成本与门槛** | 低，但质量不稳定 | 昂贵（`$2,000–$24,000+/年`） | **完全免费、零 API Key、零第三方依赖**（纯 Python 3.10+ 标准库，clone 即跑） |
+| **排雷穿透深度** | 只看新闻摘要与表层 PE | 需人工翻阅几十页 PDF | **直穿 SEC EDGAR 原文**：Form 4 XML 精准识别 `G` 捐赠/`F` 缴税/`S` 抛售，自动定位 10-Q 六大高危附注 |
+| **多维决策闭环** | 观点空泛，缺少价位与止损 | 偏重数据陈列，缺少行动框架 | **基本面 × 期权 OI 铁墙 × 宏观水龙头 × 13F/卖方共识**，合成 5 档价格带与盈亏比决策卡 |
+| **交付与展示体验** | 冗长纯文本，手机端难以扫读 | 截图拼凑，格式不统一 | **一键生成大画幅金融期刊单文件 HTML**：4 张动态原生 SVG、零外部 CDN、桌面/手机双端适配、一键存 PDF |
+
+### 四层机构级投研闭环（Four-Layer Framework）
+1. **第一层 · 硬基本面与 SEC 原文审计**：完整三表、含短期投资双口径净负债、OCF/CapEx/FCF 剪刀差、ROIC/ROCE、SBC 稀释与回购/增发、同业估值对比，并用 SEC 10-Q/10-K 六大核心附注与 8-K 做穿透式排雷（分部、大客户集中度、商誉并购、隐藏 SBC、表外租债、诉讼监管）。
+2. **第二层 · 真金白银仓位与市场定价**：Form 4 原文 XML 交易代码分类（防把慈善捐赠误判为抛售）、卖方一致目标价与大行近期评级、13F 前十大机构持仓、FRED 利率与高收益债信用利差、CFTC 每周期货持仓（资管 vs 杠杆对冲基金）、CBOE 个股期权链 OI 铁墙与 IV30。
+3. **第三层 · 海内外舆论温度与背离过滤**：强制搜集反方/批判性论据，识别市场 FOMO 拥挤区与被主流忽视的财报附注预期差。
+4. **第四层 · 可执行价格区位与风控决策**：将估值锚、技术位与 CBOE 期权 OI 墙合成为 **5 档价格区位地图**，给出明确评级（`适合分批建仓 / 观望等回调 / 逢高减仓 / 回避`）、分批建仓价位、止损线、盈亏比（R:R）以及财报与基本面证伪红线。
+
+---
+
+## Data Sources Architecture / 8 大权威公开数据源全景说明
+
+本方案采用**“1 个核心基本面主源 + 7 个权威交叉印证源”**的分布式只读架构，全部数据源均免费、免 Key、独立容错降级：
+
+| 数据源 | 官方网站 | 对应脚本 | 采集核心数据维度 | 更新频率 | 口径说明与局限性 |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **⭐ Backpack Exchange** *(核心主源)* | [backpack.exchange](https://backpack.exchange/join/mpolaris)<br>([API Docs](https://docs.backpack.exchange)) | `fetch_backpack_stock.py` | 覆盖 6,000+ 美股：实时/盘前盘后/夜盘参考价快照、外部 OHLCV 历史 K 线、公司档案、核心估值、华尔街财报一致预期与历史 Beat/Miss、**季/年完整三大财务报表**（利润表 / 61 字段资产负债表 / 47 字段现金流量表）、**60+ 比率与 43+ 机构级质量指标**（ROIC/ROCE/EV 倍数/盈利质量/SBC/CCC）、同业对比、SEC 公告索引、全市场财报与除息日历 | 行情准实时；财报与三表随季报更新 | `/wapi/v1/stocks/*` 属官网公开前端接口（非正式鉴权 API），脚本已对全部子接口做独立降级；关键重仓财务数字由 SEC 原文交叉复核 |
+| **SEC EDGAR** *(法定权威源)* | [sec.gov/edgar](https://www.sec.gov/edgar) | `fetch_sec_filings.py` | 官方 CIK 映射、**Form 4 原始 XML 精准解析**（严格区分 `P` 公开买入 / `S` 公开卖出 / `G` 慈善捐赠 / `M` 行权 / `C` 转换 / `F` 缴税预扣 / `A` 授予及 `10b5-1` 计划与注脚）、近期 **8-K** 重大事件 Item 摘要、最新 **10-Q/10-K** 全部附注目次与 6 大高危主题自动摘录 | 法定实时披露（T+0 ~ T+2） | SEC 要求合规 `User-Agent` 并限制并发（脚本内置 `<=5.5 req/s` 限速与 429 重试）；附注摘要用于快速定位，重仓前请点击附带原文链接核验完整表格 |
+| **CBOE** *(期权定价源)* | [cboe.com](https://www.cboe.com) | `fetch_market_sentiment.py` | 全市场 / 股票 / 指数 / SPX / VIX 每日 Put-Call 比；**个股延迟期权链**、30 日隐含波动率 `IV30`、近月与全周期 Call / Put 未平仓量（OI）铁墙（用于定量定位强阻力与强支撑） | 15 分钟延迟 / 日频 | 免费公开接口非实时 L2 盘口；部分刚上市或极小盘冷门标的可能无期权链 |
+| **FRED** *(美联储宏观源)* | [fred.stlouisfed.org](https://fred.stlouisfed.org) | `fetch_market_sentiment.py` | 圣路易斯联储官方宏观流动性序列：10Y 美债收益率（`DGS10`）、10Y-2Y 利差（`T10Y2Y`）、高收益债 OAS 信用利差（`BAMLH0A0HYM2`）、VIX 收盘（`VIXCLS`）、芝加哥联储金融条件指数（`NFCI`） | 日频（T+1）/ 周频 | 官方数据通常滞后 1 个交易日，用于判断宏观估值水龙头与信用风险 |
+| **CFTC** *(机构期货源)* | [cftc.gov](https://www.cftc.gov) | `fetch_market_sentiment.py` | 官方金融期货交易商持仓报告（TFF COT）：E-Mini S&P 500 与 Nasdaq 100 资管机构（Asset Manager）及杠杆基金（Leveraged Funds）多空净持仓与周变动 | 周频（周五公布截至周二持仓） | 官方免费替代自 2026 年起转为付费的 NAAIM 暴露指数，存在 3 天报告滞后 |
+| **CNN Fear & Greed** *(情绪温度计)* | [edition.cnn.com/markets/fear-and-greed](https://edition.cnn.com/markets/fear-and-greed) | `fetch_market_sentiment.py` | 美股恐贪综合评分与 7 大细分因子（市场动量、股价强度、宽度、期权贪婪、避险需求、垃圾债需求、波动率）及 1D/1W/1M/1Y 历史对比 | 盘中准实时 | 反映市场整体情绪温度与极端拥挤信号，不代表个股基本面 |
+| **Yahoo Finance** *(共识与 13F 主源)* | [finance.yahoo.com](https://finance.yahoo.com) | `fetch_consensus_holdings.py` | 华尔街卖方分析师覆盖人数、目标价均值/中位数/最高/最低、近 4 月评级趋势、近期大行评级与目标价动态、**13F 前十大机构与前五大基金持仓明细** | 目标价日频；13F 季度（T+45 滞后） | 13F 不含空头及季中调仓；对双层股权公司（A/B 股），机构持股占比分母口径须结合 10-Q 总股本核验 |
+| **StockAnalysis & Finviz** *(交叉核验备源)* | [stockanalysis.com](https://stockanalysis.com)<br>[finviz.com](https://finviz.com) | `fetch_consensus_holdings.py` | 卖方目标价均值/中位数/区间交叉校验（自动对比 Yahoo 防止单源偏差）+ 机构持股占比与卖空比例（Short Float）辅助校验，并在主源受限时自动容灾降级 | 日频 | 公开网页结构化解析备源，用于增强稳健性（已主动规避存在 Akamai 拦截的 `api.nasdaq.com`） |
+
+> **透明边界提示**：逐月 EPS 一致预期历史修正曲线、分业务/分地区结构化 CSV、以及财报电话会完整逐字稿目前暂无稳定免 Key 官方免费接口；本 Skill 明确禁止模型编造上述缺失数据，要求通过 SEC 10-Q/8-K 原文与公开财报纪要交叉补齐。
+
+---
+
+## Flagship Single-File HTML Report / 大画幅金融期刊 HTML 报告特性
+
+`scripts/render_report_html.py` 将结构化研究 JSON 渲染为**单文件完全自包含（零外部 CDN、断网双击即开）**的高级金融期刊研报 HTML：
+
+- **视觉与阅读体验**：`1260px` 大画幅主容器、温润纸感底色 + 深墨蓝/黄铜金期刊刊头、`16px` 高清无衬线正文与 `tabular-nums` 等宽数字、顶部实时阅读进度条、随滚动高亮的 ScrollSpy 目录、一键打印 / 另存 PDF、桌面（`1440px`）与手机（`390px`）双视口零溢出适配；
+- **4 张全动态原生 SVG 图表**（1:1 全宽绘制、自动坐标缩放与文字防碰撞、支持任意美股标的与缺省板块优雅降级）：
+  1. **5 档价格区位 × CBOE 期权 OI 铁墙图**（含悬停 Tooltip）；
+  2. **季度营收跃升 + 毛利率双轴曲线图**（预期柱配斜纹与纯白圆角衬底）；
+  3. **OCF / CapEx / FCF 现金流剪刀差图**（同时兼容正 FCF 与负 FCF 公司）；
+  4. **卖方目标价共识刻度**（极端目标自动断轴）+ **评级分布条**。
+
+### Example Report Preview / 示例研报预览
+
+直接用任意浏览器打开 [`examples/spcx-fundamental-report-sample.html`](examples/spcx-fundamental-report-sample.html) 即可体验完整成品效果（零构建步骤、零外部资源）。  
+该示例由 `render_report_html.py` 直接基于脱敏样本 [`skills/us-stock-research/assets/sample_spcx_data.json`](skills/us-stock-research/assets/sample_spcx_data.json) 实时渲染生成。
 
 ---
 
@@ -40,10 +93,10 @@ us-stock-research-skill/
 │       ├── agents/
 │       │   └── openai.yaml                  # Agent UI metadata
 │       ├── scripts/
-│       │   ├── fetch_backpack_stock.py      # Quotes, klines, 3 statements, quality metrics, peers & event calendar
-│       │   ├── fetch_consensus_holdings.py  # Sell-side targets, ratings & 13F top holders (Yahoo/StockAnalysis/Finviz)
-│       │   ├── fetch_sec_filings.py         # SEC EDGAR Form 4 XML, 8-K & 10-Q/10-K 6-theme note extraction
-│       │   ├── fetch_market_sentiment.py    # FRED macro, CFTC COT, CNN Fear & Greed, CBOE options OI walls & IV30
+│       │   ├── fetch_backpack_stock.py      # Backpack: quotes, klines, 3 statements, quality metrics, peers & calendar
+│       │   ├── fetch_consensus_holdings.py  # Yahoo/StockAnalysis/Finviz: sell-side targets, ratings & 13F top holders
+│       │   ├── fetch_sec_filings.py         # SEC EDGAR: Form 4 XML, 8-K & 10-Q/10-K 6-theme note extraction
+│       │   ├── fetch_market_sentiment.py    # FRED, CFTC COT, CNN Fear & Greed, CBOE options OI walls & IV30
 │       │   └── render_report_html.py        # JSON -> standalone flagship financial journal HTML report
 │       ├── references/
 │       │   ├── research-framework.md        # Complete 4-layer research framework & Markdown template
@@ -59,7 +112,7 @@ us-stock-research-skill/
 
 ## Installation / 安装方式
 
-Compatible with standard Agent Skill runtimes (Cindy, Codex, Claude Code, OpenClaw, etc.):
+Compatible with standard Agent Skill runtimes (Cindy, Codex, Claude Code, Antigravity, Cursor, OpenClaw, etc.):
 
 ```bash
 # Clone locally
@@ -82,52 +135,37 @@ export SEC_USER_AGENT="MyResearchApp/1.0 (research@example.com)"
 
 ---
 
-## Zero-API-Key Data Scripts / 四件套公开数据源与 CLI 示例
-
-| Script | Free Public Data Sources | Key Outputs |
-| :--- | :--- | :--- |
-| `fetch_backpack_stock.py` | Backpack Exchange & Public Stock API | Snapshot, profile, external OHLCV klines, valuation, earnings forecast, full 3 financial statements, dual-basis net debt, ROIC/SBC/CCC, peers & watchlist earnings/dividend calendar |
-| `fetch_consensus_holdings.py` | Yahoo Finance `quoteSummary` + StockAnalysis + Finviz | Analyst mean/median/high/low targets, 4-month rating trend, recent Wall Street broker actions, 13F top-10 institutional holders & top-5 funds |
-| `fetch_sec_filings.py` | SEC EDGAR (`data.sec.gov` & `www.sec.gov`) | CIK lookup, Form 4 raw XML code breakdown (`P/S/G/M/C/F/A` + `10b5-1`), recent 8-K summaries, latest 10-Q/10-K 6-theme note extracts |
-| `fetch_market_sentiment.py` | FRED CSV, CFTC TFF COT, CNN Fear & Greed, CBOE Delayed Quotes/Options | 10Y Treasury, HY OAS, VIX, NFCI, Asset Manager & Leveraged Funds futures positioning, total/equity Put-Call, stock IV30 & Call/Put OI walls |
-
-### Quick CLI Usage / 命令行快速实测
+## Zero-API-Key Data Scripts / 命令行快速实测
 
 ```bash
 cd skills/us-stock-research
 
-# 1. Fundamentals, 90-day external klines, 3 statements & quality metrics
+# 1. Backpack: Fundamentals, 90-day external klines, 3 statements & quality metrics
 python scripts/fetch_backpack_stock.py NVDA --klines 90
 
-# 2. Sell-side consensus target prices & 13F top 10 institutions
+# 2. Yahoo / StockAnalysis / Finviz: Sell-side consensus target prices & 13F top 10 institutions
 python scripts/fetch_consensus_holdings.py NVDA
 
-# 3. SEC EDGAR Form 4 XML + 8-K + 10-Q/10-K 6-theme notes
+# 3. SEC EDGAR: Form 4 XML + 8-K + 10-Q/10-K 6-theme notes
 python scripts/fetch_sec_filings.py NVDA --form4-limit 8 --8k-limit 6
 
-# 4. Macro rates/credit + CFTC COT + CNN + CBOE options chain OI walls
+# 4. FRED / CFTC / CNN / CBOE: Macro rates/credit + COT + options chain OI walls
 python scripts/fetch_market_sentiment.py NVDA
 
-# 5. Watchlist batch earnings & ex-dividend calendar screening
+# 5. Watchlist batch earnings & ex-dividend calendar screening (powered by Backpack)
 python scripts/fetch_backpack_stock.py --calendar-days 30 --tickers NVDA,GOOGL,META,AMZN,MSFT
 
 # 6. Render a flagship single-file HTML research report from structured JSON
 python scripts/render_report_html.py assets/sample_spcx_data.json -o ../../examples/spcx-fundamental-report-sample.html --validate
 ```
 
-All data scripts also support `--json` for structured machine consumption.
-
----
-
-## Example Report Preview / 示例研报预览
-
-Open [`examples/spcx-fundamental-report-sample.html`](examples/spcx-fundamental-report-sample.html) directly in any browser (zero build step, zero external assets).  
-It is deterministically generated from [`skills/us-stock-research/assets/sample_spcx_data.json`](skills/us-stock-research/assets/sample_spcx_data.json) using `render_report_html.py`.
+All four data scripts support `--json` for structured machine consumption.
 
 ---
 
 ## Disclaimer / 免责声明
 
-This repository and all generated reports are strictly for **independent investment research and educational methodology sharing**. Nothing herein constitutes investment advice, a solicitation to buy or sell any security, or automated trading instructions. All public market and regulatory data carry inherent reporting delays (e.g., 13F T+45 lag, CFTC weekly lag, CBOE 15-min delayed quotes); always verify material figures directly against official SEC filings before making financial decisions.
+This repository and all generated reports are strictly for **independent investment research and educational methodology sharing**. Nothing herein constitutes investment advice, a solicitation to buy or sell any security, or automated trading instructions. All public market and regulatory data carry inherent reporting delays (e.g., 13F T+45 lag, CFTC weekly lag, CBOE 15-min delayed quotes); always verify material figures directly against official SEC filings before making financial decisions.  
+*Disclosure: The Backpack Exchange link included in the acknowledgments section (`https://backpack.exchange/join/mpolaris`) is a referral link.*
 
 Licensed under the [MIT License](LICENSE).
