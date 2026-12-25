@@ -174,11 +174,12 @@ us-stock-research-skill/
 Compatible with standard Agent Skill runtimes (Cindy, Codex, Claude Code, Antigravity, Cursor, OpenClaw, etc.):
 
 ```bash
-# Clone locally
-git clone <your-repo-url>
-cd us-stock-research-skill
+# Option A: One-command install via Skills CLI (Claude Code / Codex / Cursor / Antigravity)
+npx skills add polarisaspire/us-stock-research-skill
 
-# Option A: Copy or symlink into your Agent skills directory
+# Option B: Clone locally & copy/symlink into your Agent skills directory
+git clone https://github.com/polarisaspire/us-stock-research-skill.git
+cd us-stock-research-skill
 cp -r skills/us-stock-research ~/.agents/skills/us-stock-research
 # or for Claude Code:
 cp -r skills/us-stock-research ~/.claude/skills/us-stock-research
