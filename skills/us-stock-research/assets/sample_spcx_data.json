@@ -1,0 +1,626 @@
+{
+  "meta": {
+    "ticker": "SPCX",
+    "company_name": "SpaceX",
+    "exchange": "NASDAQ",
+    "cik": "0001181412",
+    "report_date": "2026-12-25",
+    "sector": "AEROSPACE & AI INFRASTRUCTURE",
+    "brand_monogram": "SX",
+    "currency": "$",
+    "current_price": 155.15,
+    "price_display": "$155.15",
+    "subtitle": "Space Exploration Technologies Corp. · 火箭发射 × 星链宽带 × 超级智能三引擎估值重估",
+    "chips": [
+      {"text": "NASDAQ: SPCX", "style": "navy"},
+      {"text": "IPO 2026-06-12 @ $135.00", "style": "brass"},
+      {"text": "深度基本面与价位决策", "style": "navy"}
+    ],
+    "price_meta": [
+      {"label": "12-24 收盘", "value": "$155.15"},
+      {"label": "近 1 月涨幅", "value": "+23.2%", "tone": "up"},
+      {"label": "52W 区间", "value": "$104.83 – $225.64"},
+      {"label": "Beta", "value": "5.21", "tone": "down"}
+    ],
+    "thesis": "**核心投资论点：**SpaceX 已完成向「发射 + 星链 + 垂直整合 AI 算力与应用（SI）」三引擎巨无霸的跃迁，Q3 营收同比飙升 **+161.4%** 并首次实现 GAAP 盈利。但在 **$155.15** 现价位置，股价 1 个月大涨 +23.2% 且紧贴全周期第一大 Call 压力墙 **$160（260.4k）**，叠加 10Y 美债突破 **5.02%** 与 **Cursor 并购 $23.38B 留任 SBC** 将在 Q4 首全季压制 GAAP EPS，现价追高盈亏比仅 {down:0.90 : 1}。机构策略宜静待回踩 **$130–$143 强支撑建仓带**分批布局（盈亏比跃升至 {up:3.2 : 1 – 4.9 : 1}）。"
+  },
+  "verdict": {
+    "rating": "观望等回调",
+    "rating_en": "WAIT FOR PULLBACK",
+    "rr_label": "现价追高盈亏比",
+    "rr_value": "0.90 : 1",
+    "rr_note": "安全边际偏薄",
+    "rr_tone": "down",
+    "points": [
+      {"tone": "green", "text": "**黄金建仓带：**回踩 **$138–$143**（MA20/50）与 **$130–$135**（IPO 发行价铁锚）分批介入，合成成本 **$136.50**。"},
+      {"tone": "amber", "text": "**核心催化剂：**紧盯 **2027-01-19 FY26 Q4 财报**（预期 $22.64B / EPS $0.39）与 1 月 Starship Flight 17 复飞进展。"},
+      {"tone": "red", "text": "**结构风控线：**连续 2 交易日有效跌破 **$124.50** 战术减半，失守 **$118.00** 触发硬止损。"}
+    ]
+  },
+  "kpis": [
+    {
+      "label": "总市值 / 估值锚",
+      "badge": "偏贵",
+      "badge_tone": "amber",
+      "value": "$2.10T",
+      "footnote": "Fwd P/E {num:37.62x} · FY27E EV/Rev {num:18.7x}"
+    },
+    {
+      "label": "广义净现金",
+      "badge": "充裕",
+      "badge_tone": "green",
+      "value": "+$51.01B",
+      "value_tone": "up",
+      "footnote": "含短投现金 {num:$89.86B} vs 总债 {num:$38.84B}"
+    },
+    {
+      "label": "卖方目标均值",
+      "badge": "40 家",
+      "badge_tone": "navy",
+      "value": "$254.10",
+      "footnote": "隐含空间 {up:+63.8%} · 中位 {num:$242.50}"
+    },
+    {
+      "label": "下次 Q4 财报",
+      "badge": "T+25d",
+      "badge_tone": "amber",
+      "value": "2027-01-19",
+      "footnote": "预期营收 {num:$22.64B} / EPS {num:$0.39}"
+    },
+    {
+      "label": "30d 箱体分位",
+      "badge": "高压",
+      "badge_tone": "red",
+      "value": "89.9%",
+      "value_tone": "down",
+      "footnote": "箱体 [$112.93, $159.90] · 距 $160 仅 {warn:+3.1%}"
+    }
+  ],
+  "price_ladder": {
+    "section_title": "5 档价格区位 × CBOE 全周期期权 OI 铁墙全景图",
+    "section_meta": "136 个真实交易日 K 线 + CBOE 全量 4,666 份合约 (2026-12-25 01:04 UTC)",
+    "current_price": 155.15,
+    "current_price_label": "现价 $155.15",
+    "current_price_badge": "30d 箱体 89.9% 高位",
+    "current_price_band_index": 2,
+    "high_52w": 225.64,
+    "high_52w_label": "$225.64 52W高",
+    "bands": [
+      {
+        "name": "⑤ 极热泡沫带",
+        "price_range": "$195 – $226+",
+        "min_price": 195,
+        "max_price": 235,
+        "val_anchor": "FY27E EV/Rev 23.6–27.4x ｜ P/E 47–55x",
+        "bullets": ["#2 Call 墙 $200 (244.6k) · 历史高 $225.64"],
+        "strategy": "策略：情绪透支区，大幅兑现落袋",
+        "tone": "red"
+      },
+      {
+        "name": "④ 强阻减仓带",
+        "price_range": "$168 – $188",
+        "min_price": 168,
+        "max_price": 194,
+        "val_anchor": "FY27E EV/Rev 20.3–22.8x ｜ P/E 41–46x",
+        "strategy": "策略：触及前高 $176.4，分批锁利",
+        "tone": "amber"
+      },
+      {
+        "name": "③ 中枢震荡带",
+        "price_range": "$145 – $162",
+        "min_price": 145,
+        "max_price": 167,
+        "val_anchor": "现价 $155.15 偏上沿 · 距 $160 仅 +3.1%",
+        "strategy": "策略：盈亏比失衡，不追高耐心观望",
+        "tone": "neutral"
+      },
+      {
+        "name": "② 强支撑建仓带",
+        "price_range": "$128 – $144 ★买点",
+        "min_price": 128,
+        "max_price": 144,
+        "val_anchor": "IPO $135 + MA20/50 汇聚 + 密集 Put 墙",
+        "strategy": "策略：高盈亏比首选区，分 2 批介入",
+        "tone": "green"
+      },
+      {
+        "name": "① 深跌黄金坑",
+        "price_range": "$105 – $122",
+        "min_price": 95,
+        "max_price": 127,
+        "val_anchor": "FY27E EV/Rev 12.5–14.6x ｜ P/E 26–30x",
+        "bullets": ["#1/#2 超级 Put 铁底 $100 / $120"],
+        "strategy": "策略：未证伪则动用第 3 批机动仓",
+        "tone": "deep_green"
+      }
+    ],
+    "oi_walls": [
+      {
+        "strike": 200,
+        "label": "$200",
+        "call_oi": 244600,
+        "call_tag": "#2",
+        "band_index": 0,
+        "highlight": "call_major",
+        "tip": "**$200 Call 压力墙（全周期 #2）**\n累计 Call OI：**244.6k** 张\n对应市值 $2.71T / Fwd P/E 48.5x，强阻兑现关口。"
+      },
+      {
+        "strike": 185,
+        "label": "$185",
+        "call_oi": 116300,
+        "call_tag": "强阻上沿",
+        "band_index": 1,
+        "tip": "**$185 Call 压力墙**\n全周期 Call OI：**116.3k**（01-22 财报周 #2 Call 墙 4.2k）"
+      },
+      {
+        "strike": 180,
+        "label": "$180 / $176",
+        "call_oi": 115000,
+        "call_tag": "前高 $176.4",
+        "band_index": 1,
+        "tip": "**$176.42 阶段前高 / $180 Call 墙**\n10-06 阶段高点 $176.42；$180 累计 Call OI **115.0k**"
+      },
+      {
+        "strike": 170,
+        "label": "$170",
+        "call_oi": 163800,
+        "call_tag": "#3",
+        "band_index": 1,
+        "tip": "**$170 Call 压力墙（全周期 #3）**\n累计 Call OI：**163.8k**；叠加 01-22 财报隐含上沿 $168.0"
+      },
+      {
+        "strike": 160,
+        "label": "$160 铁顶",
+        "call_oi": 260400,
+        "call_tag": "#1",
+        "band_index": 2,
+        "highlight": "call_major",
+        "tip": "**$160 全周期第一大 CALL 天花板（#1）**\n累计 Call OI **260.4k** 张！重合 12-23 高点 $159.90，距现价仅 +3.1%。"
+      },
+      {
+        "strike": 150,
+        "label": "$150 · MA10",
+        "put_oi": 147000,
+        "call_oi": 161300,
+        "band_index": 2,
+        "tip": "**$150 多空换手轴（MA10 $150.68）**\nPut OI **147.0k** vs Call OI **161.3k**"
+      },
+      {
+        "strike": 140,
+        "label": "$140 · MA20/50",
+        "put_oi": 140000,
+        "put_tag": "第1批",
+        "band_index": 3,
+        "tip": "**$140–$143 第一批建仓区（40%）**\nMA20 $143.35 / MA50 $141.58 / MA100 $144.15 三线汇聚 + $140 Put 墙 140.0k"
+      },
+      {
+        "strike": 135,
+        "label": "$135 · IPO价",
+        "put_oi": 170500,
+        "put_tag": "IPO铁锚",
+        "band_index": 3,
+        "highlight": "put_major",
+        "tip": "**$135 IPO 发行价铁锚 & 第 2 批核心（40%）**\n发行价 $135.00 + 全周期 Put OI **170.5k**（#4）"
+      },
+      {
+        "strike": 130,
+        "label": "$130",
+        "put_oi": 159000,
+        "put_tag": "强支底",
+        "band_index": 3,
+        "tip": "**$130 强支撑底沿**\n累计 Put OI **159.0k**（含 12-31 年末 $131/$130 护盘）"
+      },
+      {
+        "strike": 125,
+        "label": "$125 · 战术止损",
+        "put_oi": 159000,
+        "put_tag": "01-15 #1",
+        "band_index": 4,
+        "tip": "**$125 战术止损预警轴（$124.50）**\n01-15 月度最大 OpEx 第一大 Put 墙（45.2k），全周期 159.0k"
+      },
+      {
+        "strike": 120,
+        "label": "$120 · 硬止损$118",
+        "put_oi": 206400,
+        "put_tag": "#2铁底",
+        "band_index": 4,
+        "highlight": "iron",
+        "tip": "**$120 全周期 #2 超级 Put 铁底（硬止损 $118）**\n累计 Put OI 高达 **206.4k** 张！有效跌破 $118 强制清仓。"
+      },
+      {
+        "strike": 100,
+        "label": "$100 · 52W低$104.8",
+        "put_oi": 249100,
+        "put_tag": "#1",
+        "band_index": 4,
+        "highlight": "iron",
+        "tip": "**$100 全周期 #1 终极 Put 铁墙 & 52W 历史大底 $104.83**\n累计 Put OI **249.1k** 张（全链最大 Put 仓位）"
+      }
+    ],
+    "legend": [
+      {"color": "#14532D", "text": "Put OI 支撑墙（累计 2.83M 张）"},
+      {"color": "#991B1B", "text": "Call OI 压力墙（累计 3.12M 张）"},
+      {"color": "#142B4E", "text": "现价 $155.15（全链 P/C OI 0.91 · Vol 0.48 偏热）"}
+    ],
+    "footer_hint": "悬停任意柱体查看行权价详情",
+    "options_term_structure": {
+      "title": "关键期权到期日跨式隐含波动与波动率错配",
+      "subtitle": "IV30 = 37.63% vs 真实历史波动率 HV60 = 61.7%",
+      "straddle_col_header": "$155 跨式隐含波动",
+      "rows": [
+        {
+          "expiry": "2026-12-28",
+          "expiry_tag": "（周一）",
+          "atm_iv": "20.9%",
+          "straddle_move": "±$2.67 (±1.7%)",
+          "walls": "$160 (6.1k) / $140–$145 (21.1k)",
+          "meaning": "下周初 $157.5–$160 受压，$145 下方托底"
+        },
+        {
+          "expiry": "2026-12-31",
+          "expiry_tag": "（年末）",
+          "atm_iv": "31.1%",
+          "straddle_move": "±$5.36 (±3.5%)",
+          "walls": "$150–$160 / $131 (20.3k)",
+          "meaning": "年末钉住 $150–$160 窄箱体，极端防线 $131"
+        },
+        {
+          "expiry": "2027-01-15",
+          "expiry_tag": "（月度 OpEx）",
+          "atm_iv": "36.8%",
+          "straddle_move": "±$11.20 (±7.2%)",
+          "walls": "$200 (54.8k) / $125 (45.2k)",
+          "meaning": "全链最大流动性到期日（105 万张），机构 $125 锁底",
+          "highlight": true
+        },
+        {
+          "expiry": "2027-01-22",
+          "expiry_tag": "（Q4 财报周）",
+          "atm_iv": "37.0%",
+          "straddle_move": "±$13.00 (±8.4%)",
+          "straddle_tone": "warn",
+          "walls": "$160 / $185 ｜ $115 / $135",
+          "meaning": "市场定价财报波动 ±8.4%，显著低于真实波动率"
+        }
+      ]
+    },
+    "volatility_callout": "**波动率严重错配提示：**$SPCX 真实历史波动率 **HV20 = 41.5% / HV30 = 50.1% / HV60 = 61.7%**，Wilder ATR14 高达 **$7.01（日均波幅 4.52%）**；但节前期权市场仅定价 01-22 财报周波动 **±8.4%（[$142, $168]）**。叠加 **Beta 5.21**，实际 Q4 财报日双向跳空存在突破 **±12%–18%** 的尾部风险，严控追高与财报前重仓博弈。",
+    "volatility_callout_tone": "amber"
+  },
+  "entry_strategy": {
+    "title": "客观美股现货分批建仓框架与盈亏比测算（公开股票视角）",
+    "badge": "目标合成成本 $136.50 · 建议单票仓位上限 ≤ 12%–15%",
+    "badge_tone": "green",
+    "tranches": [
+      {
+        "label": "第一批 · 40%",
+        "price_range": "$138 – $143",
+        "note": "精准承接 **MA20 ($143.35) / MA50 ($141.58) / MA100 ($144.15)** 三线汇聚与 $140 Put 墙（参考均价 $140.50）。"
+      },
+      {
+        "label": "第二批 · 40%",
+        "price_range": "$130 – $135",
+        "note": "精准承接 **IPO 发行价铁锚 $135.00** 与 $135/$130 密集 Put 墙（参考均价 $132.50，FY27E P/E ~32.7x）。"
+      },
+      {
+        "label": "机动批 · 20%",
+        "price_range": "$118 – $125",
+        "style": "brass",
+        "note": "仅当宏观利率冲击或财报错杀砸向 **$120 全周期 #2 Put 铁底**且基本面未证伪时触发。"
+      }
+    ],
+    "rr_title": "盈亏比（R:R）对比 · 第一止盈目标 $175 / 第二目标 $195",
+    "rr_bars": [
+      {"label": "现价 $155.15 追高", "ratio": "0.90 : 1", "bar_pct": 18, "tone": "down", "color": "var(--red-mid)"},
+      {"label": "回调 $136.50 → $175", "ratio": "3.20 : 1", "bar_pct": 65, "tone": "up", "color": "var(--green-mid)"},
+      {"label": "回调 $136.50 → $195", "ratio": "4.90 : 1", "bar_pct": 96, "tone": "up", "color": "#14532D"}
+    ],
+    "risk_cells": [
+      {"label": "战术止损（减半）", "value": "$124.50 (-8.8%)", "tone": "down"},
+      {"label": "终极硬止损（清仓）", "value": "$118.00 (-13.6%)", "tone": "down"},
+      {"label": "第一止盈带 T1", "value": "$175.00 (+28.2%)", "tone": "up"},
+      {"label": "第二止盈带 T2", "value": "$195.00 (+42.9%)", "tone": "up"}
+    ]
+  },
+  "financials": {
+    "section_title": "三引擎商业拆解、季度营收爆发与 CapEx / FCF 剪刀差",
+    "section_meta": "来源：SEC FY2026 Q3 10-Q (Note 18) & 完整财务三表 · 单位：$B",
+    "revenue_unit": "$B",
+    "revenue_chart_title": "A. 季度营收爆发轨迹（$B）与毛利率爬坡曲线（%）",
+    "revenue_chart_sub": "FY26 Q3 营收 YoY +161.4% · QoQ +86.5% · 首次实现单季 GAAP 盈利",
+    "quarterly_revenue_margin": [
+      {
+        "period": "FY25 Q4",
+        "revenue": 4.96,
+        "gross_margin_pct": 46.8,
+        "eps_label": "净利 -$2.35B",
+        "tooltip": "**FY25 Q4 (12-31)**\n营收 $4.96B · 毛利率 46.8% · 净利 -$2.35B"
+      },
+      {
+        "period": "FY26 Q1",
+        "revenue": 4.69,
+        "gross_margin_pct": 49.1,
+        "eps_label": "EPS -$1.19",
+        "eps_tone": "down",
+        "tooltip": "**FY26 Q1 (03-31)**\n营收 $4.69B · 毛利率 49.1% · 净利 -$4.28B · EPS -$1.19"
+      },
+      {
+        "period": "FY26 Q2",
+        "revenue": 7.81,
+        "gross_margin_pct": 55.3,
+        "eps_label": "EPS -$0.09",
+        "eps_tone": "down",
+        "tooltip": "**FY26 Q2 (06-30 · IPO 季)**\n营收 $7.81B (+14.5% Beat) · 毛利率 55.3% · EPS -$0.09"
+      },
+      {
+        "period": "FY26 Q3",
+        "revenue": 14.58,
+        "gross_margin_pct": 62.4,
+        "eps_label": "EPS +$0.35 (转正)",
+        "eps_tone": "up",
+        "tooltip": "**FY26 Q3 (09-30 · 首次 GAAP 盈利)**\n营收 $14.58B (+12.8% Beat) · 毛利率 62.4%\n营业利润 +$2.79B · 净利 +$4.40B · EPS +$0.35 (+161% Beat)"
+      },
+      {
+        "period": "FY26 Q4E",
+        "revenue": 22.64,
+        "gross_margin_pct": null,
+        "is_estimate": true,
+        "estimate_badge_top": "Q4 共识",
+        "estimate_badge_sub": "EPS $0.39",
+        "eps_label": "2027-01-19 揭晓",
+        "eps_tone": "navy",
+        "tooltip": "**FY26 Q4E (2027-01-19 华尔街共识)**\n一致预期营收 $22.64B (QoQ +55.4%) · 稀释 EPS $0.39\n需警惕 Cursor 首全季留任 SBC 压制 GAAP EPS"
+      }
+    ],
+    "cashflow_unit": "$B",
+    "cashflow_chart_title": "B. 经营现金流（OCF）vs 资本开支（CapEx）与自由现金流（FCF）剪刀差（$B）",
+    "cashflow_chart_sub": "TTM CapEx -$55.03B · TTM FCF -$39.27B（重资产扩张峰值）",
+    "cashflow_chart_sub_tone": "down",
+    "cashflow_quarters": [
+      {"period": "FY25 Q4", "ocf": 2.67, "capex": -6.96, "fcf": -4.30},
+      {"period": "FY26 Q1", "ocf": 1.05, "capex": -10.11, "fcf": -9.06},
+      {"period": "FY26 Q2", "ocf": 2.42, "capex": -18.37, "fcf": -15.95, "tooltip": "**FY26 Q2（单季最大失血）**\nOCF +$2.42B ｜ CapEx -$18.37B ｜ FCF -$15.95B"},
+      {"period": "FY26 Q3", "ocf": 9.63, "capex": -19.59, "fcf": -9.96, "highlight": true, "tooltip": "**FY26 Q3（OCF 暴增但 CapEx 仍高达 $19.59B）**\nOCF +$9.63B (OCF/NI 2.19x) ｜ CapEx -$19.59B (SI 占 83.9%) ｜ FCF -$9.96B"}
+    ],
+    "segments": {
+      "title": "C. Q3 2026 三大业务分部营收占比与盈利拆解",
+      "subtitle": "合并总营收 $14.58B · 合并营业利润 +$2.79B (OPM 19.1%)",
+      "items": [
+        {
+          "name": "SI 超级智能",
+          "short_name": "SI 超级智能",
+          "share_pct": 51.9,
+          "revenue": "$7.56B",
+          "badge": "YoY +829.9%",
+          "badge_tone": "navy",
+          "color": "#142B4E",
+          "detail": "营业利润 {up:+$431M（OPM 5.7%，首次转正）}；但单季吃掉全公司 {down:83.9% CapEx（$16.44B）}。铭牌算力 1.7 GW，Cursor 并表 47 天贡献 $608M。"
+        },
+        {
+          "name": "Starlink + Starshield",
+          "short_name": "Starlink",
+          "share_pct": 36.0,
+          "revenue": "$5.25B",
+          "badge": "绝对现金牛",
+          "badge_tone": "green",
+          "color": "#1F7A47",
+          "card_tone": "green",
+          "detail": "营业利润 {up:+$2.37B（OPM 高达 45.1%）}，仅消耗 7.9% CapEx。消费者订户 **1,360 万（+88.9%）**，海外下沉致 ARPU 降至 $69/月（-16.9%）。"
+        },
+        {
+          "name": "Space 发射与星舰",
+          "short_name": "Space",
+          "share_pct": 12.1,
+          "revenue": "$1.77B",
+          "badge": "高研发投入期",
+          "badge_tone": "amber",
+          "color": "#8F6A20",
+          "card_tone": "brass",
+          "detail": "营业利润 **-$7M（OPM -0.4%）**，承压于单季 $1.23B 星舰研发费用。Q3 猎鹰发射 33 次 + 星舰 2 次，入轨总质量达 **476 吨**。"
+        }
+      ]
+    },
+    "quality_kpis": {
+      "title": "D. 资产负债质量、订单可见度与资本效率（3×2 核心指标）",
+      "subtitle": "总股本 135.81 亿股 · TTM CapEx / 营收 171.8% · 零分红",
+      "items": [
+        {"label": "总积压订单 Backlog", "value": "$62.96B", "desc": "其中 67%（约 $42.2B）预计未来 12 个月确认营收"},
+        {"label": "预收递延收入", "value": "$17.52B", "desc": "较 2025 年底暴增 +44.6%，客户预付现金充沛"},
+        {"label": "现金周转周期 CCC", "value": "-218.6 天", "tone": "up", "desc": "应付账期 DPO 长达 349 天，上下游免费资金托底"},
+        {"label": "Q3 盈利质量 OCF / NI", "value": "2.19x", "tone": "up", "desc": "含 $3.64B 高折旧摊销 + $2.36B 单季股权激励"},
+        {"label": "商誉账面余额", "value": "$48.42B", "tone": "down", "desc": "占总资产 19.1%，Cursor 收购单季新增 +$36.65B"},
+        {"label": "2027 预计总债 + 租债", "value": "~$82.4B", "tone": "down", "desc": "Apollo $51.3B 融资租赁落地后，表内负债将翻倍"}
+      ]
+    },
+    "peers": {
+      "title": "E. 科技巨头同业估值与毛利率横向对比",
+      "subtitle": "采样：2026-12-25 · Forward P/E 与 TTM 毛利率口径",
+      "rows": [
+        {"name": "$SPCX (SpaceX)", "market_cap": "$2.10T", "forward_pe": "37.62x", "pe_tone": "warn", "gross_margin": "56.74%", "note": "增速最快（Q3 +161%），但 FCF 为负、CapEx 极重、单一客户占 34.5%", "is_target": true},
+        {"name": "NVDA (英伟达)", "market_cap": "$3.38T", "forward_pe": "8.56x", "pe_tone": "up", "gross_margin": "74.92%", "note": "AI 算力卖水总龙头，盈利与自由现金流兑现度极高，估值较 SPCX 低 77%"},
+        {"name": "GOOGL (谷歌)", "market_cap": "$3.59T", "forward_pe": "19.49x", "gross_margin": "60.86%", "note": "搜索现金牛 + 自研 TPU + 云与 AI 全栈，估值仅约为 SPCX 一半"},
+        {"name": "META (Meta)", "market_cap": "$1.88T", "forward_pe": "21.67x", "gross_margin": "81.03%", "note": "超高毛利 AI 广告印钞机，同样高 CapEx 投入但估值低 42%"},
+        {"name": "AMZN (亚马逊)", "market_cap": "$2.96T", "forward_pe": "25.55x", "gross_margin": "51.37%", "note": "AWS 云龙头 + Kuiper 低轨卫星（星链直接竞争对手），估值低 32%"},
+        {"name": "TSLA (特斯拉)", "market_cap": "$1.55T", "forward_pe": "196.37x", "pe_tone": "down", "gross_margin": "19.29%", "note": "同属马斯克生态，高信仰溢价但硬件毛利率远低于 SPCX"}
+      ]
+    }
+  },
+  "sec_audit": {
+    "section_title": "SEC 一手原文深度审计红黑榜（CIK 0001181412）",
+    "section_meta": "直读 FY26 Q3 10-Q Note 3/18/20 · 12-04/12-07 8-K · Form 4 XML",
+    "cards": [
+      {
+        "title": "🔴 黑榜 ①：Cursor $60B 收购致商誉 +$36.65B，且藏 $23.38B 隐蔽留任 SBC 压制 Q4 EPS",
+        "tone": "risk",
+        "source_badge": "10-Q Note 20",
+        "bullets": [
+          "**商誉真相：**Q3 商誉跳增并非 xAI（同一控制按账面并表），而是 2026-08-14 全股票收购 Cursor（总对价 **$42.47B** vs 净资产 $5.83B），差额 **$36.65B** 全入商誉。",
+          "**隐藏业绩雷区：**另有 **$23.38B** 附归属条件的留任股计入并购后 SBC——仅并表 47 天即推高 Q3 SBC 至 $2.36B；**Q4 首全季 SBC 或飙至 $3.0B–$3.5B+**，显著压制 GAAP EPS。"
+        ],
+        "chips": ["新增商誉 +$36.65B", "未摊销留任 SBC $23.38B", "47天营收 $608M"]
+      },
+      {
+        "title": "🔴 黑榜 ②：Anthropic 单一客户占总营收 34.5%，2027 年初附带 90 天取消窗口",
+        "tone": "risk",
+        "source_badge": "10-Q Note 3",
+        "bullets": [
+          "**超高集中度：**Note 3 披露 Customer B（交叉核验为 Anthropic $120.5B 算力协议）独占 Q3 营收 **34.5%（占 SI 分部高达 66.5%）**；前两大客户合计贡献 **51.1%**。",
+          "**合同取消风险：**该算力协议自 **2027 年初起附带 90 天取消条款**，一旦大模型军备竞赛降速或客户转单，SI 高成长估值将遭剧烈反噬。"
+        ],
+        "chips": ["Anthropic 占比 34.5%", "前二客户合计 51.1%", "2027年初 90天取消权"]
+      },
+      {
+        "title": "🟠 预警 ③：Apollo $51.3B「8.28% 固定利率」GPU 融资租赁将令 2027 总债翻倍",
+        "tone": "warn",
+        "source_badge": "12-04 8-K",
+        "bullets": [
+          "**高息加杠杆：**2026-12-04 8-K 落定与 Apollo 关联方的 5 年期主租赁协议，采购上限 **$51.3B**；每批交付前先付 **15% 预付租金（~$7.7B）**，剩余 $43.6B 按 **8.28% 固定年利率**季付。",
+          "**利润侵蚀：**2027 年合并总债务+租债将从 $38.8B 跃升至 **~$82.4B**，每年新增利息支出超 $3.6B。"
+        ],
+        "chips": ["租赁上限 $51.3B", "固定年利率 8.28%", "总债 $38.8B → ~$82.4B"]
+      },
+      {
+        "title": "🟢 辟谣红榜 ④：Form 4 XML 证实马斯克 10M 股为慈善捐赠非抛售 + 特斯拉合并终止",
+        "tone": "clear",
+        "source_badge": "Form 4 & 12-07 8-K",
+        "bullets": [
+          "**零公开抛售：**Elon Musk（12-21）10M 股与 CFO Johnsen（12-11）7,401 股均为 **Code G 慈善捐赠**，马斯克大股仍锁至 2027-06-12。",
+          "**常规减持与治理利好：**COO Shotwell（12-23）捐赠 65.3 万股 + 按 **10b5-1 计划**卖出 123,970 股（均价 $152.22 / $18.87M）；**12-07 8-K 正式终止特斯拉合并评估**，解除治理折价。"
+        ],
+        "chips": ["Musk 10M = Code G 捐赠", "Shotwell 10b5-1 $18.87M", "Tesla 合并终止 ✓"]
+      }
+    ]
+  },
+  "consensus": {
+    "section_title": "卖方一致预期、Q3 13F 前十大机构持仓与宏观情绪雷达",
+    "section_meta": "采样：2026-12-25 13:34 CST（Yahoo Finance · StockAnalysis · Finviz · FRED · CFTC）",
+    "chart_title": "A. 华尔街卖方目标价共识刻度（40 家均值 $254.10 · 中位 $242.50）",
+    "chart_sub": "StockAnalysis 37 家交叉核验：均值 $253.95 · 中位 $245.00 · 区间 $100–$800",
+    "current_price": 155.15,
+    "target_low": 70.0,
+    "target_median": 242.5,
+    "target_mean": 254.1,
+    "target_high": 800.0,
+    "highlight_target": {"price": 345.0, "label": "Cantor 目标"},
+    "ratings": {
+      "strong_buy": 8,
+      "buy": 26,
+      "hold": 6,
+      "sell": 3,
+      "strong_sell": 0,
+      "summary_label": "43 家机构评级分布（综合评分 1.72 Buy · 买入占比 79.1%）"
+    },
+    "broker_title": "B. 近期华尔街大行最新评级与目标价动态",
+    "broker_subtitle": "覆盖 2026-10 至 2026-12 主流外资投行报告",
+    "broker_actions": [
+      {"date": "2026-12-07", "firm": "Macquarie (麦格理)", "rating": "Outperform", "action": "维持目标价", "target": "$265.00", "target_tone": "up", "upside": "+70.8%", "upside_tone": "up"},
+      {"date": "2026-11-23", "firm": "Jefferies (杰富瑞)", "rating": "Buy", "action": "首次覆盖", "target": "$210.00", "target_tone": "up", "upside": "+35.4%", "upside_tone": "up"},
+      {"date": "2026-11-20", "firm": "HSBC (汇丰)", "rating": "Hold", "action": "维持目标价", "target": "$150.00", "target_tone": "warn", "upside": "-3.3%", "upside_tone": "down"},
+      {"date": "2026-11-17", "firm": "Cantor Fitzgerald", "rating": "Overweight", "action": "重申评级", "target": "$345.00", "target_tone": "up", "upside": "+122.4%", "upside_tone": "up"},
+      {"date": "2026-11-16", "firm": "RBC Capital", "rating": "Outperform", "action": "重申评级", "target": "$225.00", "target_tone": "up", "upside": "+45.0%", "upside_tone": "up"},
+      {"date": "2026-10-22", "firm": "BofA Securities (美银)", "rating": "Buy", "action": "上调（前值 $235）", "target": "$275.00", "target_tone": "up", "upside": "+77.2%", "upside_tone": "up"},
+      {"date": "2026-10-21", "firm": "UBS (瑞银)", "rating": "Buy", "action": "上调（前值 $210）", "target": "$230.00", "target_tone": "up", "upside": "+48.2%", "upside_tone": "up"}
+    ]
+  },
+  "institutional_13f": {
+    "title": "C. Q3 13F 前十大机构持仓明细（共 3,200 家 · 占总股本 49.35%）",
+    "badge": "季度 T+45 滞后 · 报告期 2026-09-30",
+    "badge_tone": "amber",
+    "top_holders": [
+      {"rank": 1, "name": "Alphabet Inc.", "shares": "555.04M 股", "value": "$86.12B", "pct_out": "6.73%", "change": "+0.7% 增持", "change_tone": "up"},
+      {"rank": 2, "name": "Valor Management LLC", "shares": "452.29M 股", "value": "$70.17B", "pct_out": "5.48%", "change": "-10.2% 减持", "change_tone": "down"},
+      {"rank": 3, "name": "FMR, LLC (富达投资)", "shares": "248.29M 股", "value": "$38.52B", "pct_out": "3.01%", "change": "-17.9% 减持", "change_tone": "down"},
+      {"rank": 4, "name": "Vy Capital Management", "shares": "241.32M 股", "value": "$37.44B", "pct_out": "2.93%", "change": "-11.2% 减持", "change_tone": "down"},
+      {"rank": 5, "name": "Public Investment Fund (沙特 PIF)", "shares": "154.15M 股", "value": "$23.92B", "pct_out": "1.87%", "change": "0.0% 持平"},
+      {"rank": 6, "name": "BAMCO Inc. (Baron Capital)", "shares": "145.17M 股", "value": "$22.52B", "pct_out": "1.76%", "change": "-0.4% 微减"},
+      {"rank": 7, "name": "Nvidia Corp (英伟达)", "shares": "130.47M 股", "value": "$20.24B", "pct_out": "1.58%", "change": "+6.3% 增持", "change_tone": "up", "highlight": true},
+      {"rank": 8, "name": "Gigafund Management", "shares": "125.92M 股", "value": "$19.54B", "pct_out": "1.53%", "change": "-26.7% 减持", "change_tone": "down"},
+      {"rank": 9, "name": "a16z Capital Management", "shares": "121.78M 股", "value": "$18.89B", "pct_out": "1.48%", "change": "+62.7% 增持", "change_tone": "up", "highlight": true},
+      {"rank": 10, "name": "Invesco Ltd. (含 QQQ ETF)", "shares": "116.89M 股", "value": "$18.14B", "pct_out": "1.42%", "change": "+2929% 纳入", "change_tone": "up"}
+    ],
+    "footnote": "说明：13F 为 SEC 季度披露（季末后最长 T+45 天公布，仅含美股多头仓位、不含空头及 Q4 季中调仓）；动态市值按 $155.15 折算；Finviz 卖空比率 Short Float 仅 **3.16%**。结构分化清晰：早期 VC（Valor / Vy / Gigafund）上市后分批兑现，而产业战略方（Alphabet / Nvidia / a16z）与纳指被动资金（Invesco QQQ）逆势增配。"
+  },
+  "macro_sentiment": {
+    "title": "D. 宏观利率约束、期货仓位与市场情绪雷达",
+    "badge": "综合定性：偏拥挤 / 需防回撤",
+    "badge_tone": "amber",
+    "cards": [
+      {
+        "label": "10Y 美债收益率（FRED DGS10）",
+        "value": "5.02%",
+        "value_tone": "down",
+        "card_tone": "red",
+        "desc": "近 5 期飙升 **+18 bps** 突破 5% 关口，直接压制高 Beta（5.21）负 FCF 成长股估值。"
+      },
+      {
+        "label": "高收益债信用利差（HY OAS）",
+        "value": "3.55%",
+        "card_tone": "amber",
+        "desc": "12-23 收窄 -34 bps 无系统性信贷危机，但 CNN 垃圾债需求子项仅 15.2 现分化。"
+      },
+      {
+        "label": "CFTC 杠杆基金（E-Mini S&P）",
+        "value": "-376.2k 手",
+        "value_tone": "down",
+        "card_tone": "red",
+        "desc": "12-21 周报单周剧烈增空 **-199.9k** 手；纳指期货杠杆基金同步转为净空 -9.96k 手。"
+      },
+      {
+        "label": "CBOE 全市场 Equity Put/Call & CNN 恐贪",
+        "value": "0.44 · 期权贪婪 98.0",
+        "value_tone": "down",
+        "card_tone": "red",
+        "desc": "CNN 总分 54.3 虽属中性，但内部严重割裂——期权贪婪子项飙至 **98.0**，短线散户与动量资金年底追 Call 极度拥挤。"
+      },
+      {
+        "label": "中外公开舆论温度与预期差",
+        "value": "中性偏热（存在两大盲区）",
+        "value_tone": "warn",
+        "card_tone": "amber",
+        "desc": "海内外热议星舰双回收技术突破，却普遍忽视 **Cursor $23.38B 隐蔽留任 SBC** 与 **Apollo $51.3B 8.28% 高息租债** 两大财务预期差。"
+      }
+    ]
+  },
+  "catalysts_and_redlines": {
+    "section_title": "2027-01-19 Q4 财报前核心观察点 & 5 条基本面证伪红线",
+    "section_meta": "未来 1–3 个月胜负手与纪律风控触发器",
+    "catalysts_title": "关键催化与时间窗口",
+    "catalysts": [
+      {
+        "date": "2026-12-28",
+        "body": "**圣诞休市后美股重开：**观察 $157.5–$160 第一大 Call 墙压制是否引发短线获利盘回吐，以及节后流动性恢复后的量价承接。"
+      },
+      {
+        "date": "01-02 ~ 01-05",
+        "body": "**元旦机构再平衡检验：**紧盯 10Y 美债能否回落至 **4.75%** 以下，以及 CFTC 对冲基金空单是否触发回踩 **$130–$143** 黄金建仓带。"
+      },
+      {
+        "date": "2027-01-15",
+        "body": "**全链最大月度 OpEx（105 万张）：**财报前 4 日筹码大换手，重点关注 $155–$160 Call 解锁与 $125 Put 墙（45.2k）Gamma 扰动。"
+      },
+      {
+        "date": "2027-01-19",
+        "critical": true,
+        "body": "**FY2026 Q4 财报 & 1 月 Starship Flight 17：**三大胜负手——营收超 **$23B+**、GAAP 稀释 EPS 扛住 Cursor SBC 守住 **$0.40+**、2027 全年营收指引超 **$120B**，叠加佛州星舰首飞复飞进展。"
+      }
+    ],
+    "redlines_title": "🛑 5 条基本面与结构证伪红线（触发即风控）",
+    "redlines": [
+      "**核心业绩与指引证伪：**Q4 营收 **< $21.5B**（大幅 Miss $22.64B），或稀释 EPS 转负 / 低于 **$0.20**（Cursor SBC 失控），或 2027 营收指引低于 **$95B**。",
+      "**超级大客户 / 现金流证伪：** **Anthropic（占 Q3 营收 34.5%）**在 2027 年初触发 90 天取消条款或大幅砍单；或单季 CapEx 失控突破 **$25B+**。",
+      "**绝对现金牛失速证伪：**Starlink 营业利润率跌破 **38%**（Q3 为 45.1%），或消费者 ARPU 跌破 **$60/月** 且订户增速骤降至 < 40%。",
+      "**高管与公司治理证伪：**核心管理层出现突破预设 10b5-1 计划的大额非捐赠公开市场抛售，或董事会重提关联方高溢价并购争议。",
+      "**价格结构铁底证伪：**连续 2 个交易日有效收盘跌破 **$124.50**（战术减半预警线）或有效跌破 **$118.00**（跌穿 $120 铁墙终极硬止损线）。"
+    ]
+  },
+  "footer": {
+    "title": "数据源核验清单与专业免责声明",
+    "sources": [
+      "**• 行情、K 线与财务三表：**公开美股行情与三表接口（采样 2026-12-25；技术均线按 136 个真实交易日剔除零量日重算）。",
+      "**• SEC EDGAR 官方原文：**CIK 0001181412（FY2026 Q3 Form 10-Q、12-04/12-07 Form 8-K、Form 4 XML；2026-12-25 复核）。",
+      "**• 卖方共识与机构持仓：**Yahoo Finance + StockAnalysis 交叉核验 + Finviz（2026-12-25；13F 存在季末 T+45 滞后且不含空头）。",
+      "**• 宏观、期货与期权链：**FRED CSV（DGS10 / HY OAS / VIX）、CFTC 每周 TFF（12-21 报告）、CNN 恐贪、CBOE 全量延迟期权链（4,666 合约）。"
+    ],
+    "disclaimer": "**免责声明：**本报告全部数据均采自 2026-12-25 公开市场及监管披露原文，仅供独立投资研究与框架交流参考，不构成任何证券买卖要约、收益承诺或投资建议。美股高成长及高波动标的（Beta 5.21）存在显著回撤风险，投资者应结合自身风险承受能力独立审慎决策。"
+  }
+}

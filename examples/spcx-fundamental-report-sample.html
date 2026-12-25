@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SPCX (SpaceX) · 机构级股票深度研报 · 2026-12-25</title>
+<style>
+
+  :root {
+    --paper: #F5F2EB;
+    --paper-deep: #EAE5D9;
+    --card: #FFFFFF;
+    --card-soft: #FAF8F3;
+    --ink: #0F172A;
+    --ink-2: #1F2937;
+    --muted: #4B5563;
+    --faint: #6B7280;
+    --hairline: rgba(15, 23, 42, 0.11);
+    --hairline-strong: rgba(15, 23, 42, 0.20);
+
+    --navy: #142B4E;
+    --navy-mid: #244675;
+    --navy-soft: #EDF2F9;
+    --brass: #8F6A20;
+    --brass-light: #C69C45;
+    --brass-soft: #FAF3E3;
+
+    --green: #14532D;
+    --green-mid: #1F7A47;
+    --green-soft: #EAF6EE;
+    --green-border: rgba(20, 83, 45, 0.26);
+
+    --amber: #8A3F0A;
+    --amber-mid: #B85D14;
+    --amber-soft: #FEF5E6;
+    --amber-border: rgba(184, 93, 20, 0.30);
+
+    --red: #991B1B;
+    --red-mid: #C0392B;
+    --red-soft: #FEF1EF;
+    --red-border: rgba(192, 57, 43, 0.28);
+
+    --serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'Georgia', 'STSong', serif;
+    --sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.045);
+    --shadow-float: 0 6px 20px rgba(15, 23, 42, 0.10), 0 16px 40px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 6% -6%, rgba(20, 43, 78, 0.05), transparent 62%),
+      radial-gradient(960px 520px at 94% 0%, rgba(143, 106, 32, 0.06), transparent 58%),
+      var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .num, td.num, th.num {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(20, 43, 78, 0.28);
+    transition: color .15s, border-color .15s;
+  }
+  a:hover { color: var(--brass); border-color: var(--brass); }
+
+  code {
+    font-family: 'SFMono-Regular', 'Consolas', 'Menlo', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--paper-deep);
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--navy);
+    word-break: break-all;
+  }
+
+  /* 3px Top Reading Progress Bar */
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--brass-light) 100%);
+    z-index: 120;
+    transition: width 0.08s linear;
+  }
+
+  /* Sticky Top Editorial Header */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(245, 242, 235, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .top-bar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-stamp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #FAF3E3;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-meta { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+
+  /* ScrollSpy Navigation */
+  .toc-nav {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .toc-nav::-webkit-scrollbar { display: none; }
+  .toc-group { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  .toc-link {
+    border: none;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: all .16s ease;
+  }
+  .toc-link:hover { color: var(--ink); background: rgba(15, 23, 42, 0.05); }
+  .toc-link.active { color: var(--navy); background: var(--navy-soft); }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .icon-btn {
+    border: 1px solid var(--hairline-strong);
+    background: var(--card);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .icon-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .icon-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* Spacious Page Shell */
+  .page-shell {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 36px 28px 88px;
+  }
+
+  header[id], section[id] { scroll-margin-top: 80px; }
+
+  /* Semantic Text & Pills (>= 12.5px) */
+  .up { color: var(--green); font-weight: 700; }
+  .warn { color: var(--amber); font-weight: 700; }
+  .down { color: var(--red); font-weight: 700; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .pill-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+  .pill-navy { background: var(--navy-soft); color: var(--navy); border: 1px solid rgba(20, 43, 78, 0.2); }
+
+  /* Cover Masthead & Hero */
+  .cover-card {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--navy);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    margin-bottom: 52px;
+  }
+  .cover-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 34px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--card-soft);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    gap: 12px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .cover-kicker {
+    color: var(--brass);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cover-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--brass);
+    display: inline-block;
+  }
+
+  .cover-hero {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 36px;
+    padding: 34px 34px 30px;
+    align-items: stretch;
+  }
+  .eyebrow-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip-navy {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 4px 11px;
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip-brass {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brass);
+    background: var(--brass-soft);
+    padding: 4px 11px;
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cover-title {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .cover-subtitle {
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .price-hero-row {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .price-figure {
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-meta-strip { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--muted); }
+  .price-meta-strip span strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; }
+  .price-meta-strip span strong.up { color: var(--green); }
+  .price-meta-strip span strong.down { color: var(--red); }
+  .price-meta-strip span strong.warn { color: var(--amber); }
+
+  .editorial-thesis {
+    margin: 0;
+    padding: 18px 22px;
+    background: var(--card-soft);
+    border-left: 3.5px solid var(--brass);
+    border-radius: 0 10px 10px 0;
+    font-size: 15.5px;
+    color: var(--ink-2);
+    line-height: 1.78;
+  }
+  .editorial-thesis strong { color: var(--ink); }
+
+  .verdict-panel {
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 26px 26px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .vp-label { font-size: 12.5px; letter-spacing: 0.08em; font-weight: 700; text-transform: uppercase; }
+  .vp-headline { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .verdict-seal {
+    display: inline-flex;
+    flex-direction: column;
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 9px;
+  }
+  .verdict-seal-cn {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+  }
+  .verdict-seal-en { font-size: 12px; letter-spacing: 0.08em; opacity: 0.9; margin-top: 3px; font-weight: 600; }
+  .vp-rr { text-align: right; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .vp-rr strong { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+
+  .rating-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .rs-step {
+    text-align: center;
+    font-size: 12.5px;
+    padding: 7px 4px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: rgba(255,255,255,0.78);
+    color: var(--faint);
+    font-weight: 600;
+  }
+  .rs-step.active { font-weight: 700; }
+
+  .vp-points {
+    margin: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(184, 93, 20, 0.18);
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.62;
+  }
+  .vp-points li { display: flex; gap: 10px; align-items: flex-start; }
+  .vp-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--hairline);
+    background: var(--card-soft);
+  }
+  .kpi-item { padding: 20px 22px; border-right: 1px solid var(--hairline); }
+  .kpi-item:last-child { border-right: none; }
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  .kpi-num { font-size: 25px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi-foot { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
+
+  /* Report Sections */
+  .report-sec {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 36px 38px;
+    margin-bottom: 56px;
+  }
+  .sec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    border-bottom: 1.5px solid var(--hairline);
+    flex-wrap: wrap;
+  }
+  .sec-eyebrow {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-title { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.28; }
+  .sec-meta { font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  .sub-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 32px 0 16px;
+  }
+  .sub-head:first-child { margin-top: 0; }
+  .sub-title { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
+  .sub-note { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .seg-cards-grid { display: grid; gap: 22px; }
+  .macro-grid-auto { display: grid; gap: 18px; }
+  .report-sec, .chart-card, .grid-2 > *, .seg-cards-grid > *, .table-scroll, .svg-scroll-wrap, .cover-hero > * { min-width: 0; }
+
+  /* Full-Width Chart Canvas Cards */
+  .chart-card {
+    background: var(--card-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px 24px 18px;
+    margin-bottom: 28px;
+  }
+  .chart-card:last-child { margin-bottom: 0; }
+  .chart-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .chart-card-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .chart-card-sub { font-size: 13.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .svg-scroll-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .chart-card svg { display: block; width: 100%; height: auto; }
+  .mobile-scroll-hint {
+    display: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brass);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .chart-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--hairline-strong);
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .legend { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); font-weight: 600; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .hover-bar { cursor: pointer; transition: opacity .15s; }
+  .hover-bar:hover { opacity: 0.80; }
+
+  /* Placeholder for Graceful Degradation */
+  .placeholder-box {
+    background: var(--card);
+    border: 1.5px dashed var(--hairline-strong);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .placeholder-box strong { color: var(--navy); font-size: 15px; }
+
+  /* Tables */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+  }
+  table.editorial-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    background: var(--card);
+  }
+  table.editorial-table th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--card-soft);
+    border-bottom: 1.5px solid var(--hairline-strong);
+    padding: 13px 16px;
+    white-space: nowrap;
+  }
+  table.editorial-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink-2);
+    vertical-align: middle;
+    line-height: 1.55;
+  }
+  table.editorial-table tr:last-child td { border-bottom: none; }
+  table.editorial-table tr.hi { background: #FEF9EC; }
+  table.editorial-table tr.hi td { color: var(--ink); font-weight: 700; }
+  table.editorial-table td.up, table.editorial-table tr.hi td.up { color: var(--green); font-weight: 700; }
+  table.editorial-table td.warn, table.editorial-table tr.hi td.warn { color: var(--amber); font-weight: 700; }
+  table.editorial-table td.down, table.editorial-table tr.hi td.down { color: var(--red); font-weight: 700; }
+  .tr { text-align: right !important; }
+
+  /* Callout Boxes */
+  .callout { border-radius: 10px; padding: 18px 22px; font-size: 15px; line-height: 1.72; }
+  .callout-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #5C2B07; }
+  .callout-red { background: var(--red-soft); border: 1px solid var(--red-border); color: #6B1616; }
+  .callout-navy { background: var(--navy-soft); border: 1px solid rgba(20, 43, 78, 0.18); color: #142B4E; }
+  .callout-green { background: var(--green-soft); border: 1px solid var(--green-border); color: #124A28; }
+
+  /* Segment Stacked Bar + Cards */
+  .seg-bar { display: flex; height: 46px; border-radius: 9px; overflow: hidden; gap: 3px; margin-bottom: 20px; }
+  .seg-slice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding: 0 10px;
+  }
+  .seg-card {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-top: 3.5px solid var(--navy);
+    border-radius: 10px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .seg-card.green { border-top-color: var(--green-mid); }
+  .seg-card.brass { border-top-color: var(--brass); }
+  .seg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .seg-card-name { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .seg-card-val { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .seg-card-kpi { font-size: 14px; color: var(--ink-2); line-height: 1.62; }
+
+  /* 3x2 Financial Quality Grid */
+  .quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .q-card {
+    background: var(--card-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .q-label { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .q-value { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .q-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+
+  /* Pure Equity Entry Panel */
+  .strategy-panel {
+    margin-top: 28px;
+    padding: 28px 30px;
+    background: var(--card-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+  }
+  .sp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .sp-title { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--ink); }
+  .tranche-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+  .tranche-card {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-top: 3.5px solid var(--green-mid);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .tranche-card.t3 { border-top-color: var(--brass); }
+  .tc-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 8px; }
+  .tc-pct { font-size: 16px; font-weight: 700; color: var(--green); }
+  .tranche-card.t3 .tc-pct { color: var(--brass); }
+  .tc-range { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tc-note { font-size: 14px; color: var(--ink-2); line-height: 1.62; }
+
+  .rr-strip {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+  }
+  .rr-bars { display: grid; gap: 12px; }
+  .rr-line { display: grid; grid-template-columns: 170px 1fr 84px; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+  .rr-track { height: 12px; background: var(--paper-deep); border-radius: 99px; overflow: hidden; }
+  .rr-fill { height: 100%; border-radius: 99px; }
+  .risk-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rm-cell {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .rm-cell strong { display: block; font-size: 16px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  /* SEC Audit Cards */
+  .audit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .audit-card {
+    border-radius: 12px;
+    padding: 26px 28px;
+    border: 1px solid var(--hairline);
+    background: var(--card-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .audit-card.risk { border-left: 4px solid var(--red-mid); background: #FEF9F8; border-color: var(--red-border); }
+  .audit-card.warn { border-left: 4px solid var(--amber-mid); background: #FEFBF4; border-color: var(--amber-border); }
+  .audit-card.clear { border-left: 4px solid var(--green-mid); background: #F5FBF7; border-color: var(--green-border); }
+  .audit-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .audit-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .audit-list { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); line-height: 1.72; display: grid; gap: 8px; }
+  .audit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .audit-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #FFFFFF;
+    border: 1px solid var(--hairline-strong);
+    padding: 4px 10px;
+    border-radius: 5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Macro & Sentiment Radar */
+  .macro-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .macro-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .macro-card {
+    background: var(--card-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .macro-card.red { border-top: 3.5px solid var(--red-mid); }
+  .macro-card.amber { border-top: 3.5px solid var(--amber-mid); }
+  .macro-card.green { border-top: 3.5px solid var(--green-mid); }
+  .macro-k { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+  .macro-v { font-size: 26px; font-weight: 800; margin: 6px 0 8px; font-variant-numeric: tabular-nums; }
+  .macro-d { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+
+  /* Timeline & Redlines */
+  .tl-stack { display: grid; gap: 14px; }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 16px;
+    align-items: start;
+    background: var(--card-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .tl-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-row.crit .tl-date { background: var(--red-soft); color: var(--red); }
+  .tl-body { font-size: 14.5px; color: var(--ink-2); line-height: 1.68; }
+  .tl-body strong { color: var(--ink); }
+
+  .redline-panel {
+    background: #FEF8F7;
+    border: 1.5px solid var(--red-border);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .redline-panel h3 { margin: 0 0 16px; font-family: var(--serif); font-size: 19px; color: var(--red); }
+  .rl-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .rl-list li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.66;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(192, 57, 43, 0.24);
+  }
+  .rl-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .rl-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--red-mid); color: #fff;
+    font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* Editorial Footer */
+  .editorial-footer {
+    background: var(--card-soft);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.72;
+  }
+  .editorial-footer h4 { margin: 0 0 12px; font-family: var(--serif); font-size: 17px; color: var(--ink); }
+  .src-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin-bottom: 14px; }
+  .legal-line { padding-top: 14px; border-top: 1px solid var(--hairline); color: var(--ink-2); }
+
+  /* Interactive Tooltip */
+  .chart-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    background: rgba(15, 23, 42, 0.96);
+    color: #FFFFFF;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    box-shadow: var(--shadow-float);
+    max-width: 320px;
+    opacity: 0;
+    transition: opacity .12s ease;
+  }
+  .chart-tooltip.show { opacity: 1; }
+  .chart-tooltip strong { color: #F5CE74; }
+
+  /* Responsive: Tablet & Mobile (390px) */
+  @media (max-width: 1060px) {
+    .cover-hero, .grid-2, .audit-grid, .rr-strip, .src-grid, .macro-row-2 { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr) !important; }
+    .kpi-item { border-bottom: 1px solid var(--hairline); }
+    .kpi-item:last-child { grid-column: 1 / -1; border-right: none; }
+    .quality-grid, .seg-cards-grid, .tranche-grid, .macro-row-3, .macro-grid-auto { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+
+  @media (max-width: 720px) {
+    html { font-size: 15px; }
+    .top-bar-inner { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+    .brand-sub { display: none; }
+    .toc-nav { order: 3; width: 100%; padding-top: 8px; border-top: 1px solid var(--hairline); }
+    .toc-link { padding: 6px 10px; font-size: 13px; }
+    .icon-btn { min-height: 40px; padding: 6px 10px; font-size: 12.5px; }
+    .icon-btn .btn-txt-hide-sm { display: none; }
+
+    .page-shell { padding: 18px 12px 64px; }
+    .cover-card { margin-bottom: 32px; max-width: 100%; overflow: hidden; }
+    .cover-topbar { padding: 12px 16px; font-size: 12.5px; }
+    .cover-hero { padding: 20px 16px; gap: 22px; }
+    .cover-title { font-size: 28px; }
+    .cover-subtitle { font-size: 14.5px; }
+    .price-figure { font-size: 36px; }
+    .editorial-thesis { padding: 14px 16px; font-size: 14.5px; }
+    .verdict-panel { padding: 18px 16px; }
+    .verdict-seal-cn { font-size: 22px; }
+    .kpi-item { padding: 15px 16px; }
+    .kpi-num { font-size: 21px; }
+
+    .report-sec { padding: 22px 16px; margin-bottom: 32px; max-width: 100%; overflow: hidden; }
+    .sec-title { font-size: 21px; }
+    .chart-card { padding: 16px 14px; }
+    .quality-grid, .seg-cards-grid, .tranche-grid, .macro-row-3, .macro-grid-auto { grid-template-columns: 1fr !important; }
+    .rr-line { grid-template-columns: 128px 1fr 68px; font-size: 13px; }
+    .risk-mini-grid { grid-template-columns: 1fr; }
+    .tl-row { grid-template-columns: 1fr; gap: 8px; }
+    .tl-date { width: fit-content; }
+    .seg-bar { height: 42px; }
+    .seg-slice { font-size: 12.5px; padding: 0 4px; }
+
+    .mobile-scroll-hint { display: block; }
+    .svg-scroll-wrap svg.wide-svg { min-width: 820px; }
+    .svg-scroll-wrap svg.med-svg { min-width: 680px; }
+  }
+
+  /* Clean Print / Export PDF */
+  @media print {
+    body { background: #fff !important; }
+    .read-progress, .top-bar, .mobile-scroll-hint { display: none !important; }
+    .page-shell { max-width: 100%; padding: 0; }
+    .cover-card, .report-sec, .editorial-footer, .chart-card {
+      box-shadow: none !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="read-progress" class="read-progress"></div>
+
+<nav class="top-bar" aria-label="主导航">
+  <div class="top-bar-inner">
+    <div class="brand-stamp">
+      <span class="brand-mark">SX</span>
+      <div class="brand-meta">
+        <span class="brand-title">SPCX · 2026-12-25</span>
+        <span class="brand-sub">INSTITUTIONAL RESEARCH</span>
+      </div>
+    </div>
+
+    <div class="toc-nav" aria-label="章节跳转">
+      <div id="toc-equity" class="toc-group">
+        <a class="toc-link active" href="#eq-cover">总览</a>
+<a class="toc-link" href="#eq-ladder">期权区位</a>
+<a class="toc-link" href="#eq-fin">财务与同业</a>
+<a class="toc-link" href="#eq-sec">SEC审计</a>
+<a class="toc-link" href="#eq-consensus">共识与13F</a>
+<a class="toc-link" href="#eq-redline">催化与红线</a>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" onclick="window.print()" title="打印或另存为 PDF">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="btn-txt-hide-sm">导出 PDF</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="page-shell">
+
+    <header id="eq-cover" class="cover-card">
+      <div class="cover-topbar">
+        <span class="cover-kicker">INSTITUTIONAL EQUITY RESEARCH · AEROSPACE &amp; AI INFRASTRUCTURE</span>
+        <span>NASDAQ: SPCX · CIK 0001181412 · 采样日期 2026-12-25</span>
+      </div>
+
+      <div class="cover-hero">
+        <div>
+          <div class="eyebrow-row"><span class="chip-navy">NASDAQ: SPCX</span>
+<span class="chip-brass">IPO 2026-06-12 @ $135.00</span>
+<span class="chip-navy">深度基本面与价位决策</span></div>
+          <h1 class="cover-title">SpaceX ($SPCX)</h1>
+          <div class="cover-subtitle">Space Exploration Technologies Corp. · 火箭发射 × 星链宽带 × 超级智能三引擎估值重估</div>
+
+          <div class="price-hero-row">
+            <span class="price-figure">$155.15</span>
+            <div class="price-meta-strip"><span>12-24 收盘 <strong class="">$155.15</strong></span>
+<span>近 1 月涨幅 <strong class="up">+23.2%</strong></span>
+<span>52W 区间 <strong class="">$104.83 – $225.64</strong></span>
+<span>Beta <strong class="down">5.21</strong></span></div>
+          </div>
+
+          <blockquote class="editorial-thesis">
+            <strong>核心投资论点：</strong>SpaceX 已完成向「发射 + 星链 + 垂直整合 AI 算力与应用（SI）」三引擎巨无霸的跃迁，Q3 营收同比飙升 <strong>+161.4%</strong> 并首次实现 GAAP 盈利。但在 <strong>$155.15</strong> 现价位置，股价 1 个月大涨 +23.2% 且紧贴全周期第一大 Call 压力墙 <strong>$160（260.4k）</strong>，叠加 10Y 美债突破 <strong>5.02%</strong> 与 <strong>Cursor 并购 $23.38B 留任 SBC</strong> 将在 Q4 首全季压制 GAAP EPS，现价追高盈亏比仅 <strong class="down">0.90 : 1</strong>。机构策略宜静待回踩 <strong>$130–$143 强支撑建仓带</strong>分批布局（盈亏比跃升至 <strong class="up">3.2 : 1 – 4.9 : 1</strong>）。
+          </blockquote>
+        </div>
+
+        <aside class="verdict-panel" style="background:linear-gradient(160deg, #FFFEFA 0%, #FDF4E3 100%);border-color:var(--amber-border);">
+          <div>
+            <div class="vp-label" style="color:var(--amber);">INVESTMENT RATING · 阶段评级</div>
+            <div class="vp-headline" style="margin-top:10px;">
+              <div class="verdict-seal" style="background:var(--amber);box-shadow:0 6px 18px rgba(138, 63, 10, 0.22);">
+                <span class="verdict-seal-cn">观望等回调</span>
+                <span class="verdict-seal-en">WAIT FOR PULLBACK</span>
+              </div>
+              <div class="vp-rr">现价追高盈亏比<strong class="down">0.90 : 1</strong>安全边际偏薄</div>
+            </div>
+          </div>
+
+          <div class="rating-scale" aria-label="四档评级标尺">
+            <div class="rs-step">分批建仓</div><div class="rs-step active" style="background:var(--amber-soft);border-color:var(--amber-mid);color:var(--amber);">● 观望回调</div><div class="rs-step">逢高减仓</div><div class="rs-step">回避</div>
+          </div>
+
+          <ul class="vp-points" style="border-top-color:rgba(184, 93, 20, 0.18);">
+            <li><span class="vp-dot" style="background:var(--green-mid);"></span><span><strong>黄金建仓带：</strong>回踩 <strong>$138–$143</strong>（MA20/50）与 <strong>$130–$135</strong>（IPO 发行价铁锚）分批介入，合成成本 <strong>$136.50</strong>。</span></li>
+<li><span class="vp-dot" style="background:var(--amber-mid);"></span><span><strong>核心催化剂：</strong>紧盯 <strong>2027-01-19 FY26 Q4 财报</strong>（预期 $22.64B / EPS $0.39）与 1 月 Starship Flight 17 复飞进展。</span></li>
+<li><span class="vp-dot" style="background:var(--red-mid);"></span><span><strong>结构风控线：</strong>连续 2 交易日有效跌破 <strong>$124.50</strong> 战术减半，失守 <strong>$118.00</strong> 触发硬止损。</span></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr);"><div class="kpi-item"><div class="kpi-top"><span>总市值 / 估值锚</span><span class="pill pill-amber">偏贵</span></div><div class="kpi-num ">$2.10T</div><div class="kpi-foot">Fwd P/E <strong class="num">37.62x</strong> · FY27E EV/Rev <strong class="num">18.7x</strong></div></div>
+<div class="kpi-item"><div class="kpi-top"><span>广义净现金</span><span class="pill pill-green">充裕</span></div><div class="kpi-num up">+$51.01B</div><div class="kpi-foot">含短投现金 <strong class="num">$89.86B</strong> vs 总债 <strong class="num">$38.84B</strong></div></div>
+<div class="kpi-item"><div class="kpi-top"><span>卖方目标均值</span><span class="pill pill-navy">40 家</span></div><div class="kpi-num ">$254.10</div><div class="kpi-foot">隐含空间 <strong class="up">+63.8%</strong> · 中位 <strong class="num">$242.50</strong></div></div>
+<div class="kpi-item"><div class="kpi-top"><span>下次 Q4 财报</span><span class="pill pill-amber">T+25d</span></div><div class="kpi-num ">2027-01-19</div><div class="kpi-foot">预期营收 <strong class="num">$22.64B</strong> / EPS <strong class="num">$0.39</strong></div></div>
+<div class="kpi-item"><div class="kpi-top"><span>30d 箱体分位</span><span class="pill pill-red">高压</span></div><div class="kpi-num down">89.9%</div><div class="kpi-foot">箱体 [$112.93, $159.90] · 距 $160 仅 <strong class="warn">+3.1%</strong></div></div></div>
+    </header>
+    
+
+    <section id="eq-ladder" class="report-sec">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">01 · TECHNICAL STRUCTURE &amp; OPTIONS POSITIONING</div>
+          <h2 class="sec-title">5 档价格区位 × CBOE 全周期期权 OI 铁墙全景图</h2>
+        </div>
+        <span class="sec-meta">136 个真实交易日 K 线 + CBOE 全量 4,666 份合约 (2026-12-25 01:04 UTC)</span>
+      </div>
+
+      <div class="chart-card">
+        <div class="mobile-scroll-hint">← 手机端可左右滑动清晰浏览完整期权铁墙 →</div>
+        <div class="svg-scroll-wrap">
+          <svg class="wide-svg" viewBox="0 0 1120 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SPCX 5档价格区位与期权OI铁墙全景图" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+<defs>
+          <linearGradient id="putGrad" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#14532D"/>
+            <stop offset="100%" stop-color="#278752"/>
+          </linearGradient>
+          <linearGradient id="callGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#991B1B"/>
+            <stop offset="100%" stop-color="#D1493B"/>
+          </linearGradient>
+          <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#B85D14"/>
+            <stop offset="100%" stop-color="#E5953A"/>
+          </linearGradient>
+        </defs>
+<rect x="0" y="0" width="1120" height="42" fill="#EEE9DE" rx="6"/>
+<text x="160" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532D">◀ 全周期 PUT OI 支撑铁墙（托底筹码）</text>
+<text x="392" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">价格 / 技术锚</text>
+<text x="612" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B">全周期 CALL OI 压力铁墙（上方压制） ▶</text>
+<text x="944" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#142B4E">五档战略定位与估值锚</text>
+<rect x="8" y="54.0" width="1104" height="114.0" fill="#FEF1EF" opacity="0.72" rx="6"/>
+<rect x="776" y="60.0" width="330" height="102.0" fill="#FFFFFF" stroke="rgba(192,57,43,0.32)" stroke-width="1.2" rx="8"/>
+<text x="790" y="84.0" font-size="14" font-weight="700" fill="#991B1B">⑤ 极热泡沫带 · $195 – $226+</text>
+<text x="790" y="106.0" font-size="13" font-weight="600" fill="#4B5563">FY27E EV/Rev 23.6–27.4x ｜ P/E 47–55x</text>
+<text x="790" y="128.0" font-size="13" fill="#1F2937">• #2 Call 墙 $200 (244.6k) · 历史高 $225.64</text>
+<text x="790" y="151.0" font-size="13.5" font-weight="700" fill="#991B1B">策略：情绪透支区，大幅兑现落袋</text>
+<rect x="8" y="174.0" width="1104" height="120.0" fill="#FEF5E6" opacity="0.72" rx="6"/>
+<rect x="776" y="180.0" width="330" height="108.0" fill="#FFFFFF" stroke="rgba(184,93,20,0.34)" stroke-width="1.2" rx="8"/>
+<text x="790" y="204.0" font-size="14" font-weight="700" fill="#8A3F0A">④ 强阻减仓带 · $168 – $188</text>
+<text x="790" y="226.0" font-size="13" font-weight="600" fill="#4B5563">FY27E EV/Rev 20.3–22.8x ｜ P/E 41–46x</text>
+<text x="790" y="274.0" font-size="13.5" font-weight="700" fill="#8A3F0A">策略：触及前高 $176.4，分批锁利</text>
+<rect x="8" y="300.0" width="1104" height="120.0" fill="#F2EFE6" opacity="1.0" rx="6"/>
+<rect x="776" y="306.0" width="330" height="108.0" fill="#FFFDF7" stroke="#B85D14" stroke-width="1.6" rx="8"/>
+<text x="790" y="330.0" font-size="14" font-weight="700" fill="#0F172A">③ 中枢震荡带 · $145 – $162</text>
+<text x="790" y="352.0" font-size="13" font-weight="600" fill="#4B5563">现价 $155.15 偏上沿 · 距 $160 仅 +3.1%</text>
+<text x="790" y="400.0" font-size="13.5" font-weight="700" fill="#B85D14">策略：盈亏比失衡，不追高耐心观望</text>
+<rect x="8" y="426.0" width="1104" height="120.0" fill="#EAF6EE" opacity="0.80" rx="6"/>
+<rect x="776" y="432.0" width="330" height="108.0" fill="#FFFFFF" stroke="rgba(20,83,45,0.34)" stroke-width="1.4" rx="8"/>
+<text x="790" y="456.0" font-size="14" font-weight="700" fill="#14532D">② 强支撑建仓带 · $128 – $144 ★买点</text>
+<text x="790" y="478.0" font-size="13" font-weight="600" fill="#4B5563">IPO $135 + MA20/50 汇聚 + 密集 Put 墙</text>
+<text x="790" y="526.0" font-size="13.5" font-weight="700" fill="#14532D">策略：高盈亏比首选区，分 2 批介入</text>
+<rect x="8" y="552.0" width="1104" height="120.0" fill="#DCF1E4" opacity="0.72" rx="6"/>
+<rect x="776" y="558.0" width="330" height="108.0" fill="#FFFFFF" stroke="#1F7A47" stroke-width="1.4" rx="8"/>
+<text x="790" y="582.0" font-size="14" font-weight="700" fill="#14532D">① 深跌黄金坑 · $105 – $122</text>
+<text x="790" y="604.0" font-size="13" font-weight="600" fill="#4B5563">FY27E EV/Rev 12.5–14.6x ｜ P/E 26–30x</text>
+<text x="790" y="626.0" font-size="13" fill="#1F2937">• #1/#2 超级 Put 铁底 $100 / $120</text>
+<text x="790" y="652.0" font-size="13.5" font-weight="700" fill="#14532D">策略：未证伪则动用第 3 批机动仓</text>
+<line x1="316" y1="50" x2="316" y2="676" stroke="rgba(15,23,42,0.18)" stroke-width="1.2"/>
+<line x1="468" y1="50" x2="468" y2="676" stroke="rgba(15,23,42,0.18)" stroke-width="1.2"/>
+<line x1="322" y1="90.5" x2="764" y2="90.5" stroke="#C0392B" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+<rect x="322" y="78.5" width="140" height="24" fill="#FFFFFF" stroke="rgba(192,57,43,0.4)" stroke-width="1" rx="5"/>
+<text x="392" y="95.0" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">$225.64 52W高</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$200 Call 压力墙（全周期 #2）&lt;/strong&gt;&lt;br/&gt;累计 Call OI：&lt;strong&gt;244.6k&lt;/strong&gt; 张&lt;br/&gt;对应市值 $2.71T / Fwd P/E 48.5x，强阻兑现关口。">
+<rect x="472" y="120.0" width="199.1" height="23.0" fill="url(#callGrad)" rx="3.5"/>
+<text x="678.1" y="136.0" font-size="13" font-weight="800" fill="#991B1B">244.6k #2</text>
+</g>
+<text x="392" y="136.0" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991B1B">$200</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$185 Call 压力墙&lt;/strong&gt;&lt;br/&gt;全周期 Call OI：&lt;strong&gt;116.3k&lt;/strong&gt;（01-22 财报周 #2 Call 墙 4.2k）">
+<rect x="472" y="194.7" width="94.7" height="20.0" fill="url(#amberGrad)" rx="3.5"/>
+<text x="573.7" y="209.2" font-size="13" font-weight="700" fill="#8A3F0A">116.3k 强阻上沿</text>
+</g>
+<text x="392" y="209.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$185</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$176.42 阶段前高 / $180 Call 墙&lt;/strong&gt;&lt;br/&gt;10-06 阶段高点 $176.42；$180 累计 Call OI &lt;strong&gt;115.0k&lt;/strong&gt;">
+<rect x="472" y="224.0" width="93.6" height="20.0" fill="url(#amberGrad)" rx="3.5"/>
+<text x="572.6" y="238.5" font-size="13" font-weight="700" fill="#8A3F0A">115.0k 前高 $176.4</text>
+</g>
+<text x="392" y="238.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$180 / $176</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$170 Call 压力墙（全周期 #3）&lt;/strong&gt;&lt;br/&gt;累计 Call OI：&lt;strong&gt;163.8k&lt;/strong&gt;；叠加 01-22 财报隐含上沿 $168.0">
+<rect x="472" y="253.3" width="133.4" height="20.0" fill="url(#amberGrad)" rx="3.5"/>
+<text x="612.4" y="267.8" font-size="13" font-weight="700" fill="#8A3F0A">163.8k #3</text>
+</g>
+<text x="392" y="267.8" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$170</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$160 全周期第一大 CALL 天花板（#1）&lt;/strong&gt;&lt;br/&gt;累计 Call OI &lt;strong&gt;260.4k&lt;/strong&gt; 张！重合 12-23 高点 $159.90，距现价仅 +3.1%。">
+<rect x="472" y="319.2" width="212.0" height="23.0" fill="url(#callGrad)" rx="3.5"/>
+<text x="691.0" y="335.2" font-size="13" font-weight="800" fill="#991B1B">260.4k #1</text>
+</g>
+<text x="392" y="335.2" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991B1B">$160 铁顶</text>
+<line x1="14" y1="360.0" x2="770" y2="360.0" stroke="#142B4E" stroke-width="2.2" stroke-dasharray="6 3"/>
+<rect x="320" y="346.5" width="144" height="27" fill="#142B4E" rx="5"/>
+<text x="392" y="365.0" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">现价 $155.15</text>
+<rect x="18" y="347.5" width="147.6" height="25" fill="#142B4E" rx="5"/>
+<text x="91.8" y="364.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5CE74">30d 箱体 89.9% 高位</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$150 多空换手轴（MA10 $150.68）&lt;/strong&gt;&lt;br/&gt;Put OI &lt;strong&gt;147.0k&lt;/strong&gt; vs Call OI &lt;strong&gt;161.3k&lt;/strong&gt;">
+<rect x="195.7" y="379.3" width="116.3" height="20.0" fill="#529972" rx="3.5"/>
+<text x="188.7" y="393.8" text-anchor="end" font-size="13" font-weight="600" fill="#14532D">147.0k</text>
+<rect x="472" y="379.3" width="131.3" height="20.0" fill="#CE8A45" rx="3.5"/>
+<text x="610.3" y="393.8" font-size="13" font-weight="600" fill="#8A3F0A">161.3k</text>
+</g>
+<text x="392" y="393.8" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$150 · MA10</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$140–$143 第一批建仓区（40%）&lt;/strong&gt;&lt;br/&gt;MA20 $143.35 / MA50 $141.58 / MA100 $144.15 三线汇聚 + $140 Put 墙 140.0k">
+<rect x="201.2" y="446.7" width="110.8" height="20.0" fill="url(#putGrad)" rx="3.5"/>
+<text x="194.2" y="461.2" text-anchor="end" font-size="13" font-weight="700" fill="#14532D">140.0k 第1批</text>
+</g>
+<text x="392" y="461.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$140 · MA20/50</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$135 IPO 发行价铁锚 &amp;amp; 第 2 批核心（40%）&lt;/strong&gt;&lt;br/&gt;发行价 $135.00 + 全周期 Put OI &lt;strong&gt;170.5k&lt;/strong&gt;（#4）">
+<rect x="177.1" y="474.5" width="134.9" height="23.0" fill="#14532D" rx="3.5"/>
+<text x="170.1" y="490.5" text-anchor="end" font-size="13" font-weight="800" fill="#14532D">170.5k IPO铁锚</text>
+</g>
+<text x="392" y="490.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532D">$135 · IPO价</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$130 强支撑底沿&lt;/strong&gt;&lt;br/&gt;累计 Put OI &lt;strong&gt;159.0k&lt;/strong&gt;（含 12-31 年末 $131/$130 护盘）">
+<rect x="186.2" y="505.3" width="125.8" height="20.0" fill="url(#putGrad)" rx="3.5"/>
+<text x="179.2" y="519.8" text-anchor="end" font-size="13" font-weight="700" fill="#14532D">159.0k 强支底</text>
+</g>
+<text x="392" y="519.8" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$130</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$125 战术止损预警轴（$124.50）&lt;/strong&gt;&lt;br/&gt;01-15 月度最大 OpEx 第一大 Put 墙（45.2k），全周期 159.0k">
+<rect x="186.2" y="572.7" width="125.8" height="20.0" fill="url(#putGrad)" rx="3.5"/>
+<text x="179.2" y="587.2" text-anchor="end" font-size="13" font-weight="700" fill="#14532D">159.0k 01-15 #1</text>
+</g>
+<text x="392" y="587.2" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">$125 · 战术止损</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$120 全周期 #2 超级 Put 铁底（硬止损 $118）&lt;/strong&gt;&lt;br/&gt;累计 Put OI 高达 &lt;strong&gt;206.4k&lt;/strong&gt; 张！有效跌破 $118 强制清仓。">
+<rect x="148.7" y="600.5" width="163.3" height="23.0" fill="#0C351C" rx="3.5"/>
+<text x="141.7" y="616.5" text-anchor="end" font-size="13" font-weight="800" fill="#0C351C">206.4k #2铁底</text>
+</g>
+<text x="392" y="616.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532D">$120 · 硬止损$118</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;$100 全周期 #1 终极 Put 铁墙 &amp;amp; 52W 历史大底 $104.83&lt;/strong&gt;&lt;br/&gt;累计 Put OI &lt;strong&gt;249.1k&lt;/strong&gt; 张（全链最大 Put 仓位）">
+<rect x="114.9" y="629.8" width="197.1" height="23.0" fill="#0C351C" rx="3.5"/>
+<text x="107.9" y="645.8" text-anchor="end" font-size="13" font-weight="800" fill="#0C351C">249.1k #1</text>
+</g>
+<text x="392" y="645.8" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532D">$100 · 52W低$104.8</text>
+</svg>
+        </div>
+        <div class="chart-footer"><div class="legend"><span><i class="swatch" style="background:#14532D"></i>Put OI 支撑墙（累计 2.83M 张）</span>
+<span><i class="swatch" style="background:#991B1B"></i>Call OI 压力墙（累计 3.12M 张）</span>
+<span><i class="swatch" style="background:#142B4E"></i>现价 $155.15（全链 P/C OI 0.91 · Vol 0.48 偏热）</span></div><span>悬停任意柱体查看行权价详情</span></div>
+      </div>
+
+      
+      <div class="sub-head">
+        <h3 class="sub-title">关键期权到期日跨式隐含波动与波动率错配</h3>
+        <span class="sub-note">IV30 = 37.63% vs 真实历史波动率 HV60 = 61.7%</span>
+      </div>
+      <div class="table-scroll" style="margin-bottom:18px;">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>关键到期日</th>
+              <th class="tr">ATM IV</th>
+              <th class="tr">$155 跨式隐含波动</th>
+              <th>核心 Call 压力墙 / Put 支撑墙</th>
+              <th>实战含义</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><strong class="num">2026-12-28</strong>（周一）</td><td class="num tr">20.9%</td><td class="num tr ">±$2.67 (±1.7%)</td><td class="num">$160 (6.1k) / $140–$145 (21.1k)</td><td>下周初 $157.5–$160 受压，$145 下方托底</td></tr><tr><td><strong class="num">2026-12-31</strong>（年末）</td><td class="num tr">31.1%</td><td class="num tr ">±$5.36 (±3.5%)</td><td class="num">$150–$160 / $131 (20.3k)</td><td>年末钉住 $150–$160 窄箱体，极端防线 $131</td></tr><tr class="hi"><td><strong class="num">2027-01-15</strong>（月度 OpEx）</td><td class="num tr">36.8%</td><td class="num tr ">±$11.20 (±7.2%)</td><td class="num">$200 (54.8k) / $125 (45.2k)</td><td>全链最大流动性到期日（105 万张），机构 $125 锁底</td></tr><tr><td><strong class="num">2027-01-22</strong>（Q4 财报周）</td><td class="num tr">37.0%</td><td class="num tr warn">±$13.00 (±8.4%)</td><td class="num">$160 / $185 ｜ $115 / $135</td><td>市场定价财报波动 ±8.4%，显著低于真实波动率</td></tr></tbody>
+        </table>
+      </div>
+        
+      <div class="callout callout-amber"><strong>波动率严重错配提示：</strong>$SPCX 真实历史波动率 <strong>HV20 = 41.5% / HV30 = 50.1% / HV60 = 61.7%</strong>，Wilder ATR14 高达 <strong>$7.01（日均波幅 4.52%）</strong>；但节前期权市场仅定价 01-22 财报周波动 <strong>±8.4%（[$142, $168]）</strong>。叠加 <strong>Beta 5.21</strong>，实际 Q4 财报日双向跳空存在突破 <strong>±12%–18%</strong> 的尾部风险，严控追高与财报前重仓博弈。</div>
+      
+      <div class="strategy-panel">
+        <div class="sp-head">
+          <h3 class="sp-title">客观美股现货分批建仓框架与盈亏比测算（公开股票视角）</h3>
+          <span class="pill pill-green">目标合成成本 $136.50 · 建议单票仓位上限 ≤ 12%–15%</span>
+        </div>
+        <div class="tranche-grid" style="grid-template-columns:repeat(3,1fr);"><div class="tranche-card"><div class="tc-top"><span class="tc-pct">第一批 · 40%</span><span class="tc-range">$138 – $143</span></div><div class="tc-note">精准承接 <strong>MA20 ($143.35) / MA50 ($141.58) / MA100 ($144.15)</strong> 三线汇聚与 $140 Put 墙（参考均价 $140.50）。</div></div><div class="tranche-card"><div class="tc-top"><span class="tc-pct">第二批 · 40%</span><span class="tc-range">$130 – $135</span></div><div class="tc-note">精准承接 <strong>IPO 发行价铁锚 $135.00</strong> 与 $135/$130 密集 Put 墙（参考均价 $132.50，FY27E P/E ~32.7x）。</div></div><div class="tranche-card t3"><div class="tc-top"><span class="tc-pct">机动批 · 20%</span><span class="tc-range">$118 – $125</span></div><div class="tc-note">仅当宏观利率冲击或财报错杀砸向 <strong>$120 全周期 #2 Put 铁底</strong>且基本面未证伪时触发。</div></div></div>
+        
+        <div class="rr-strip">
+          <div class="rr-bars">
+            <div style="font-size:14px;font-weight:700;color:var(--muted);">盈亏比（R:R）对比 · 第一止盈目标 $175 / 第二目标 $195</div>
+            <div class="rr-line"><span>现价 $155.15 追高</span><div class="rr-track"><div class="rr-fill" style="width:18.0%;background:var(--red-mid);"></div></div><strong class="num down tr">0.90 : 1</strong></div><div class="rr-line"><span>回调 $136.50 → $175</span><div class="rr-track"><div class="rr-fill" style="width:65.0%;background:var(--green-mid);"></div></div><strong class="num up tr">3.20 : 1</strong></div><div class="rr-line"><span>回调 $136.50 → $195</span><div class="rr-track"><div class="rr-fill" style="width:96.0%;background:#14532D;"></div></div><strong class="num up tr">4.90 : 1</strong></div>
+          </div>
+          <div class="risk-mini-grid"><div class="rm-cell">战术止损（减半）<strong class="down">$124.50 (-8.8%)</strong></div><div class="rm-cell">终极硬止损（清仓）<strong class="down">$118.00 (-13.6%)</strong></div><div class="rm-cell">第一止盈带 T1<strong class="up">$175.00 (+28.2%)</strong></div><div class="rm-cell">第二止盈带 T2<strong class="up">$195.00 (+42.9%)</strong></div></div>
+        </div>
+            
+      </div>
+        
+    </section>
+    
+
+    <section id="eq-fin" class="report-sec">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">02 · FUNDAMENTAL ENGINE &amp; CASH FLOW QUALITY</div>
+          <h2 class="sec-title">三引擎商业拆解、季度营收爆发与 CapEx / FCF 剪刀差</h2>
+        </div>
+        <span class="sec-meta">来源：SEC FY2026 Q3 10-Q (Note 18) &amp; 完整财务三表 · 单位：$B</span>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <h3 class="chart-card-title">A. 季度营收爆发轨迹（$B）与毛利率爬坡曲线（%）</h3>
+          <span class="chart-card-sub">FY26 Q3 营收 YoY +161.4% · QoQ +86.5% · 首次实现单季 GAAP 盈利</span>
+        </div>
+        <div class="mobile-scroll-hint">← 手机端可左右滑动查看完整图表 →</div>
+        <div class="svg-scroll-wrap"><svg class="med-svg" viewBox="0 0 1120 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SPCX 季度营收与毛利率曲线" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+<defs>
+          <linearGradient id="revBar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#142B4E"/>
+            <stop offset="100%" stop-color="#2D5184"/>
+          </linearGradient>
+          <pattern id="hatchEst" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#B6C4D8" stroke-width="1.3"/>
+          </pattern>
+        </defs>
+<line x1="80" y1="300.0" x2="1030" y2="300.0" stroke="rgba(15,23,42,0.28)" stroke-width="1.3"/>
+<text x="68" y="305.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#4B5563">$0</text>
+<line x1="80" y1="248.8" x2="1030" y2="248.8" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="68" y="253.8" text-anchor="end" font-size="13.5" font-weight="600" fill="#4B5563">$6B</text>
+<line x1="80" y1="197.6" x2="1030" y2="197.6" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="68" y="202.6" text-anchor="end" font-size="13.5" font-weight="600" fill="#4B5563">$12B</text>
+<line x1="80" y1="146.4" x2="1030" y2="146.4" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="68" y="151.4" text-anchor="end" font-size="13.5" font-weight="600" fill="#4B5563">$18B</text>
+<line x1="80" y1="95.2" x2="1030" y2="95.2" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="68" y="100.2" text-anchor="end" font-size="13.5" font-weight="600" fill="#4B5563">$24B</text>
+<line x1="80" y1="44.0" x2="1030" y2="44.0" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="68" y="49.0" text-anchor="end" font-size="13.5" font-weight="600" fill="#4B5563">$30B</text>
+<text x="1042" y="305.0" font-size="13.5" font-weight="700" fill="#8F6A20">30%</text>
+<text x="1042" y="219.7" font-size="13.5" font-weight="700" fill="#8F6A20">43.3%</text>
+<text x="1042" y="134.3" font-size="13.5" font-weight="700" fill="#8F6A20">56.7%</text>
+<text x="1042" y="49.0" font-size="13.5" font-weight="700" fill="#8F6A20">70%</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY25 Q4 (12-31)&lt;/strong&gt;&lt;br/&gt;营收 $4.96B · 毛利率 46.8% · 净利 -$2.35B">
+<rect x="122.0" y="257.7" width="106.0" height="42.3" fill="#9BB0CC" rx="5"/>
+<text x="175.0" y="248.7" text-anchor="middle" font-size="15" font-weight="800" fill="#1F2937">$4.96B</text>
+</g>
+<text x="175.0" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2937">FY25 Q4</text>
+<text x="175.0" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7280">净利 -$2.35B</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q1 (03-31)&lt;/strong&gt;&lt;br/&gt;营收 $4.69B · 毛利率 49.1% · 净利 -$4.28B · EPS -$1.19">
+<rect x="312.0" y="260.0" width="106.0" height="40.0" fill="#7C98BF" rx="5"/>
+<text x="365.0" y="251.0" text-anchor="middle" font-size="15" font-weight="800" fill="#1F2937">$4.69B</text>
+</g>
+<text x="365.0" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2937">FY26 Q1</text>
+<text x="365.0" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">EPS -$1.19</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q2 (06-30 · IPO 季)&lt;/strong&gt;&lt;br/&gt;营收 $7.81B (+14.5% Beat) · 毛利率 55.3% · EPS -$0.09">
+<rect x="502.0" y="233.4" width="106.0" height="66.6" fill="#5B7EAA" rx="5"/>
+<text x="555.0" y="224.4" text-anchor="middle" font-size="15" font-weight="800" fill="#142B4E">$7.81B</text>
+</g>
+<text x="555.0" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2937">FY26 Q2</text>
+<text x="555.0" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">EPS -$0.09</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q3 (09-30 · 首次 GAAP 盈利)&lt;/strong&gt;&lt;br/&gt;营收 $14.58B (+12.8% Beat) · 毛利率 62.4%&lt;br/&gt;营业利润 +$2.79B · 净利 +$4.40B · EPS +$0.35 (+161% Beat)">
+<rect x="692.0" y="175.6" width="106.0" height="124.4" fill="url(#revBar)" rx="5"/>
+<text x="745.0" y="166.6" text-anchor="middle" font-size="15" font-weight="800" fill="#142B4E">$14.58B</text>
+</g>
+<text x="745.0" y="326" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">FY26 Q3</text>
+<text x="745.0" y="352" text-anchor="middle" font-size="13" font-weight="800" fill="#14532D">EPS +$0.35 (转正)</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q4E (2027-01-19 华尔街共识)&lt;/strong&gt;&lt;br/&gt;一致预期营收 $22.64B (QoQ +55.4%) · 稀释 EPS $0.39&lt;br/&gt;需警惕 Cursor 首全季留任 SBC 压制 GAAP EPS">
+<rect x="882.0" y="106.8" width="106.0" height="193.2" fill="#EDF2F9" stroke="#142B4E" stroke-width="2" stroke-dasharray="6 4" rx="5"/>
+<rect x="882.0" y="106.8" width="106.0" height="193.2" fill="url(#hatchEst)" rx="5"/>
+<text x="935.0" y="96.8" text-anchor="middle" font-size="15.5" font-weight="800" fill="#142B4E">$22.64B</text>
+<rect x="894.8" y="177.4" width="80.5" height="52.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" rx="7"/>
+<text x="935.0" y="199.4" text-anchor="middle" font-size="13.5" font-weight="800" fill="#142B4E">Q4 共识</text>
+<text x="935.0" y="219.4" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5563">EPS $0.39</text>
+</g>
+<text x="935.0" y="326" text-anchor="middle" font-size="14" font-weight="800" fill="#142B4E">FY26 Q4E</text>
+<text x="935.0" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#142B4E">2027-01-19 揭晓</text>
+<polyline points="175.0,192.5 365.0,177.8 555.0,138.1 745.0,92.6" fill="none" stroke="#B85D14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="175.0" cy="192.5" r="5.5" fill="#FFFFFF" stroke="#B85D14" stroke-width="2.8"/>
+<rect x="140.0" y="157.5" width="70.0" height="24.0" fill="#FEF5E6" stroke="rgba(184,93,20,0.32)" stroke-width="1" rx="5"/>
+<text x="175.0" y="174.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A3F0A">46.8%</text>
+<circle cx="365.0" cy="177.8" r="5.5" fill="#FFFFFF" stroke="#B85D14" stroke-width="2.8"/>
+<rect x="330.0" y="142.8" width="70.0" height="24.0" fill="#FEF5E6" stroke="rgba(184,93,20,0.32)" stroke-width="1" rx="5"/>
+<text x="365.0" y="159.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A3F0A">49.1%</text>
+<circle cx="555.0" cy="138.1" r="5.5" fill="#FFFFFF" stroke="#B85D14" stroke-width="2.8"/>
+<rect x="520.0" y="103.1" width="70.0" height="24.0" fill="#FEF5E6" stroke="rgba(184,93,20,0.32)" stroke-width="1" rx="5"/>
+<text x="555.0" y="119.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A3F0A">55.3%</text>
+<circle cx="745.0" cy="92.6" r="6" fill="#B85D14" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="692.3" y="57.6" width="105.3" height="24.0" fill="#FEF5E6" stroke="#B85D14" stroke-width="1.2" rx="5"/>
+<text x="745.0" y="74.1" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8A3F0A">毛利率 62.4%</text>
+</svg></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <h3 class="chart-card-title">B. 经营现金流（OCF）vs 资本开支（CapEx）与自由现金流（FCF）剪刀差（$B）</h3>
+          <span class="chart-card-sub down">TTM CapEx -$55.03B · TTM FCF -$39.27B（重资产扩张峰值）</span>
+        </div>
+        <div class="mobile-scroll-hint">← 手机端可左右滑动查看完整图表 →</div>
+        <div class="svg-scroll-wrap"><svg class="med-svg" viewBox="0 0 1120 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SPCX OCF与CapEx和FCF现金流剪刀差" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="86" y="10" width="14" height="14" fill="#14532D" rx="3"/>
+<text x="108" y="22" font-size="13.5" font-weight="700" fill="#1F2937">经营现金流 OCF</text>
+<rect x="252" y="10" width="14" height="14" fill="#991B1B" rx="3"/>
+<text x="274" y="22" font-size="13.5" font-weight="700" fill="#1F2937">资本开支 CapEx</text>
+<rect x="424" y="10" width="14" height="14" fill="#D47B1B" rx="3"/>
+<text x="446" y="22" font-size="13.5" font-weight="700" fill="#1F2937">自由现金流 FCF</text>
+<line x1="86" y1="286.0" x2="1076" y2="286.0" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="74" y="291.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#991B1B">-$30B</text>
+<line x1="86" y1="240.0" x2="1076" y2="240.0" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="74" y="245.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#991B1B">-$20B</text>
+<line x1="86" y1="194.0" x2="1076" y2="194.0" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="74" y="199.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#991B1B">-$10B</text>
+<line x1="86" y1="148.0" x2="1076" y2="148.0" stroke="rgba(15,23,42,0.42)" stroke-width="1.5"/>
+<text x="74" y="153.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F172A">$0</text>
+<line x1="86" y1="102.0" x2="1076" y2="102.0" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="74" y="107.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#14532D">+$10B</text>
+<line x1="86" y1="56.0" x2="1076" y2="56.0" stroke="rgba(15,23,42,0.09)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="74" y="61.0" text-anchor="end" font-size="13.5" font-weight="700" fill="#14532D">+$20B</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY25 Q4&lt;/strong&gt;&lt;br/&gt;OCF +$2.7B ｜ CapEx -$7.0B ｜ FCF -$4.3B">
+<rect x="123.8" y="135.7" width="48.0" height="12.3" fill="#1F7A47" rx="4"/>
+<text x="147.8" y="126.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532D">+2.67</text>
+<rect x="185.8" y="148.0" width="48.0" height="32.0" fill="#C0392B" rx="4"/>
+<text x="209.8" y="198.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B">-6.96</text>
+<rect x="247.8" y="148.0" width="48.0" height="19.8" fill="#D47B1B" rx="4"/>
+<text x="271.8" y="185.8" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A3F0A">-4.30</text>
+<text x="209.8" y="344" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1F2937">FY25 Q4</text>
+</g>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q1&lt;/strong&gt;&lt;br/&gt;OCF +$1.1B ｜ CapEx -$10.1B ｜ FCF -$9.1B">
+<rect x="371.2" y="143.2" width="48.0" height="4.8" fill="#1F7A47" rx="4"/>
+<text x="395.2" y="134.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532D">+1.05</text>
+<rect x="433.2" y="148.0" width="48.0" height="46.5" fill="#C0392B" rx="4"/>
+<text x="457.2" y="212.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B">-10.11</text>
+<rect x="495.2" y="148.0" width="48.0" height="41.7" fill="#D47B1B" rx="4"/>
+<text x="519.2" y="207.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A3F0A">-9.06</text>
+<text x="457.2" y="344" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1F2937">FY26 Q1</text>
+</g>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q2（单季最大失血）&lt;/strong&gt;&lt;br/&gt;OCF +$2.42B ｜ CapEx -$18.37B ｜ FCF -$15.95B">
+<rect x="618.8" y="136.9" width="48.0" height="11.1" fill="#1F7A47" rx="4"/>
+<text x="642.8" y="127.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532D">+2.42</text>
+<rect x="680.8" y="148.0" width="48.0" height="84.5" fill="#C0392B" rx="4"/>
+<text x="704.8" y="250.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B">-18.37</text>
+<rect x="742.8" y="148.0" width="48.0" height="73.4" fill="#D47B1B" rx="4"/>
+<text x="766.8" y="239.4" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A3F0A">-15.95</text>
+<text x="704.8" y="344" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1F2937">FY26 Q2</text>
+</g>
+<g class="hover-bar" data-tip="&lt;strong&gt;FY26 Q3（OCF 暴增但 CapEx 仍高达 $19.59B）&lt;/strong&gt;&lt;br/&gt;OCF +$9.63B (OCF/NI 2.19x) ｜ CapEx -$19.59B (SI 占 83.9%) ｜ FCF -$9.96B">
+<rect x="866.2" y="103.7" width="48.0" height="44.3" fill="#14532D" rx="4"/>
+<text x="890.2" y="94.7" text-anchor="middle" font-size="13.5" font-weight="800" fill="#14532D">+9.63</text>
+<rect x="928.2" y="148.0" width="48.0" height="90.1" fill="#991B1B" rx="4"/>
+<text x="952.2" y="256.1" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991B1B">-19.59</text>
+<rect x="990.2" y="148.0" width="48.0" height="45.8" fill="#B85D14" rx="4"/>
+<text x="1014.2" y="211.8" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8A3F0A">-9.96</text>
+<text x="952.2" y="344" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0F172A">FY26 Q3</text>
+</g>
+</svg></div>
+      </div>
+
+      
+      <div class="sub-head">
+        <h3 class="sub-title">C. Q3 2026 三大业务分部营收占比与盈利拆解</h3>
+        <span class="sub-note">合并总营收 $14.58B · 合并营业利润 +$2.79B (OPM 19.1%)</span>
+      </div>
+      <div class="seg-bar" role="img" aria-label="业务分部营收占比条"><div class="seg-slice" style="width:51.9%;background:#142B4E;" title="SI 超级智能 51.9%">SI 超级智能 51.9%</div><div class="seg-slice" style="width:36.0%;background:#1F7A47;" title="Starlink + Starshield 36.0%">Starlink 36.0%</div><div class="seg-slice" style="width:12.1%;background:#8F6A20;" title="Space 发射与星舰 12.1%">Space 12.1%</div></div>
+      <div class="seg-cards-grid" style="grid-template-columns:repeat(3,1fr);"><div class="seg-card"><div class="seg-card-top"><span class="seg-card-name">SI 超级智能</span><span class="pill pill-navy">YoY +829.9%</span></div><div class="seg-card-val">$7.56B</div><div class="seg-card-kpi">营业利润 <strong class="up">+$431M（OPM 5.7%，首次转正）</strong>；但单季吃掉全公司 <strong class="down">83.9% CapEx（$16.44B）</strong>。铭牌算力 1.7 GW，Cursor 并表 47 天贡献 $608M。</div></div><div class="seg-card green"><div class="seg-card-top"><span class="seg-card-name">Starlink + Starshield</span><span class="pill pill-green">绝对现金牛</span></div><div class="seg-card-val">$5.25B</div><div class="seg-card-kpi">营业利润 <strong class="up">+$2.37B（OPM 高达 45.1%）</strong>，仅消耗 7.9% CapEx。消费者订户 <strong>1,360 万（+88.9%）</strong>，海外下沉致 ARPU 降至 $69/月（-16.9%）。</div></div><div class="seg-card brass"><div class="seg-card-top"><span class="seg-card-name">Space 发射与星舰</span><span class="pill pill-amber">高研发投入期</span></div><div class="seg-card-val">$1.77B</div><div class="seg-card-kpi">营业利润 <strong>-$7M（OPM -0.4%）</strong>，承压于单季 $1.23B 星舰研发费用。Q3 猎鹰发射 33 次 + 星舰 2 次，入轨总质量达 <strong>476 吨</strong>。</div></div></div>
+        
+      
+      <div class="sub-head">
+        <h3 class="sub-title">D. 资产负债质量、订单可见度与资本效率（3×2 核心指标）</h3>
+        <span class="sub-note">总股本 135.81 亿股 · TTM CapEx / 营收 171.8% · 零分红</span>
+      </div>
+      <div class="quality-grid"><div class="q-card"><span class="q-label">总积压订单 Backlog</span><span class="q-value ">$62.96B</span><span class="q-desc">其中 67%（约 $42.2B）预计未来 12 个月确认营收</span></div><div class="q-card"><span class="q-label">预收递延收入</span><span class="q-value ">$17.52B</span><span class="q-desc">较 2025 年底暴增 +44.6%，客户预付现金充沛</span></div><div class="q-card"><span class="q-label">现金周转周期 CCC</span><span class="q-value up">-218.6 天</span><span class="q-desc">应付账期 DPO 长达 349 天，上下游免费资金托底</span></div><div class="q-card"><span class="q-label">Q3 盈利质量 OCF / NI</span><span class="q-value up">2.19x</span><span class="q-desc">含 $3.64B 高折旧摊销 + $2.36B 单季股权激励</span></div><div class="q-card"><span class="q-label">商誉账面余额</span><span class="q-value down">$48.42B</span><span class="q-desc">占总资产 19.1%，Cursor 收购单季新增 +$36.65B</span></div><div class="q-card"><span class="q-label">2027 预计总债 + 租债</span><span class="q-value down">~$82.4B</span><span class="q-desc">Apollo $51.3B 融资租赁落地后，表内负债将翻倍</span></div></div>
+        
+      
+      <div class="sub-head">
+        <h3 class="sub-title">E. 科技巨头同业估值与毛利率横向对比</h3>
+        <span class="sub-note">采样：2026-12-25 · Forward P/E 与 TTM 毛利率口径</span>
+      </div>
+      <div class="table-scroll">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>同业标的</th>
+              <th class="tr">总市值</th>
+              <th class="tr">Forward P/E</th>
+              <th class="tr">TTM 毛利率</th>
+              <th>核心业务定位与相对估值特征</th>
+            </tr>
+          </thead>
+          <tbody><tr class="hi"><td><strong>$SPCX (SpaceX)</strong></td><td class="num tr">$2.10T</td><td class="num tr warn">37.62x</td><td class="num tr ">56.74%</td><td>增速最快（Q3 +161%），但 FCF 为负、CapEx 极重、单一客户占 34.5%</td></tr><tr><td><strong>NVDA (英伟达)</strong></td><td class="num tr">$3.38T</td><td class="num tr up">8.56x</td><td class="num tr ">74.92%</td><td>AI 算力卖水总龙头，盈利与自由现金流兑现度极高，估值较 SPCX 低 77%</td></tr><tr><td><strong>GOOGL (谷歌)</strong></td><td class="num tr">$3.59T</td><td class="num tr ">19.49x</td><td class="num tr ">60.86%</td><td>搜索现金牛 + 自研 TPU + 云与 AI 全栈，估值仅约为 SPCX 一半</td></tr><tr><td><strong>META (Meta)</strong></td><td class="num tr">$1.88T</td><td class="num tr ">21.67x</td><td class="num tr ">81.03%</td><td>超高毛利 AI 广告印钞机，同样高 CapEx 投入但估值低 42%</td></tr><tr><td><strong>AMZN (亚马逊)</strong></td><td class="num tr">$2.96T</td><td class="num tr ">25.55x</td><td class="num tr ">51.37%</td><td>AWS 云龙头 + Kuiper 低轨卫星（星链直接竞争对手），估值低 32%</td></tr><tr><td><strong>TSLA (特斯拉)</strong></td><td class="num tr">$1.55T</td><td class="num tr down">196.37x</td><td class="num tr ">19.29%</td><td>同属马斯克生态，高信仰溢价但硬件毛利率远低于 SPCX</td></tr></tbody>
+        </table>
+      </div>
+        
+    </section>
+    
+
+    <section id="eq-sec" class="report-sec">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">03 · SEC EDGAR FORENSIC AUDIT</div>
+          <h2 class="sec-title">SEC 一手原文深度审计红黑榜（CIK 0001181412）</h2>
+        </div>
+        <span class="sec-meta">直读 FY26 Q3 10-Q Note 3/18/20 · 12-04/12-07 8-K · Form 4 XML</span>
+      </div>
+      <div class="audit-grid"><article class="audit-card risk"><div class="audit-head"><h3 class="audit-title">🔴 黑榜 ①：Cursor $60B 收购致商誉 +$36.65B，且藏 $23.38B 隐蔽留任 SBC 压制 Q4 EPS</h3><span class="pill pill-red">10-Q Note 20</span></div><ul class="audit-list"><li><strong>商誉真相：</strong>Q3 商誉跳增并非 xAI（同一控制按账面并表），而是 2026-08-14 全股票收购 Cursor（总对价 <strong>$42.47B</strong> vs 净资产 $5.83B），差额 <strong>$36.65B</strong> 全入商誉。</li><li><strong>隐藏业绩雷区：</strong>另有 <strong>$23.38B</strong> 附归属条件的留任股计入并购后 SBC——仅并表 47 天即推高 Q3 SBC 至 $2.36B；<strong>Q4 首全季 SBC 或飙至 $3.0B–$3.5B+</strong>，显著压制 GAAP EPS。</li></ul><div class="audit-chips"><span class="audit-chip">新增商誉 +$36.65B</span><span class="audit-chip">未摊销留任 SBC $23.38B</span><span class="audit-chip">47天营收 $608M</span></div></article><article class="audit-card risk"><div class="audit-head"><h3 class="audit-title">🔴 黑榜 ②：Anthropic 单一客户占总营收 34.5%，2027 年初附带 90 天取消窗口</h3><span class="pill pill-red">10-Q Note 3</span></div><ul class="audit-list"><li><strong>超高集中度：</strong>Note 3 披露 Customer B（交叉核验为 Anthropic $120.5B 算力协议）独占 Q3 营收 <strong>34.5%（占 SI 分部高达 66.5%）</strong>；前两大客户合计贡献 <strong>51.1%</strong>。</li><li><strong>合同取消风险：</strong>该算力协议自 <strong>2027 年初起附带 90 天取消条款</strong>，一旦大模型军备竞赛降速或客户转单，SI 高成长估值将遭剧烈反噬。</li></ul><div class="audit-chips"><span class="audit-chip">Anthropic 占比 34.5%</span><span class="audit-chip">前二客户合计 51.1%</span><span class="audit-chip">2027年初 90天取消权</span></div></article><article class="audit-card warn"><div class="audit-head"><h3 class="audit-title">🟠 预警 ③：Apollo $51.3B「8.28% 固定利率」GPU 融资租赁将令 2027 总债翻倍</h3><span class="pill pill-amber">12-04 8-K</span></div><ul class="audit-list"><li><strong>高息加杠杆：</strong>2026-12-04 8-K 落定与 Apollo 关联方的 5 年期主租赁协议，采购上限 <strong>$51.3B</strong>；每批交付前先付 <strong>15% 预付租金（~$7.7B）</strong>，剩余 $43.6B 按 <strong>8.28% 固定年利率</strong>季付。</li><li><strong>利润侵蚀：</strong>2027 年合并总债务+租债将从 $38.8B 跃升至 <strong>~$82.4B</strong>，每年新增利息支出超 $3.6B。</li></ul><div class="audit-chips"><span class="audit-chip">租赁上限 $51.3B</span><span class="audit-chip">固定年利率 8.28%</span><span class="audit-chip">总债 $38.8B → ~$82.4B</span></div></article><article class="audit-card clear"><div class="audit-head"><h3 class="audit-title">🟢 辟谣红榜 ④：Form 4 XML 证实马斯克 10M 股为慈善捐赠非抛售 + 特斯拉合并终止</h3><span class="pill pill-green">Form 4 &amp; 12-07 8-K</span></div><ul class="audit-list"><li><strong>零公开抛售：</strong>Elon Musk（12-21）10M 股与 CFO Johnsen（12-11）7,401 股均为 <strong>Code G 慈善捐赠</strong>，马斯克大股仍锁至 2027-06-12。</li><li><strong>常规减持与治理利好：</strong>COO Shotwell（12-23）捐赠 65.3 万股 + 按 <strong>10b5-1 计划</strong>卖出 123,970 股（均价 $152.22 / $18.87M）；<strong>12-07 8-K 正式终止特斯拉合并评估</strong>，解除治理折价。</li></ul><div class="audit-chips"><span class="audit-chip">Musk 10M = Code G 捐赠</span><span class="audit-chip">Shotwell 10b5-1 $18.87M</span><span class="audit-chip">Tesla 合并终止 ✓</span></div></article></div>
+    </section>
+    
+
+    <section id="eq-consensus" class="report-sec">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">04 · STREET CONSENSUS, 13F OWNERSHIP &amp; MACRO REGIME</div>
+          <h2 class="sec-title">卖方一致预期、Q3 13F 前十大机构持仓与宏观情绪雷达</h2>
+        </div>
+        <span class="sec-meta">采样：2026-12-25 13:34 CST（Yahoo Finance · StockAnalysis · Finviz · FRED · CFTC）</span>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-head">
+          <h3 class="chart-card-title">A. 华尔街卖方目标价共识刻度（40 家均值 $254.10 · 中位 $242.50）</h3>
+          <span class="chart-card-sub">StockAnalysis 37 家交叉核验：均值 $253.95 · 中位 $245.00 · 区间 $100–$800</span>
+        </div>
+        <div class="mobile-scroll-hint">← 手机端可左右滑动查看完整刻度 →</div>
+        <div class="svg-scroll-wrap"><svg class="med-svg" viewBox="0 0 1120 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SPCX 卖方一致目标价刻度与评级分布" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="64.0" y="92" width="982.0" height="14" fill="#E6E1D6" rx="7"/>
+<rect x="276.7" y="92" width="474.3" height="14" fill="#C4D7EC" rx="7"/>
+<line x1="874" y1="88" x2="884" y2="110" stroke="#FAF8F3" stroke-width="5"/>
+<line x1="886" y1="88" x2="896" y2="110" stroke="#FAF8F3" stroke-width="5"/>
+<circle cx="64.0" cy="99" r="7.0" fill="#991B1B"/>
+<text x="64.0" y="132" text-anchor="middle" font-size="14.5" font-weight="800" fill="#991B1B">$70</text>
+<text x="64.0" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5563">最低 (-54.9%)</text>
+<circle cx="495.0" cy="99" r="8.0" fill="#1F7A47" stroke="#FFFFFF" stroke-width="2"/>
+<text x="495.0" y="132" text-anchor="middle" font-size="14.5" font-weight="800" fill="#14532D">$242.50</text>
+<text x="495.0" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14532D">中位 (+56.3%)</text>
+<circle cx="751.0" cy="99" r="6.5" fill="#8F6A20"/>
+<text x="751.0" y="132" text-anchor="middle" font-size="14.5" font-weight="800" fill="#8A3F0A">$345</text>
+<text x="751.0" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5563">Cantor 目标</text>
+<circle cx="1046.0" cy="99" r="7.0" fill="#142B4E"/>
+<text x="1046.0" y="132" text-anchor="middle" font-size="14.5" font-weight="800" fill="#142B4E">$800</text>
+<text x="1046.0" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5563">最高 (+416%)</text>
+<line x1="276.7" y1="54" x2="276.7" y2="120" stroke="#0F172A" stroke-width="2.5" stroke-dasharray="4 3"/>
+<rect x="210.7" y="24" width="132.0" height="30" fill="#0F172A" rx="6"/>
+<text x="276.7" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">现价 $155.15</text>
+<line x1="523.9" y1="54" x2="523.9" y2="91" stroke="#142B4E" stroke-width="2"/>
+<circle cx="523.9" cy="99" r="8.5" fill="#142B4E" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="425.9" y="24" width="196.0" height="30" fill="#142B4E" rx="6"/>
+<text x="523.9" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="#F5CE74">均值 $254.10 (+63.8%)</text>
+<line x1="20" y1="176" x2="1100" y2="176" stroke="rgba(15,23,42,0.12)" stroke-width="1.2"/>
+<text x="20" y="204" font-size="14.5" font-weight="700" fill="#0F172A">43 家机构评级分布（综合评分 1.72 Buy · 买入占比 79.1%）</text>
+<g class="hover-bar" data-tip="&lt;strong&gt;强力买入&lt;/strong&gt;: 8 家 (18.6%)">
+<rect x="20.0" y="218" width="198.7" height="36" fill="#104425" rx="5"/>
+<text x="119.3" y="241" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">强力买入 · 8 家 (18.6%)</text>
+</g>
+<g class="hover-bar" data-tip="&lt;strong&gt;买入 Buy&lt;/strong&gt;: 26 家 (60.5%)">
+<rect x="222.7" y="218" width="645.8" height="36" fill="#1F7A47" rx="5"/>
+<text x="545.6" y="241" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">买入 Buy · 26 家 (60.5%)</text>
+</g>
+<g class="hover-bar" data-tip="&lt;strong&gt;持有&lt;/strong&gt;: 6 家 (14.0%)">
+<rect x="872.5" y="218" width="149.0" height="36" fill="#D47B1B" rx="5"/>
+<text x="947.0" y="241" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">持有 · 6 家</text>
+</g>
+<g class="hover-bar" data-tip="&lt;strong&gt;卖出&lt;/strong&gt;: 3 家 (7.0%)">
+<rect x="1025.5" y="218" width="74.5" height="36" fill="#C0392B" rx="5"/>
+<text x="1062.7" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">卖 3</text>
+</g>
+</svg></div>
+      </div>
+
+      
+      <div class="sub-head">
+        <h3 class="sub-title">B. 近期华尔街大行最新评级与目标价动态</h3>
+        <span class="sub-note">覆盖 2026-10 至 2026-12 主流外资投行报告</span>
+      </div>
+      <div class="table-scroll" style="margin-bottom:32px;">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>发布日期</th>
+              <th>投行机构</th>
+              <th>评级方向</th>
+              <th>目标价动作</th>
+              <th class="tr">最新目标价</th>
+              <th class="tr">较现价空间</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="num">2026-12-07</td><td><strong>Macquarie (麦格理)</strong></td><td>Outperform</td><td>维持目标价</td><td class="num tr up">$265.00</td><td class="num tr up">+70.8%</td></tr><tr><td class="num">2026-11-23</td><td><strong>Jefferies (杰富瑞)</strong></td><td>Buy</td><td>首次覆盖</td><td class="num tr up">$210.00</td><td class="num tr up">+35.4%</td></tr><tr><td class="num">2026-11-20</td><td><strong>HSBC (汇丰)</strong></td><td>Hold</td><td>维持目标价</td><td class="num tr warn">$150.00</td><td class="num tr down">-3.3%</td></tr><tr><td class="num">2026-11-17</td><td><strong>Cantor Fitzgerald</strong></td><td>Overweight</td><td>重申评级</td><td class="num tr up">$345.00</td><td class="num tr up">+122.4%</td></tr><tr><td class="num">2026-11-16</td><td><strong>RBC Capital</strong></td><td>Outperform</td><td>重申评级</td><td class="num tr up">$225.00</td><td class="num tr up">+45.0%</td></tr><tr><td class="num">2026-10-22</td><td><strong>BofA Securities (美银)</strong></td><td>Buy</td><td>上调（前值 $235）</td><td class="num tr up">$275.00</td><td class="num tr up">+77.2%</td></tr><tr><td class="num">2026-10-21</td><td><strong>UBS (瑞银)</strong></td><td>Buy</td><td>上调（前值 $210）</td><td class="num tr up">$230.00</td><td class="num tr up">+48.2%</td></tr></tbody>
+        </table>
+      </div>
+        
+      
+      <div class="sub-head">
+        <h3 class="sub-title">C. Q3 13F 前十大机构持仓明细（共 3,200 家 · 占总股本 49.35%）</h3>
+        <span class="pill pill-amber">季度 T+45 滞后 · 报告期 2026-09-30</span>
+      </div>
+      <div class="table-scroll" style="margin-bottom:12px;">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>机构名称</th>
+              <th class="tr">持股数量</th>
+              <th class="tr">按现价动态市值</th>
+              <th class="tr">占总股本</th>
+              <th class="tr">季度变动</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="num">1</td><td><strong>Alphabet Inc.</strong></td><td class="num tr">555.04M 股</td><td class="num tr">$86.12B</td><td class="num tr">6.73%</td><td class="num tr up">+0.7% 增持</td></tr><tr><td class="num">2</td><td>Valor Management LLC</td><td class="num tr">452.29M 股</td><td class="num tr">$70.17B</td><td class="num tr">5.48%</td><td class="num tr down">-10.2% 减持</td></tr><tr><td class="num">3</td><td>FMR, LLC (富达投资)</td><td class="num tr">248.29M 股</td><td class="num tr">$38.52B</td><td class="num tr">3.01%</td><td class="num tr down">-17.9% 减持</td></tr><tr><td class="num">4</td><td>Vy Capital Management</td><td class="num tr">241.32M 股</td><td class="num tr">$37.44B</td><td class="num tr">2.93%</td><td class="num tr down">-11.2% 减持</td></tr><tr><td class="num">5</td><td>Public Investment Fund (沙特 PIF)</td><td class="num tr">154.15M 股</td><td class="num tr">$23.92B</td><td class="num tr">1.87%</td><td class="num tr ">0.0% 持平</td></tr><tr><td class="num">6</td><td>BAMCO Inc. (Baron Capital)</td><td class="num tr">145.17M 股</td><td class="num tr">$22.52B</td><td class="num tr">1.76%</td><td class="num tr ">-0.4% 微减</td></tr><tr class="hi"><td class="num">7</td><td><strong>Nvidia Corp (英伟达)</strong></td><td class="num tr">130.47M 股</td><td class="num tr">$20.24B</td><td class="num tr">1.58%</td><td class="num tr up">+6.3% 增持</td></tr><tr><td class="num">8</td><td>Gigafund Management</td><td class="num tr">125.92M 股</td><td class="num tr">$19.54B</td><td class="num tr">1.53%</td><td class="num tr down">-26.7% 减持</td></tr><tr class="hi"><td class="num">9</td><td><strong>a16z Capital Management</strong></td><td class="num tr">121.78M 股</td><td class="num tr">$18.89B</td><td class="num tr">1.48%</td><td class="num tr up">+62.7% 增持</td></tr><tr><td class="num">10</td><td>Invesco Ltd. (含 QQQ ETF)</td><td class="num tr">116.89M 股</td><td class="num tr">$18.14B</td><td class="num tr">1.42%</td><td class="num tr up">+2929% 纳入</td></tr></tbody>
+        </table>
+      </div>
+      <div style="font-size:13.5px;color:var(--muted);margin-bottom:32px;line-height:1.68;">说明：13F 为 SEC 季度披露（季末后最长 T+45 天公布，仅含美股多头仓位、不含空头及 Q4 季中调仓）；动态市值按 $155.15 折算；Finviz 卖空比率 Short Float 仅 <strong>3.16%</strong>。结构分化清晰：早期 VC（Valor / Vy / Gigafund）上市后分批兑现，而产业战略方（Alphabet / Nvidia / a16z）与纳指被动资金（Invesco QQQ）逆势增配。</div>
+        
+      
+      <div class="sub-head">
+        <h3 class="sub-title">D. 宏观利率约束、期货仓位与市场情绪雷达</h3>
+        <span class="pill pill-amber">综合定性：偏拥挤 / 需防回撤</span>
+      </div>
+      <div class="macro-row-3"><div class="macro-card red"><div class="macro-k">10Y 美债收益率（FRED DGS10）</div><div class="macro-v down">5.02%</div><div class="macro-d">近 5 期飙升 <strong>+18 bps</strong> 突破 5% 关口，直接压制高 Beta（5.21）负 FCF 成长股估值。</div></div><div class="macro-card amber"><div class="macro-k">高收益债信用利差（HY OAS）</div><div class="macro-v ">3.55%</div><div class="macro-d">12-23 收窄 -34 bps 无系统性信贷危机，但 CNN 垃圾债需求子项仅 15.2 现分化。</div></div><div class="macro-card red"><div class="macro-k">CFTC 杠杆基金（E-Mini S&amp;P）</div><div class="macro-v down">-376.2k 手</div><div class="macro-d">12-21 周报单周剧烈增空 <strong>-199.9k</strong> 手；纳指期货杠杆基金同步转为净空 -9.96k 手。</div></div></div><div class="macro-row-2"><div class="macro-card red"><div class="macro-k">CBOE 全市场 Equity Put/Call &amp; CNN 恐贪</div><div class="macro-v down">0.44 · 期权贪婪 98.0</div><div class="macro-d">CNN 总分 54.3 虽属中性，但内部严重割裂——期权贪婪子项飙至 <strong>98.0</strong>，短线散户与动量资金年底追 Call 极度拥挤。</div></div><div class="macro-card amber"><div class="macro-k">中外公开舆论温度与预期差</div><div class="macro-v warn">中性偏热（存在两大盲区）</div><div class="macro-d">海内外热议星舰双回收技术突破，却普遍忽视 <strong>Cursor $23.38B 隐蔽留任 SBC</strong> 与 <strong>Apollo $51.3B 8.28% 高息租债</strong> 两大财务预期差。</div></div></div>
+        
+    </section>
+    
+
+    <section id="eq-redline" class="report-sec">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">05 · CATALYSTS &amp; THESIS INVALIDATION</div>
+          <h2 class="sec-title">2027-01-19 Q4 财报前核心观察点 &amp; 5 条基本面证伪红线</h2>
+        </div>
+        <span class="sec-meta">未来 1–3 个月胜负手与纪律风控触发器</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="sub-head" style="margin-top:0;"><h3 class="sub-title">关键催化与时间窗口</h3></div>
+          <div class="tl-stack"><div class="tl-row"><div class="tl-date">2026-12-28</div><div class="tl-body"><strong>圣诞休市后美股重开：</strong>观察 $157.5–$160 第一大 Call 墙压制是否引发短线获利盘回吐，以及节后流动性恢复后的量价承接。</div></div><div class="tl-row"><div class="tl-date">01-02 ~ 01-05</div><div class="tl-body"><strong>元旦机构再平衡检验：</strong>紧盯 10Y 美债能否回落至 <strong>4.75%</strong> 以下，以及 CFTC 对冲基金空单是否触发回踩 <strong>$130–$143</strong> 黄金建仓带。</div></div><div class="tl-row"><div class="tl-date">2027-01-15</div><div class="tl-body"><strong>全链最大月度 OpEx（105 万张）：</strong>财报前 4 日筹码大换手，重点关注 $155–$160 Call 解锁与 $125 Put 墙（45.2k）Gamma 扰动。</div></div><div class="tl-row crit"><div class="tl-date">2027-01-19</div><div class="tl-body"><strong>FY2026 Q4 财报 &amp; 1 月 Starship Flight 17：</strong>三大胜负手——营收超 <strong>$23B+</strong>、GAAP 稀释 EPS 扛住 Cursor SBC 守住 <strong>$0.40+</strong>、2027 全年营收指引超 <strong>$120B</strong>，叠加佛州星舰首飞复飞进展。</div></div></div>
+        </div>
+
+        <div class="redline-panel">
+          <h3>🛑 5 条基本面与结构证伪红线（触发即风控）</h3>
+          <ul class="rl-list"><li><span class="rl-num">1</span><div><strong>核心业绩与指引证伪：</strong>Q4 营收 <strong>&lt; $21.5B</strong>（大幅 Miss $22.64B），或稀释 EPS 转负 / 低于 <strong>$0.20</strong>（Cursor SBC 失控），或 2027 营收指引低于 <strong>$95B</strong>。</div></li><li><span class="rl-num">2</span><div><strong>超级大客户 / 现金流证伪：</strong> <strong>Anthropic（占 Q3 营收 34.5%）</strong>在 2027 年初触发 90 天取消条款或大幅砍单；或单季 CapEx 失控突破 <strong>$25B+</strong>。</div></li><li><span class="rl-num">3</span><div><strong>绝对现金牛失速证伪：</strong>Starlink 营业利润率跌破 <strong>38%</strong>（Q3 为 45.1%），或消费者 ARPU 跌破 <strong>$60/月</strong> 且订户增速骤降至 &lt; 40%。</div></li><li><span class="rl-num">4</span><div><strong>高管与公司治理证伪：</strong>核心管理层出现突破预设 10b5-1 计划的大额非捐赠公开市场抛售，或董事会重提关联方高溢价并购争议。</div></li><li><span class="rl-num">5</span><div><strong>价格结构铁底证伪：</strong>连续 2 个交易日有效收盘跌破 <strong>$124.50</strong>（战术减半预警线）或有效跌破 <strong>$118.00</strong>（跌穿 $120 铁墙终极硬止损线）。</div></li></ul>
+        </div>
+      </div>
+    </section>
+    
+
+    <footer class="editorial-footer">
+      <h4>数据源核验清单与专业免责声明</h4>
+      <div class="src-grid"><div><strong>• 行情、K 线与财务三表：</strong>公开美股行情与三表接口（采样 2026-12-25；技术均线按 136 个真实交易日剔除零量日重算）。</div><div><strong>• SEC EDGAR 官方原文：</strong>CIK 0001181412（FY2026 Q3 Form 10-Q、12-04/12-07 Form 8-K、Form 4 XML；2026-12-25 复核）。</div><div><strong>• 卖方共识与机构持仓：</strong>Yahoo Finance + StockAnalysis 交叉核验 + Finviz（2026-12-25；13F 存在季末 T+45 滞后且不含空头）。</div><div><strong>• 宏观、期货与期权链：</strong>FRED CSV（DGS10 / HY OAS / VIX）、CFTC 每周 TFF（12-21 报告）、CNN 恐贪、CBOE 全量延迟期权链（4,666 合约）。</div></div>
+      <div class="legal-line"><strong>免责声明：</strong>本报告全部数据均采自 2026-12-25 公开市场及监管披露原文，仅供独立投资研究与框架交流参考，不构成任何证券买卖要约、收益承诺或投资建议。美股高成长及高波动标的（Beta 5.21）存在显著回撤风险，投资者应结合自身风险承受能力独立审慎决策。</div>
+    </footer>
+    
+</main>
+
+<div id="chart-tooltip" class="chart-tooltip" role="tooltip"></div>
+
+<script>
+(function () {
+  function updateScrollState() {
+    var doc = document.documentElement;
+    var scrollTop = window.scrollY || doc.scrollTop || 0;
+    var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+    var bar = document.getElementById('read-progress');
+    if (bar) bar.style.width = pct.toFixed(1) + '%';
+
+    var links = document.querySelectorAll('#toc-equity .toc-link');
+    var currentId = null;
+    links.forEach(function (link) {
+      var targetId = link.getAttribute('href').slice(1);
+      var sec = document.getElementById(targetId);
+      if (sec) {
+        var rect = sec.getBoundingClientRect();
+        if (rect.top <= 185) currentId = targetId;
+      }
+    });
+    if (!currentId && links.length) currentId = links[0].getAttribute('href').slice(1);
+    links.forEach(function (link) {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  window.addEventListener('resize', updateScrollState, { passive: true });
+  updateScrollState();
+
+  var tip = document.getElementById('chart-tooltip');
+  if (tip) {
+    document.querySelectorAll('[data-tip]').forEach(function (el) {
+      el.addEventListener('mouseenter', function (e) {
+        tip.innerHTML = el.getAttribute('data-tip');
+        tip.classList.add('show');
+        moveTip(e);
+      });
+      el.addEventListener('mousemove', moveTip);
+      el.addEventListener('mouseleave', function () { tip.classList.remove('show'); });
+    });
+  }
+  function moveTip(e) {
+    if (!tip) return;
+    var pad = 14;
+    var x = e.clientX + pad;
+    var y = e.clientY + pad;
+    var r = tip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 12) x = e.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 12) y = e.clientY - r.height - pad;
+    tip.style.left = Math.max(8, x) + 'px';
+    tip.style.top = Math.max(8, y) + 'px';
+  }
+})();
+</script>
+
+</body>
+</html>

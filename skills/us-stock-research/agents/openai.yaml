@@ -1,0 +1,4 @@
+interface:
+  display_name: "US Stock Research"
+  short_description: "Institutional 4-layer US equity research with zero-key data scripts and flagship HTML report rendering."
+  default_prompt: "Use $us-stock-research to analyze a US stock ticker across fundamentals, SEC filings, consensus/13F, macro/options positioning, and generate a flagship HTML research report."
