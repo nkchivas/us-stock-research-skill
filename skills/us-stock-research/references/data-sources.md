@@ -41,7 +41,7 @@ python scripts/fetch_news_sentiment.py SPCX --company "SpaceX" --cn-name "SpaceX
 
 | 模块 | 公开接口路径（`https://api.backpack.exchange`） | 更新频率 | 投研用途与注意事项 |
 | :--- | :--- | :---: | :--- |
-| **证券清单与指示性报价** | `GET /api/v1/securities`、`GET /api/v1/stockIndicativeQuote?symbol={TICKER}.US&side=Bid&quantity=1` | 准实时 | 盘前/盘中/盘后/夜盘报价与交易时段核验 |
+| **证券清单与指示性报价** | `GET /wapi/v1/stocks/snapshots`、`GET /api/v1/stockIndicativeQuote?symbol={TICKER}.US&side=Bid&quantity=1` | 准实时 | 盘前/盘中/盘后/夜盘报价与交易时段核验 |
 | **外部美股历史 K 线** | `GET /api/v1/klines?symbol={TICKER}.US_USDC&interval=1d&startTime=...&source=External` | 日频 | 传 `source=External` 获取全美股外部市场 OHLCV（用于重算 MA10/20/50/100、HV、ATR，建议剔除零成交量休市日） |
 | **公司档案、快照、估值与同业** | `GET /wapi/v1/stocks/snapshots`、`/{TICKER}/profile`、`/{TICKER}/stats`、`/{TICKER}/related` | 准实时 / 日频 | `/wapi/v1/stocks/*` 属官网前端公开接口，非正式 Exchange API 文档接口，脚本已做独立容错降级 |
 | **完整财务三表与质量指标** | `incomeStatement`、`balanceSheetStatement`、`cashFlowStatement`、`keyMetricsTtm`、`ratiosTtm`、`earningsForecast` | 季频 / 年频 | **双口径净负债提示**：财报 `netDebt` 通常仅扣现金及等价物，不含短期投资；脚本并列输出 `cashAndShortTermInvestments` 与广义净负债 |
@@ -62,7 +62,7 @@ python scripts/fetch_news_sentiment.py SPCX --company "SpaceX" --cn-name "SpaceX
 
 | 模块 | SEC 官方接口与机制 | 更新频率 | 合规与局限性说明 |
 | :--- | :--- | :---: | :--- |
-| **CIK 解析** | 主源 `www.sec.gov/files/company_tickers.json`（本地临时目录 24h 缓存）；备源 Backpack `/profile`；支持 `--cik` 直传 | 日频 | 强制携带合规 `User-Agent`（优先读 `SEC_USER_AGENT` 环境变量），全局限速 `<= 5.5 req/s`（低于 SEC 10 req/s 上限）并支持 `429/503` 指数退避 |
+| **CIK 解析** | 主源 `www.sec.gov/files/company_tickers.json`（本地临时目录 24h 缓存）；备源 Backpack `/profile`；支持 `--cik` 直传 | 日频 | 强制携带合规 `User-Agent`（优先读 `SEC_USER_AGENT` 环境变量），全局限速 `<= 5.5 req/s`（低于 SEC 10 req/s 上限）并对 `429/500/502/503/504` 做线性退避重试（1.2s/2.4s，最多 2 次重试） |
 | **Form 4 XML 精准解析** | 自动剥离 `xsl*/` 前缀直读原始 XML | T+2 工作日内 | 精准提取 `transactionCode`（`P` 买 / `S` 卖 / `G` 捐赠 / `M` 行权 / `C` 转换 / `F` 缴税预扣 / `A` 授予）与 `aff10b5One`（10b5-1 预设交易计划）及关键注脚 |
 | **Form 8-K 摘要** | 拉取近期 8-K 主 HTML，清理 iXBRL 后提取 `Item X.XX` 映射与正文摘要 | 重大事件 4 个工作日内 | 若完整新闻稿或协议位于 `Exhibit 99.1 / 10.1`，需点击输出中的 SEC 原文链接查看附件 |
 | **10-Q / 10-K 六大附注** | 清理 HTML/XBRL 隐藏块，识别全量 `Note N` 结构并按 6 大投研主题加权提取高信噪比段落 | 季频 / 年频 | 覆盖分部、大客户集中度、商誉并购、SBC、债租/增发、诉讼监管；重仓决策前须点击原文核验完整附注表格 |

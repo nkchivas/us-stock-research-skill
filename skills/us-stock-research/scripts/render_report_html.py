@@ -87,30 +87,77 @@ def pill_class(tone: str | None) -> str:
     }.get((tone or "").lower(), "pill-navy")
 
 
-def fmt_price(val: float | int | None, currency: str = "$") -> str:
+def _is_finite_number(val: object) -> bool:
+    """拒绝 None / NaN / Infinity —— 审计发现 nan 会一路输出 '$nan' 或静默拉歪坐标轴。"""
     if val is None:
-        return "N/A"
-    v = float(val)
-    if abs(v) >= 1000:
-        return f"{currency}{v:,.0f}" if abs(v - round(v)) < 1e-6 else f"{currency}{v:,.2f}"
-    if abs(v - round(v)) < 1e-6 and abs(v) >= 20:
-        return f"{currency}{v:.0f}"
-    return f"{currency}{v:.2f}"
+        return False
+    try:
+        v = float(val)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(v)
 
 
-def fmt_price_exact(val: float | int | None, currency: str = "$") -> str:
-    if val is None:
-        return "N/A"
-    v = float(val)
-    if abs(v) >= 10000:
-        return f"{currency}{v:,.0f}"
+def _money(v: float, currency: str) -> str:
+    """负值输出 '-$1,500' 而非 '$-1,500'。"""
+    if v < 0:
+        return f"-{currency}{abs(v):,.2f}"
     return f"{currency}{v:,.2f}"
 
 
-def fmt_oi(val: float | int | None) -> str:
+_COLOR_RE = re.compile(r"^(?:#[0-9A-Fa-f]{3,8}|var\(--[A-Za-z0-9_-]+\)|none|transparent)$")
+
+
+def _parse_num(val: object, default: float = 0.0) -> float:
+    """容错数值解析：None / 千分位逗号字符串 / NaN / 非法值 -> default，绝不抛异常。"""
     if val is None:
+        return default
+    if isinstance(val, (int, float)):
+        return float(val) if math.isfinite(float(val)) else default
+    try:
+        s = str(val).replace(",", "").replace("$", "").replace("%", "").strip()
+        v = float(s)
+    except (TypeError, ValueError):
+        return default
+    return v if math.isfinite(v) else default
+
+
+def _safe_color(val: object, default: str = "#142B4E") -> str:
+    """颜色值白名单：仅放行 hex / var(--*) / none / transparent。
+
+    esc() 已挡属性突破（引号/尖括号转义），但阻止不了 'red;position:fixed'
+    这类值级 CSS 注入进 style 属性；上游 JSON 不可信时这层白名单是最后防线。
+    """
+    s = str(val or "").strip()
+    return s if _COLOR_RE.match(s) else default
+
+
+def fmt_price(val: float | int | None, currency: str = "$") -> str:
+    if not _is_finite_number(val):
+        return "N/A"
+    v = float(val)  # type: ignore[arg-type]
+    if abs(v) >= 1000:
+        if abs(v - round(v)) < 1e-6:
+            return f"-{currency}{abs(v):,.0f}" if v < 0 else f"{currency}{v:,.0f}"
+        return _money(v, currency)
+    if abs(v - round(v)) < 1e-6 and abs(v) >= 20:
+        return f"-{currency}{abs(v):.0f}" if v < 0 else f"{currency}{v:.0f}"
+    return _money(v, currency)
+
+
+def fmt_price_exact(val: float | int | None, currency: str = "$") -> str:
+    if not _is_finite_number(val):
+        return "N/A"
+    v = float(val)  # type: ignore[arg-type]
+    if abs(v) >= 10000:
+        return f"-{currency}{abs(v):,.0f}" if v < 0 else f"{currency}{v:,.0f}"
+    return _money(v, currency)
+
+
+def fmt_oi(val: float | int | None) -> str:
+    if not _is_finite_number(val):
         return "0"
-    v = float(val)
+    v = float(val)  # type: ignore[arg-type]
     if abs(v) >= 1e6:
         return f"{v / 1e6:.2f}M"
     if abs(v) >= 1e3:
@@ -119,7 +166,7 @@ def fmt_oi(val: float | int | None) -> str:
 
 
 def fmt_pct_diff(target: float, base: float) -> str:
-    if base <= 0:
+    if not _is_finite_number(target) or not _is_finite_number(base) or base <= 0:
         return "N/A"
     pct = (target / base - 1.0) * 100.0
     sign = "+" if pct >= 0 else ""
@@ -328,10 +375,10 @@ def render_svg_price_ladder(data: dict[str, Any]) -> str:
     # Distribute OI walls into bands
     max_oi = 1.0
     for w in walls:
-        p_oi = float(w.get("put_oi") or 0)
-        c_oi = float(w.get("call_oi") or 0)
+        p_oi = _parse_num(w.get("put_oi"))
+        c_oi = _parse_num(w.get("call_oi"))
         max_oi = max(max_oi, p_oi, c_oi)
-        strike = float(w.get("strike") or 0)
+        strike = _parse_num(w.get("strike"))
         b_idx = w.get("band_index")
         if b_idx is None or not (0 <= int(b_idx) < n_bands):
             b_idx = _assign_band_index(strike, bands)
@@ -512,9 +559,9 @@ def render_svg_price_ladder(data: dict[str, Any]) -> str:
 
             elif kind == "wall":
                 w = it["wall"]
-                p_oi = float(w.get("put_oi") or 0)
-                c_oi = float(w.get("call_oi") or 0)
-                strike = float(w.get("strike") or 0)
+                p_oi = _parse_num(w.get("put_oi"))
+                c_oi = _parse_num(w.get("call_oi"))
+                strike = _parse_num(w.get("strike"))
                 hi = (w.get("highlight") or "").lower()
                 bar_h = 23.0 if hi in ("major", "put_major", "call_major", "iron") else 20.0
                 bar_y = cy - bar_h / 2.0
@@ -1467,7 +1514,7 @@ def render_section_ladder(data: dict[str, Any]) -> str:
     footer_html = ""
     if legend_items or ladder.get("footer_hint"):
         leg_spans = "\n".join(
-            f'<span><i class="swatch" style="background:{esc(it.get("color", "#142B4E"))}"></i>{esc(it.get("text", ""))}</span>'
+            f'<span><i class="swatch" style="background:{_safe_color(it.get("color"))}"></i>{esc(it.get("text", ""))}</span>'
             for it in legend_items
         )
         hint = esc(ladder.get("footer_hint", "悬停任意柱体查看行权价详情"))
@@ -1553,7 +1600,7 @@ def render_section_ladder(data: dict[str, Any]) -> str:
                 bar_rows.append(
                     '<div class="rr-line">'
                     f'<span>{esc(rb.get("label", ""))}</span>'
-                    f'<div class="rr-track"><div class="rr-fill" style="width:{pct_w:.1f}%;background:{esc(b_color)};"></div></div>'
+                    f'<div class="rr-track"><div class="rr-fill" style="width:{pct_w:.1f}%;background:{_safe_color(b_color, "var(--navy)")};"></div></div>'
                     f'<strong class="num {tone_class(rb.get("tone"))} tr">{esc(rb.get("ratio", ""))}</strong>'
                     '</div>'
                 )
@@ -1635,7 +1682,7 @@ def render_section_financials(data: dict[str, Any]) -> str:
             # Avoid overflowing very narrow slices
             slice_text = f"{short_nm} {share:.1f}%" if w_pct >= 11.5 else (f"{share:.0f}%" if w_pct >= 6.0 else "")
             slices.append(
-                f'<div class="seg-slice" style="width:{w_pct:.1f}%;background:{esc(bg)};" title="{esc(s.get("name", ""))} {share:.1f}%">{esc(slice_text)}</div>'
+                f'<div class="seg-slice" style="width:{w_pct:.1f}%;background:{_safe_color(bg)};" title="{esc(s.get("name", ""))} {share:.1f}%">{esc(slice_text)}</div>'
             )
             c_cls = f' {s["card_tone"]}' if s.get("card_tone") in ("green", "brass") else seg_card_cls[idx % len(seg_card_cls)]
             badge = (
@@ -2136,6 +2183,20 @@ CSS_STYLES = """
     background: linear-gradient(90deg, var(--navy) 0%, var(--brass-light) 100%);
     z-index: 120;
     transition: width 0.08s linear;
+  }
+
+  /* Fictional-demo banner (meta.fictional=true) */
+  .fictional-banner {
+    position: sticky;
+    top: 0;
+    z-index: 130;
+    background: repeating-linear-gradient(45deg, #8F6A20 0, #8F6A20 16px, #7A5A1B 16px, #7A5A1B 32px);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 8px 14px;
   }
 
   /* Sticky Top Editorial Header */
@@ -2886,7 +2947,7 @@ CSS_STYLES = """
   /* Clean Print / Export PDF */
   @media print {
     body { background: #fff !important; }
-    .read-progress, .top-bar, .mobile-scroll-hint { display: none !important; }
+    .read-progress, .top-bar, .mobile-scroll-hint, .fictional-banner { display: none !important; }
     .page-shell { max-width: 100%; padding: 0; }
     .cover-card, .report-sec, .editorial-footer, .chart-card {
       box-shadow: none !important;
@@ -2987,6 +3048,17 @@ def render_report(data: dict[str, Any]) -> str:
         ]
     )
 
+    # 虚构演示情景横幅：payload 声明 meta.fictional=true 时在报告最顶部
+    # 渲染醒目横幅，防止示例数据被误读为真实研报（审计修复点）
+    fictional_banner = ""
+    if meta.get("fictional"):
+        fictional_banner = (
+            '<div class="fictional-banner" role="alert">'
+            "⚠️ 示例数据 · FICTIONAL DEMO — 本报告为虚构演示情景，全部数字为示例，"
+            "非真实市场数据或投资建议"
+            "</div>"
+        )
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -3000,6 +3072,7 @@ def render_report(data: dict[str, Any]) -> str:
 <body>
 
 <div id="read-progress" class="read-progress"></div>
+{fictional_banner}
 
 <nav class="top-bar" aria-label="主导航">
   <div class="top-bar-inner">
@@ -3078,7 +3151,12 @@ def main() -> int:
         print(f"Error: input JSON not found: {in_path}", file=sys.stderr)
         return 1
 
-    data = json.loads(in_path.read_text(encoding="utf-8"))
+    # parse_constant 将 NaN/Infinity 映射为 None —— 下游按缺失字段优雅降级，
+    # 防止 '$nan' 文本或坐标轴比例失真（审计修复点）
+    data = json.loads(
+        in_path.read_text(encoding="utf-8"),
+        parse_constant=lambda _c: None,
+    )
     if args.validate:
         warns = validate_payload(data)
         for w in warns:

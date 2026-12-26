@@ -28,6 +28,7 @@ import datetime as dt
 import email.utils
 import html as htmllib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -40,6 +41,17 @@ from typing import Any
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
+
+# http_common 与本脚本同目录：脚本被直接执行时 sys.path[0] 已是脚本目录；
+# 若被其他入口以模块方式导入（此时 sys.path 可能不含脚本目录），兜底加入。
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+import http_common  # noqa: E402
+
+# Google News 4 路并发共用一个 limiter：全局限速（默认 ≤5.5 req/s）+ 每 host 2 并发槽
+_GNEWS_LIMITER = http_common.RateLimiter()
+_GNEWS_HOST = "news.google.com"
 
 CHROME_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -196,14 +208,25 @@ def fetch_google_news_rss(
         "https://news.google.com/rss/search?"
         + urllib.parse.urlencode({"q": query, "hl": hl, "gl": gl, "ceid": ceid})
     )
-    ok, status, body = http_get_text(
-        url,
-        user_agent=CHROME_UA,
-        timeout=14,
-        accept="application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-    )
-    if not ok:
-        return {"ok": False, "status": status, "error": body, "query": query, "url": url, "items": []}
+    # 内部委托 http_common.fetch_text：真指数退避重试 429/5xx、尊重 Retry-After、
+    # 403/404 不重试直接报错；返回 dict 的 key 与取值口径保持不变。
+    try:
+        with _GNEWS_LIMITER.throttle(_GNEWS_HOST):
+            body, _resp_headers = http_common.fetch_text(
+                url,
+                timeout=14,
+                retries=3,
+                headers=http_common.headers_with_ua({
+                    "User-Agent": CHROME_UA,
+                    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+                    "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8",
+                }),
+            )
+        status = 200
+    except http_common.HttpError as exc:
+        return {"ok": False, "status": exc.status, "error": str(exc), "query": query, "url": url, "items": []}
+    except Exception as exc:
+        return {"ok": False, "status": 0, "error": str(exc), "query": query, "url": url, "items": []}
 
     try:
         root = ET.fromstring(body.encode("utf-8"))

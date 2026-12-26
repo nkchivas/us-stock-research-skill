@@ -3,6 +3,7 @@
     "ticker": "SPCX",
     "company_name": "SpaceX",
     "exchange": "NASDAQ",
+    "fictional": true,
     "cik": "0001181412",
     "report_date": "2026-12-25",
     "sector": "AEROSPACE & AI INFRASTRUCTURE",
@@ -14,13 +15,14 @@
     "chips": [
       {"text": "NASDAQ: SPCX", "style": "navy"},
       {"text": "IPO 2026-06-12 @ $135.00", "style": "brass"},
-      {"text": "深度基本面与价位决策", "style": "navy"}
+      {"text": "深度基本面与价位决策", "style": "navy"},
+      {"text": "示例数据 · FICTIONAL DEMO", "style": "brass"}
     ],
     "price_meta": [
       {"label": "12-24 收盘", "value": "$155.15"},
       {"label": "近 1 月涨幅", "value": "+23.2%", "tone": "up"},
       {"label": "52W 区间", "value": "$104.83 – $225.64"},
-      {"label": "Beta", "value": "5.21", "tone": "down"}
+      {"label": "Beta（200 周回归窗口）", "value": "5.21", "tone": "down"}
     ],
     "thesis": "**核心投资论点：**SpaceX 已完成向「发射 + 星链 + 垂直整合 AI 算力与应用（SI）」三引擎巨无霸的跃迁，Q3 营收同比飙升 **+161.4%** 并首次实现 GAAP 盈利。但在 **$155.15** 现价位置，股价 1 个月大涨 +23.2% 且紧贴全周期第一大 Call 压力墙 **$160（260.4k）**，叠加 10Y 美债突破 **5.02%** 与 **Cursor 并购 $23.38B 留任 SBC** 将在 Q4 首全季压制 GAAP EPS，现价追高盈亏比仅 {down:0.90 : 1}。机构策略宜静待回踩 **$130–$143 强支撑建仓带**分批布局（盈亏比跃升至 {up:3.2 : 1 – 4.9 : 1}）。"
   },
@@ -28,7 +30,7 @@
     "rating": "观望等回调",
     "rating_en": "WAIT FOR PULLBACK",
     "rr_label": "现价追高盈亏比",
-    "rr_value": "0.90 : 1",
+    "rr_value": "0.65 : 1",
     "rr_note": "安全边际偏薄",
     "rr_tone": "down",
     "points": [
@@ -43,7 +45,7 @@
       "badge": "偏贵",
       "badge_tone": "amber",
       "value": "$2.10T",
-      "footnote": "Fwd P/E {num:37.62x} · FY27E EV/Rev {num:18.7x}"
+      "footnote": "Fwd P/E {num:37.62x}（隐含 fwd EPS $4.12 · FY27E 一致预期） · FY27E EV/Rev {num:18.7x}"
     },
     {
       "label": "广义净现金",
@@ -73,7 +75,7 @@
       "badge_tone": "red",
       "value": "89.9%",
       "value_tone": "down",
-      "footnote": "箱体 [$112.93, $159.90] · 距 $160 仅 {warn:+3.1%}"
+      "footnote": "箱体分位=收盘价处于近 30 日区间 [$112.93, $159.90] 的位置 · 距 $160 仅 {warn:+3.1%}"
     }
   ],
   "price_ladder": {
@@ -289,7 +291,7 @@
   },
   "entry_strategy": {
     "title": "客观美股现货分批建仓框架与盈亏比测算（公开股票视角）",
-    "badge": "目标合成成本 $136.50 · 建议单票仓位上限 ≤ 12%–15%",
+    "badge": "目标合成成本 $136.50 · 建议单票仓位上限 ≤ 12%–15% · 止损/止盈百分比均以合成成本为基准",
     "badge_tone": "green",
     "tranches": [
       {
@@ -311,7 +313,7 @@
     ],
     "rr_title": "盈亏比（R:R）对比 · 第一止盈目标 $175 / 第二目标 $195",
     "rr_bars": [
-      {"label": "现价 $155.15 追高", "ratio": "0.90 : 1", "bar_pct": 18, "tone": "down", "color": "var(--red-mid)"},
+      {"label": "现价 $155.15 追高", "ratio": "0.65 : 1", "bar_pct": 13, "tone": "down", "color": "var(--red-mid)"},
       {"label": "回调 $136.50 → $175", "ratio": "3.20 : 1", "bar_pct": 65, "tone": "up", "color": "var(--green-mid)"},
       {"label": "回调 $136.50 → $195", "ratio": "4.90 : 1", "bar_pct": 96, "tone": "up", "color": "#14532D"}
     ],
@@ -369,7 +371,7 @@
         "estimate_badge_sub": "EPS $0.39",
         "eps_label": "2027-01-19 揭晓",
         "eps_tone": "navy",
-        "tooltip": "**FY26 Q4E (2027-01-19 华尔街共识)**\n一致预期营收 $22.64B (QoQ +55.4%) · 稀释 EPS $0.39\n需警惕 Cursor 首全季留任 SBC 压制 GAAP EPS"
+        "tooltip": "**FY26 Q4E (2027-01-19 华尔街共识)**\n一致预期营收 $22.64B (QoQ +55.3%) · 稀释 EPS $0.39\n需警惕 Cursor 首全季留任 SBC 压制 GAAP EPS"
       }
     ],
     "cashflow_unit": "$B",
@@ -422,7 +424,7 @@
     },
     "quality_kpis": {
       "title": "D. 资产负债质量、订单可见度与资本效率（3×2 核心指标）",
-      "subtitle": "总股本 135.81 亿股 · TTM CapEx / 营收 171.8% · 零分红",
+      "subtitle": "总股本 135.4 亿股 · TTM CapEx / 营收 171.8% · 零分红",
       "items": [
         {"label": "总积压订单 Backlog", "value": "$62.96B", "desc": "其中 67%（约 $42.2B）预计未来 12 个月确认营收"},
         {"label": "预收递延收入", "value": "$17.52B", "desc": "较 2025 年底暴增 +44.6%，客户预付现金充沛"},
@@ -495,7 +497,7 @@
     "section_title": "卖方一致预期、Q3 13F 前十大机构持仓与宏观情绪雷达",
     "section_meta": "采样：2026-12-25 13:34 CST（Yahoo Finance · StockAnalysis · Finviz · FRED · CFTC）",
     "chart_title": "A. 华尔街卖方目标价共识刻度（40 家均值 $254.10 · 中位 $242.50）",
-    "chart_sub": "StockAnalysis 37 家交叉核验：均值 $253.95 · 中位 $245.00 · 区间 $100–$800",
+    "chart_sub": "StockAnalysis 37 家交叉核验（子集）：均值 $253.95 · 中位 $245.00 · 区间 $100–$800 · 口径：40 家=给出目标价家数 / 43 家=给出评级家数 / 37 家=StockAnalysis 覆盖子集",
     "current_price": 155.15,
     "target_low": 70.0,
     "target_median": 242.5,
@@ -508,7 +510,7 @@
       "hold": 6,
       "sell": 3,
       "strong_sell": 0,
-      "summary_label": "43 家机构评级分布（综合评分 1.72 Buy · 买入占比 79.1%）"
+      "summary_label": "43 家机构评级分布（综合评分 2.09 Buy · 买入占比 79.1%）"
     },
     "broker_title": "B. 近期华尔街大行最新评级与目标价动态",
     "broker_subtitle": "覆盖 2026-10 至 2026-12 主流外资投行报告",
@@ -527,18 +529,18 @@
     "badge": "季度 T+45 滞后 · 报告期 2026-09-30",
     "badge_tone": "amber",
     "top_holders": [
-      {"rank": 1, "name": "Alphabet Inc.", "shares": "555.04M 股", "value": "$86.12B", "pct_out": "6.73%", "change": "+0.7% 增持", "change_tone": "up"},
-      {"rank": 2, "name": "Valor Management LLC", "shares": "452.29M 股", "value": "$70.17B", "pct_out": "5.48%", "change": "-10.2% 减持", "change_tone": "down"},
-      {"rank": 3, "name": "FMR, LLC (富达投资)", "shares": "248.29M 股", "value": "$38.52B", "pct_out": "3.01%", "change": "-17.9% 减持", "change_tone": "down"},
-      {"rank": 4, "name": "Vy Capital Management", "shares": "241.32M 股", "value": "$37.44B", "pct_out": "2.93%", "change": "-11.2% 减持", "change_tone": "down"},
-      {"rank": 5, "name": "Public Investment Fund (沙特 PIF)", "shares": "154.15M 股", "value": "$23.92B", "pct_out": "1.87%", "change": "0.0% 持平"},
-      {"rank": 6, "name": "BAMCO Inc. (Baron Capital)", "shares": "145.17M 股", "value": "$22.52B", "pct_out": "1.76%", "change": "-0.4% 微减"},
-      {"rank": 7, "name": "Nvidia Corp (英伟达)", "shares": "130.47M 股", "value": "$20.24B", "pct_out": "1.58%", "change": "+6.3% 增持", "change_tone": "up", "highlight": true},
-      {"rank": 8, "name": "Gigafund Management", "shares": "125.92M 股", "value": "$19.54B", "pct_out": "1.53%", "change": "-26.7% 减持", "change_tone": "down"},
-      {"rank": 9, "name": "a16z Capital Management", "shares": "121.78M 股", "value": "$18.89B", "pct_out": "1.48%", "change": "+62.7% 增持", "change_tone": "up", "highlight": true},
-      {"rank": 10, "name": "Invesco Ltd. (含 QQQ ETF)", "shares": "116.89M 股", "value": "$18.14B", "pct_out": "1.42%", "change": "+2929% 纳入", "change_tone": "up"}
+      {"rank": 1, "name": "Alphabet Inc.", "shares": "555.04M 股", "value": "$86.12B", "pct_out": "4.10%", "change": "+0.7% 增持", "change_tone": "up"},
+      {"rank": 2, "name": "Valor Management LLC", "shares": "452.29M 股", "value": "$70.17B", "pct_out": "3.34%", "change": "-10.2% 减持", "change_tone": "down"},
+      {"rank": 3, "name": "FMR, LLC (富达投资)", "shares": "248.29M 股", "value": "$38.52B", "pct_out": "1.83%", "change": "-17.9% 减持", "change_tone": "down"},
+      {"rank": 4, "name": "Vy Capital Management", "shares": "241.32M 股", "value": "$37.44B", "pct_out": "1.78%", "change": "-11.2% 减持", "change_tone": "down"},
+      {"rank": 5, "name": "Public Investment Fund (沙特 PIF)", "shares": "154.15M 股", "value": "$23.92B", "pct_out": "1.14%", "change": "0.0% 持平"},
+      {"rank": 6, "name": "BAMCO Inc. (Baron Capital)", "shares": "145.17M 股", "value": "$22.52B", "pct_out": "1.07%", "change": "-0.4% 微减"},
+      {"rank": 7, "name": "Nvidia Corp (英伟达)", "shares": "130.47M 股", "value": "$20.24B", "pct_out": "0.96%", "change": "+6.3% 增持", "change_tone": "up", "highlight": true},
+      {"rank": 8, "name": "Gigafund Management", "shares": "125.92M 股", "value": "$19.54B", "pct_out": "0.93%", "change": "-26.7% 减持", "change_tone": "down"},
+      {"rank": 9, "name": "a16z Capital Management", "shares": "121.78M 股", "value": "$18.89B", "pct_out": "0.90%", "change": "+62.7% 增持", "change_tone": "up", "highlight": true},
+      {"rank": 10, "name": "Invesco Ltd. (含 QQQ ETF)", "shares": "116.89M 股", "value": "$18.14B", "pct_out": "0.86%", "change": "+2929% 纳入", "change_tone": "up"}
     ],
-    "footnote": "说明：13F 为 SEC 季度披露（季末后最长 T+45 天公布，仅含美股多头仓位、不含空头及 Q4 季中调仓）；动态市值按 $155.15 折算；Finviz 卖空比率 Short Float 仅 **3.16%**。结构分化清晰：早期 VC（Valor / Vy / Gigafund）上市后分批兑现，而产业战略方（Alphabet / Nvidia / a16z）与纳指被动资金（Invesco QQQ）逆势增配。"
+    "footnote": "说明：13F 为 SEC 季度披露（季末后最长 T+45 天公布，仅含美股多头仓位、不含空头及 Q4 季中调仓）；动态市值按 $155.15 折算；持仓占比统一按总股本 135.4 亿股计算；Finviz 卖空比率 Short Float 仅 **3.16%**。结构分化清晰：早期 VC（Valor / Vy / Gigafund）上市后分批兑现，而产业战略方（Alphabet / Nvidia / a16z）与纳指被动资金（Invesco QQQ）逆势增配。"
   },
   "macro_sentiment": {
     "title": "D. 宏观利率约束、期货仓位与市场情绪雷达",
@@ -621,6 +623,6 @@
       "**• 卖方共识与机构持仓：**Yahoo Finance + StockAnalysis 交叉核验 + Finviz（2026-12-25；13F 存在季末 T+45 滞后且不含空头）。",
       "**• 宏观、期货与期权链：**FRED CSV（DGS10 / HY OAS / VIX）、CFTC 每周 TFF（12-21 报告）、CNN 恐贪、CBOE 全量延迟期权链（4,666 合约）。"
     ],
-    "disclaimer": "**免责声明：**本报告全部数据均采自 2026-12-25 公开市场及监管披露原文，仅供独立投资研究与框架交流参考，不构成任何证券买卖要约、收益承诺或投资建议。美股高成长及高波动标的（Beta 5.21）存在显著回撤风险，投资者应结合自身风险承受能力独立审慎决策。"
+    "disclaimer": "**免责声明：**本报告为**虚构演示情景**（SPCX 非真实上市公司，全部数字为示例数据），仅供框架演示与方法参考，不构成任何证券买卖要约、收益承诺或投资建议。美股高成长及高波动标的（示例 Beta 5.21）存在显著回撤风险，投资者应结合自身风险承受能力独立审慎决策。"
   }
 }

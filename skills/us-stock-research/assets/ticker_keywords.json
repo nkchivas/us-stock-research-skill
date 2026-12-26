@@ -1,0 +1,13 @@
+{
+  "_comment": "Per-ticker extra keywords for fetch_sec_filings.py 10-Q/10-K theme scanning. Default themes are generic; ticker-specific product/company names belong here, not in the code. Keys are theme 'key' values; each entry may add 'keywords' (regex strings, appended to theme keywords) and/or 'note_patterns' (appended to note title patterns).",
+  "SPCX": {
+    "segment": {
+      "keywords": ["\\bstarlink\\b", "\\bsuper intelligence\\b"],
+      "note_patterns": []
+    },
+    "goodwill_acquisition": {
+      "keywords": ["\\banysphere\\b", "\\bcursor\\b", "\\bpoolside\\b", "\\bhugging face\\b"],
+      "note_patterns": ["\\bpoolside"]
+    }
+  }
+}

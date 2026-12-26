@@ -662,7 +662,7 @@ def collect_consensus_holdings(
     recent_ratings: int = 10,
 ) -> dict[str, Any]:
     sym = ticker.strip().upper().replace(".US", "")
-    fetched_at = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # UTC ISO，与其他脚本 sampled_at_utc 口径一致
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         fut_yahoo = pool.submit(fetch_yahoo_quote_summary, sym)

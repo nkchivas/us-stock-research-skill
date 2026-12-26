@@ -115,8 +115,6 @@ TENQ_THEMES: list[dict[str, Any]] = [
             r"\boperating (?:income|loss)\b",
             r"\bdisaggregat",
             r"\bdata center\b",
-            r"\bstarlink\b",
-            r"\bsuper intelligence\b",
             r"\blaunch\b",
             r"\bgeographic\b",
             r"\brevenue[s]?\s+(?:was|were|increased|decreased|by)\b",
@@ -148,7 +146,7 @@ TENQ_THEMES: list[dict[str, Any]] = [
     {
         "key": "goodwill_acquisition",
         "title": "商誉与并购 (Goodwill / Acquisition)",
-        "note_patterns": [r"\bgoodwill", r"\bintangible", r"\bacquisition", r"\bbusiness combination", r"\bpending", r"\bpoolside"],
+        "note_patterns": [r"\bgoodwill", r"\bintangible", r"\bacquisition", r"\bbusiness combination", r"\bpending"],
         "keywords": [
             r"\bgoodwill\b",
             r"\bpurchase consideration\b",
@@ -157,14 +155,10 @@ TENQ_THEMES: list[dict[str, Any]] = [
             r"\bacquisition\b",
             r"\bbusiness combination\b",
             r"\bmerger agreement\b",
-            r"\banysphere\b",
-            r"\bcursor\b",
-            r"\bpoolside\b",
-            r"\bhugging face\b",
             r"\bacquired\b",
             r"\bimpairment\b",
         ],
-        "must_match": r"(?:goodwill|purchase consideration|purchase price|business combination|merger agreement|acquisition|acquired|anysphere|cursor|poolside|hugging face)",
+        "must_match": r"(?:goodwill|purchase consideration|purchase price|business combination|merger agreement|acquisition|acquired)",
         "require_context": False,
     },
     {
@@ -229,6 +223,40 @@ TENQ_THEMES: list[dict[str, Any]] = [
         "require_context": False,
     },
 ]
+
+
+def load_ticker_keyword_overrides(ticker: str) -> dict[str, dict[str, Any]]:
+    """读取 per-ticker 关键词覆盖配置（assets/ticker_keywords.json）。
+
+    返回 {theme_key: {"keywords": [...], "note_patterns": [...]}}；文件缺失或
+    ticker 无配置时返回空 dict。特定公司/产品名（如 starlink、cursor）应放
+    在此配置文件而非 TENQ_THEMES 默认主题中，保持默认主题对任意标的通用。
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "ticker_keywords.json")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    entry = data.get(ticker.strip().upper())
+    return entry if isinstance(entry, dict) else {}
+
+
+def themes_for_ticker(ticker: str) -> list[dict[str, Any]]:
+    """合并默认主题与 per-ticker 关键词覆盖，返回该标的实际使用的主题配置。"""
+    overrides = load_ticker_keyword_overrides(ticker)
+    merged: list[dict[str, Any]] = []
+    for cfg in TENQ_THEMES:
+        cfg = dict(cfg)
+        ov = overrides.get(cfg["key"]) or {}
+        if ov.get("keywords"):
+            cfg["keywords"] = list(cfg["keywords"]) + [str(k) for k in ov["keywords"]]
+        if ov.get("note_patterns"):
+            cfg["note_patterns"] = list(cfg["note_patterns"]) + [str(p) for p in ov["note_patterns"]]
+        merged.append(cfg)
+    return merged
 
 BOILERPLATE_RE = re.compile(
     r"(?:^table of contents$|"
@@ -910,7 +938,7 @@ def extract_focused_excerpt(
     return f"{prefix}{ln[start:end].rstrip()}{suffix}"
 
 
-def extract_10q_insights(raw_html: str) -> dict[str, Any]:
+def extract_10q_insights(raw_html: str, ticker: str = "") -> dict[str, Any]:
     lines = clean_sec_html_to_lines(raw_html)
     notes = segment_10q_notes(lines)
 
@@ -926,7 +954,7 @@ def extract_10q_insights(raw_html: str) -> dict[str, Any]:
             legal_range = (i, end_j)
 
     themes_out: list[dict[str, Any]] = []
-    for cfg in TENQ_THEMES:
+    for cfg in themes_for_ticker(ticker):
         note_pats = [re.compile(p, re.I) for p in cfg["note_patterns"]]
         kw_res = [re.compile(k, re.I) for k in cfg["keywords"]]
         must_re = re.compile(cfg["must_match"], re.I) if cfg.get("must_match") else None
@@ -1005,7 +1033,7 @@ def collect_sec_filings(
     user_agent: str = DEFAULT_SEC_UA,
 ) -> dict[str, Any]:
     sym = ticker.strip().upper().replace(".US", "")
-    fetched_at = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # UTC ISO，与其他脚本 sampled_at_utc 口径一致
     client = SecClient(user_agent=user_agent)
 
     cik_info = resolve_cik(client, sym, explicit_cik=explicit_cik)
@@ -1136,7 +1164,7 @@ def collect_sec_filings(
                 "error": err_p,
             }
         else:
-            insights = extract_10q_insights(html_p)
+            insights = extract_10q_insights(html_p, ticker=sym)
             periodic_report = {
                 "ok": True,
                 "form": forms[periodic_idx],

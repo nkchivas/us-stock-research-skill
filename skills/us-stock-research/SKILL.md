@@ -38,6 +38,20 @@ For multi-ticker watchlist earnings/dividend event screening:
 python scripts/fetch_backpack_stock.py --calendar-days 30 --tickers NVDA,GOOGL,META,AMZN
 ```
 
+### 1.5 Anchor Financials to SEC Official & Reconcile
+
+Backpack `/wapi` is an unofficial frontend API (no SLA). For load-bearing financial figures, anchor to the SEC companyfacts official API and auto-reconcile against Backpack:
+
+```bash
+# SEC XBRL companyfacts (official, free, no key; compliant User-Agent required)
+python scripts/fetch_sec_facts.py TICKER --out sec_facts.json
+
+# Auto-reconciliation: SEC (baseline) vs Backpack, tolerance 2%/5%
+python scripts/reconcile_financials.py --sec sec_facts.json --backpack backpack_bundle.json
+```
+
+Any `ERROR`-level reconciliation divergence (>5%) must be surfaced in the report's limitations section; `WARN` (2–5%) should be noted.
+
 ### 2. Synthesize Across the Four Research Layers
 
 Load [references/research-framework.md](references/research-framework.md) for the full Markdown template, search query recipes, and rubric:
@@ -55,14 +69,22 @@ Load [references/research-framework.md](references/research-framework.md) for th
 
 When the user wants a visual report or executive deliverable:
 1. Read [references/html-schema.md](references/html-schema.md) (and optionally inspect [assets/sample_spcx_data.json](assets/sample_spcx_data.json) as a complete reference payload).
-2. Populate a structured JSON file with verified figures from Stage 1–2.
-3. Render a zero-CDN, single-file interactive HTML report:
+2. Populate a structured JSON file with verified figures from Stage 1–2. Prefer deterministic assembly over hand-mapping:
+   ```bash
+   # Deterministic fetch-bundle → render-payload skeleton (judgment fields left for the agent)
+   python scripts/bridge.py --dir ./bundles --ticker TICKER --out payload.json --partial partial.json
+   ```
+3. Run the consistency gate and fix/annotate every failure:
+   ```bash
+   python scripts/quality_gate.py payload.json
+   ```
+4. Render a zero-CDN, single-file interactive HTML report:
 
 ```bash
 python scripts/render_report_html.py path/to/ticker_data.json -o path/to/YYYY-MM-DD-TICKER-report.html --validate
 ```
 
-4. Perform a basic visual/DOM sanity check when browser tooling is available (no horizontal overflow, legible SVG labels, zero broken/empty numbers).
+5. Perform a basic visual/DOM sanity check when browser tooling is available (no horizontal overflow, legible SVG labels, zero broken/empty numbers).
 
 ## Non-Negotiable Guardrails
 
@@ -71,10 +93,12 @@ python scripts/render_report_html.py path/to/ticker_data.json -o path/to/YYYY-MM
 - **Dual-Basis Net Debt & Staleness Checks**: Always verify `cashAndShortTermInvestments` alongside headline net debt for cash-rich companies, and honor any CBOE CDN staleness warning emitted by `fetch_market_sentiment.py`.
 - **News vs Primary Fact Separation**: Treat media headlines, Reddit threads, and StockTwits streams strictly as Layer 3 narrative/temperature samples — never override audited SEC 10-Q/10-K numbers with unverified social commentary.
 - **Research Assistance Only**: All outputs are for independent research and decision support, never investment advice or automated order execution.
+- **Fictional-Scenario Marking**: Any hypothetical/demo payload (e.g., the SPCX sample) must carry `meta.fictional: true` and the rendered HTML must display a visible "示例数据 / Sample data" banner; never let a fictional report read as real market data.
+- **Consistency Gate**: Before rendering, run `python scripts/quality_gate.py payload.json` — a failing gate (unreproducible consensus score, share-count basis mismatch >5%, unreproducible R:R, recomputed QoQ drift >0.15pp) must be fixed or explicitly annotated, never ignored.
 
 ## References
 
 - [references/research-framework.md](references/research-framework.md) — Complete 4-layer research framework, Layer 3 search query recipes & Markdown template
 - [references/data-sources.md](references/data-sources.md) — Five zero-key data scripts, public endpoints, update frequencies, failover paths, and known boundaries
 - [references/html-schema.md](references/html-schema.md) — Full JSON schema and inline rich-text rules for `render_report_html.py`
-- [assets/sample_spcx_data.json](assets/sample_spcx_data.json) — Complete sanitized SPCX JSON sample payload
+- [assets/sample_spcx_data.json](assets/sample_spcx_data.json) — Complete **fictional demo** payload (hypothetical SPCX scenario; not real market data)

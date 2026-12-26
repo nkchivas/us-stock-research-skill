@@ -29,6 +29,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -39,18 +40,39 @@ from typing import Any
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+# http_common 与本脚本同目录：脚本被直接执行时 sys.path[0] 已是脚本目录；
+# 若被其他入口以模块方式导入（此时 sys.path 可能不含脚本目录），兜底加入。
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+import http_common  # noqa: E402
+
 BASE_URL = "https://api.backpack.exchange"
 USER_AGENT = "USStockResearch/1.0 (+https://docs.backpack.exchange)"
 
+_BACKPACK_HOST = urllib.parse.urlparse(BASE_URL).netloc
+# 全局限速（默认 ≤5.5 req/s）+ 单 host 并发槽（默认 2），替代原先 10 并发裸打单主机
+_LIMITER = http_common.RateLimiter()
+
 
 def fetch_json(path: str, timeout: int = 15) -> tuple[bool, Any]:
+    """签名与返回 schema 保持不变：成功 (True, JSON)，失败 (False, 错误字符串)。
+
+    内部委托 http_common.fetch_text：真指数退避重试 429/5xx、尊重 Retry-After、
+    403/404 不重试直接报错，并经 _LIMITER 全局限速 + per-host 并发槽。
+    """
     url = f"{BASE_URL}{path}"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return True, json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        return False, f"HTTP {exc.code}"
+        with _LIMITER.throttle(_BACKPACK_HOST):
+            text, _headers = http_common.fetch_text(
+                url,
+                timeout=timeout,
+                retries=3,
+                headers=http_common.headers_with_ua({"User-Agent": USER_AGENT}),
+            )
+        return True, json.loads(text)
+    except http_common.HttpError as exc:
+        return False, f"HTTP {exc.status}"
     except Exception as exc:
         return False, str(exc)
 
