@@ -351,6 +351,61 @@ class TestFreshness(unittest.TestCase):
         self.assertTrue(has_status(f, "date_freshness", "WARN"))
 
 
+class TestScenarios(unittest.TestCase):
+    """§1.5 scenario table: probabilities sum, implied-return recompute, ordering."""
+
+    def _scenes(self, *mods):
+        scenes = [
+            {"name": "牛市 Bull", "probability_pct": 25,
+             "target_price": 180.0, "implied_return_pct": 80.0},
+            {"name": "基准 Base", "probability_pct": 55,
+             "target_price": 120.0, "implied_return_pct": 20.0},
+            {"name": "熊市 Bear", "probability_pct": 20,
+             "target_price": 80.0, "implied_return_pct": -20.0},
+        ]
+        for key, idx, value in mods:
+            scenes[idx][key] = value
+        p = base_payload()
+        p["scenarios"] = scenes
+        return p
+
+    def test_valid_passes(self):
+        f = qg.check_scenarios(self._scenes())[0]
+        self.assertEqual(f.status, "PASS")
+        self.assertIn("100.0%", f.message)
+
+    def test_absent_passes_with_note(self):
+        f = qg.check_scenarios(base_payload())[0]
+        self.assertEqual(f.status, "PASS")
+        self.assertIn("skips", f.message)
+
+    def test_probability_sum_not_100_errors(self):
+        p = self._scenes(("probability_pct", 0, 30.0))  # bull 25 -> 30
+        f = qg.check_scenarios(p)[0]
+        self.assertEqual(f.status, "ERROR")
+        self.assertIn("sum to 105.0%", f.message)
+
+    def test_implied_return_not_reproducible_errors(self):
+        p = self._scenes(("implied_return_pct", 0, 50.0))  # bull 80 -> 50
+        f = qg.check_scenarios(p)[0]
+        self.assertEqual(f.status, "ERROR")
+        self.assertIn("not reproducible", f.message)
+
+    def test_bull_below_price_ordering_errors(self):
+        # bull target 90 < price 100 violates bear < price < bull；
+        # implied_return 同步改为可复算值，确保只触发排序错误
+        p = self._scenes(("target_price", 0, 90.0),
+                         ("implied_return_pct", 0, -10.0))
+        msgs = " | ".join(f.message for f in qg.check_scenarios(p))
+        self.assertIn("ordering", msgs)
+
+    def test_unparseable_probability_errors(self):
+        p = self._scenes(("probability_pct", 1, "lots"))
+        f = qg.check_scenarios(p)[0]
+        self.assertEqual(f.status, "ERROR")
+        self.assertIn("unparseable", f.message)
+
+
 class TestRunnerAndCLI(unittest.TestCase):
     def _write(self, payload):
         fd, path = tempfile.mkstemp(suffix=".json")

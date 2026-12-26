@@ -56,7 +56,7 @@ Any `ERROR`-level reconciliation divergence (>5%) must be surfaced in the report
 
 Load [references/research-framework.md](references/research-framework.md) for the full Markdown template, search query recipes, and rubric:
 
-1. **Layer 1 — Hard Fundamentals & SEC Forensic Audit**: Revenue/margin trajectory, segment breakdown (from 10-Q/10-K Note), OCF/CapEx/FCF quality, dual-basis net debt (cash + short-term investments vs total debt), ROIC, SBC/buyback dilution, customer concentration, goodwill/M&A, and peer valuation comparison.
+1. **Layer 1 — Hard Fundamentals & SEC Forensic Audit**: Revenue/margin trajectory, segment breakdown (from 10-Q/10-K Note), OCF/CapEx/FCF quality, dual-basis net debt (cash + short-term investments vs total debt), ROIC, SBC/buyback dilution, customer concentration, goodwill/M&A, peer valuation comparison, and the §1.5 valuation anchor (target-multiple derivation + bull/base/bear scenario expected value — required, technical price zones are NOT valuation support).
 2. **Layer 2 — Revealed Positioning & Consensus**: Form 4 insider XML classification, sell-side target price spread & recent broker actions, 13F top-10 institutional ownership (noting T+45 lag), FRED rates/credit spreads, CFTC TFF futures positioning, and CBOE options IV30 / OI support & resistance walls.
 3. **Layer 3 — Bilingual Sentiment & Divergence Filter (Three-Tier Search Path)**:
    - **Tier 1 (Zero-Config Script Baseline — always run)**: Use `fetch_news_sentiment.py` (Google News EN general + EN bear/risk critic audit + ZH-CN/ZH-TW media + Yahoo Finance News + Reddit direct/ApeWisdom buzz + StockTwits retail pulse) alongside Backpack news headlines from `fetch_backpack_stock.py`.

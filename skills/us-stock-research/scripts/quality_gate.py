@@ -525,6 +525,59 @@ def check_freshness(payload):
 # ---------------------------------------------------------------- runner
 
 
+def check_scenarios(payload):
+    """§1.5 三情景期望值表（payload 顶层 scenarios，可选字段）。
+
+    若存在则强制：概率之和 = 100±0.5%；隐含回报可由 target_price 与现价复算
+    （容差 0.5pp）；熊情景目标 < 现价 < 牛情景目标（排序 sanity）。
+    不存在则 PASS 并注明未提供（framework §1.5 要求必填，门只在校验提供时介入）。
+    """
+    check = "scenarios"
+    scenes = payload.get("scenarios")
+    if not scenes:
+        return [Finding(check, "PASS",
+                        "no top-level scenarios field (§1.5 table not provided; "
+                        "gate skips)")]
+    if not isinstance(scenes, list) or not scenes:
+        return [Finding(check, "ERROR", "scenarios must be a non-empty list")]
+    price = _find_price(payload)
+    errors, warns = [], []
+    total = 0.0
+    parsed = []
+    for i, sc in enumerate(scenes):
+        name = str(sc.get("name") or f"#{i + 1}")
+        prob = parse_pct_fraction(sc.get("probability_pct"))
+        if prob is None:
+            errors.append(f"{name}: probability_pct unparseable "
+                          f"({sc.get('probability_pct')!r})")
+            continue
+        total += prob
+        target = parse_num(sc.get("target_price"))
+        implied = parse_pct_fraction(sc.get("implied_return_pct"))
+        parsed.append((name, prob, target, implied))
+        if target is not None and implied is not None and price:
+            recomputed = (target / price - 1.0)
+            if abs(recomputed - implied) > 0.005:
+                errors.append(
+                    f"{name}: implied_return {implied * 100:.1f}% not "
+                    f"reproducible from target {target} vs price {price} "
+                    f"(recomputed {recomputed * 100:.1f}%)")
+    if abs(total - 1.0) > 0.005:
+        errors.append(f"probabilities sum to {total * 100:.1f}% (must be 100%)")
+    names = {n.lower(): tgt for n, _p, tgt, _im in parsed}
+    bull_t = next((tgt for n, tgt in names.items() if "bull" in n or "牛" in n), None)
+    bear_t = next((tgt for n, tgt in names.items() if "bear" in n or "熊" in n), None)
+    if bull_t is not None and bear_t is not None and price:
+        if not (bear_t < price < bull_t):
+            errors.append(f"scenario ordering sanity: bear target {bear_t} vs "
+                          f"price {price} vs bull target {bull_t} not ordered")
+    if errors:
+        return _finding(check, errors, warns, "")
+    return [Finding(check, "PASS",
+                    f"{len(parsed)} scenario(s), probabilities sum "
+                    f"{total * 100:.1f}%")]
+
+
 ALL_CHECKS = (
     check_consensus_score,
     check_share_basis,
@@ -532,6 +585,7 @@ ALL_CHECKS = (
     check_qoq,
     check_holder_value,
     check_freshness,
+    check_scenarios,
 )
 
 

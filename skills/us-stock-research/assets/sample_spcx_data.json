@@ -615,6 +615,11 @@
       "**价格结构铁底证伪：**连续 2 个交易日有效收盘跌破 **$124.50**（战术减半预警线）或有效跌破 **$118.00**（跌穿 $120 铁墙终极硬止损线）。"
     ]
   },
+  "scenarios": [
+    {"name": "牛市 Bull", "probability_pct": 25, "target_price": 345.0, "implied_return_pct": 122.4, "trigger": "Starship 复飞成功 + FY26 指引上修 + 星链政企订单加速（§1.5）"},
+    {"name": "基准 Base", "probability_pct": 55, "target_price": 242.5, "implied_return_pct": 56.3, "trigger": "一致预期兑现：FY27E 营收路径无重大偏离（§1.5）"},
+    {"name": "熊市 Bear", "probability_pct": 20, "target_price": 118.0, "implied_return_pct": -23.9, "trigger": "§3.2 反方论据兑现：Cursor 并购整合减值或租债利息侵蚀 FCF（§1.5）"}
+  ],
   "footer": {
     "title": "数据源核验清单与专业免责声明",
     "sources": [
