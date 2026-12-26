@@ -96,6 +96,35 @@ class XmlEntityGuardTest(unittest.TestCase):
         self.assertTrue(out["ok"])
         self.assertEqual(out["owner_name"], "Jane Doe")
 
+    def test_security_title_normalized_and_value_rounded(self):
+        """实测回归：'Common' 归一为 'Common Stock'（Kress 原文）；value_usd 保留 2 位。"""
+        xml = (
+            '<?xml version="1.0"?>'
+            "<ownershipDocument>"
+            "<reportingOwner><reportingOwnerId>"
+            "<rptOwnerName>John Smith</rptOwnerName>"
+            "</reportingOwnerId><reportingOwnerRelationship>"
+            "<isOfficer>1</isOfficer></reportingOwnerRelationship></reportingOwner>"
+            "<nonDerivativeTable><nonDerivativeTransaction>"
+            "<securityTitle><value>Common</value></securityTitle>"
+            "<transactionDate><value>2026-12-14</value></transactionDate>"
+            "<transactionCoding><transactionCode>S</transactionCode></transactionCoding>"
+            "<transactionAmounts><transactionShares><value>4629</value></transactionShares>"
+            "<transactionPricePerShare><value>127.2796</value></transactionPricePerShare>"
+            "<transactionAcquiredDisposedCode><value>D</value></transactionAcquiredDisposedCode>"
+            "</transactionAmounts>"
+            "<postTransactionAmounts><sharesOwnedFollowingTransaction><value>100000</value></sharesOwnedFollowingTransaction></postTransactionAmounts>"
+            "<ownershipNature><directOrIndirectOwnership><value>D</value></directOrIndirectOwnership></ownershipNature>"
+            "</nonDerivativeTransaction></nonDerivativeTable>"
+            "</ownershipDocument>"
+        )
+        out = sec.parse_form4_xml(xml, "2026-12-16", "acc", "http://w", "http://r")
+        self.assertTrue(out["ok"], out.get("error"))
+        tx = out["non_derivative_transactions"][0]
+        self.assertEqual(tx["security_title"], "Common Stock")
+        self.assertEqual(tx["value_usd"], round(4629 * 127.2796, 2))
+        self.assertNotIn("00000000001", repr(tx["value_usd"]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -610,9 +610,14 @@ def parse_form4_xml(
         fn_ids = [el.attrib.get("id", "") for el in node.findall(".//footnoteId") if el.attrib.get("id")]
         code_cn, code_en = FORM4_CODE_MAP.get(code, (f"代码 {code}", "Other"))
         val_est = (shares * price) if (shares is not None and price is not None and price > 0) else None
+        # security_title 归一化：申报人书写不一（实测 Kress 用 "Common"、
+        # Teter 用 "Common Stock"），按原文过滤会静默丢行，统一为完整名。
+        title_norm = (sec_title or "").strip()
+        if title_norm.lower() in ("common", "common stock", "common shares"):
+            title_norm = "Common Stock"
         return {
             "is_derivative": is_derivative,
-            "security_title": sec_title,
+            "security_title": title_norm,
             "transaction_date": tx_date,
             "code": code,
             "code_cn": code_cn,
@@ -620,7 +625,7 @@ def parse_form4_xml(
             "acquired_disposed": ad,
             "shares": shares,
             "price": price,
-            "value_usd": val_est,
+            "value_usd": round(val_est, 2) if val_est is not None else None,
             "shares_after": post_shares,
             "ownership": ownership,
             "footnote_ids": fn_ids,

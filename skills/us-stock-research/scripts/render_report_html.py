@@ -1352,6 +1352,21 @@ VERDICT_STYLES: dict[str, dict[str, Any]] = {
         "active_color": "var(--red)",
         "line_border": "rgba(192, 57, 43, 0.18)",
     },
+    # 显式待定档：verdict 为 LLM 判断字段（partial.json），缺失/为空时
+    # 渲染「待定」而非回退到任何方向性评级——硬编码回退会伪装成真实结论（实测）。
+    "待定": {
+        "en": "PENDING · 待研究员裁定",
+        "step_idx": -1,
+        "panel_bg": "linear-gradient(160deg, #FAFBFC 0%, #F1F5F9 100%)",
+        "panel_border": "var(--slate-border, #CBD5E1)",
+        "seal_bg": "var(--slate, #64748B)",
+        "seal_shadow": "rgba(71, 85, 105, 0.24)",
+        "label_color": "var(--slate, #64748B)",
+        "active_bg": "#F1F5F9",
+        "active_border": "#CBD5E1",
+        "active_color": "#64748B",
+        "line_border": "rgba(71, 85, 105, 0.18)",
+    },
 }
 
 
@@ -1390,8 +1405,12 @@ def render_cover(data: dict[str, Any]) -> str:
         for m in (meta.get("price_meta") or [])
     )
 
-    rating = verdict.get("rating", "观望等回调")
-    v_style = VERDICT_STYLES.get(rating, VERDICT_STYLES["观望等回调"])
+    # verdict 为判断字段：缺失或 rating 为空/非法时显式渲染「待定」，
+    # 绝不回退到方向性评级（回退会把占位符伪装成真实投资结论）。
+    rating = str(verdict.get("rating") or "").strip()
+    if rating not in VERDICT_STYLES:
+        rating = "待定"
+    v_style = VERDICT_STYLES[rating]
     rating_en = verdict.get("rating_en") or v_style["en"]
     step_labels = ["分批建仓", "观望回调", "逢高减仓", "回避"]
     steps_html = []

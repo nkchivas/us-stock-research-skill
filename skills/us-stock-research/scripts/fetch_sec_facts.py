@@ -349,6 +349,65 @@ def extract_facts(companyfacts: dict[str, Any]) -> tuple[dict[str, Any], dict[st
         deduped.sort(key=lambda e: str(e.get("end") or ""))
         out["shares_outstanding"] = [_fmt_entry(e) for e in deduped[-SHARES_LIMIT:]]
 
+    # 完整性对账：流量年度 vs 期内季度覆盖。XBRL 常缺 Q4 单季值（10-K 不含
+    # 单季比较列，Q4 只见于 8-K 业绩稿，不进 companyfacts 定期条目），消费者
+    # 直接加总会把年度重构得低 30-50%（实测 NVDA/AAPL），必须显式标注缺失。
+    completeness: dict[str, list[dict[str, Any]]] = {}
+    for key, _tags, is_flow in TAG_SPECS:
+        if not is_flow:
+            continue
+        qs = out.get(f"{key}_q") or []
+        ans = out.get(f"{key}_a") or []
+        if not ans or not qs:
+            continue
+        q_ends: list[dt.date] = [
+            d for d in (_parse_date(q.get("end")) for q in qs) if d is not None
+        ]
+        gaps: list[dict[str, Any]] = []
+        for a in ans:
+            start_d = _parse_date(a.get("start"))
+            end_d = _parse_date(a.get("end"))
+            if start_d is None or end_d is None:
+                continue
+            n_expected = max(1, round((end_d - start_d).days / 91.25))
+            n_present = sum(1 for qe in q_ends if start_d <= qe <= end_d)
+            if n_present < n_expected:
+                gaps.append({
+                    "annual_end": str(a.get("end")),
+                    "quarters_present": n_present,
+                    "quarters_expected": n_expected,
+                })
+        if gaps:
+            completeness[key] = gaps
+    if completeness:
+        out["completeness"] = completeness
+        detail = "；".join(
+            f"{k} 缺 {sum(g['quarters_expected'] - g['quarters_present'] for g in v)} 个单季"
+            for k, v in sorted(completeness.items())
+        )
+        limitations.append(
+            f"季度序列不完整（{detail}）：XBRL 常缺 Q4 单季值，**切勿将 8 个季度直接加总当年报使用**。"
+        )
+
+    # 拆股/并股跳变告警：相邻条目股数比 ≥3 视为单位不连续（未复权），
+    # 否则消费者会看到假的 ~900% 股数增长（实测 NVDA 2024-06 拆股 10:1）。
+    sh = out.get("shares_outstanding") or []
+    sh_sorted = sorted(
+        (s for s in sh if _parse_date(s.get("end")) is not None),
+        key=lambda s: str(s.get("end") or ""),
+    )
+    for prev, cur in zip(sh_sorted, sh_sorted[1:]):
+        pv, cv = prev.get("val"), cur.get("val")
+        if isinstance(pv, (int, float)) and isinstance(cv, (int, float)) and pv > 0:
+            ratio = cv / pv
+            if ratio >= 3 or ratio <= (1 / 3):
+                limitations.append(
+                    f"shares_outstanding 在 {prev.get('end')}（{pv:,.0f} 股）与 {cur.get('end')}"
+                    f"（{cv:,.0f} 股）之间出现 {ratio:.1f}x 跳变，疑似拆股/并股未复权，"
+                    "跨期股数比较前须自行复权。"
+                )
+                break
+
     # 数据新鲜度告警：任一科目最新 filed 距今年数过长则提示（XBRL 标签漂移防护）
     today = dt.date.today()
     stale_keys = []
@@ -369,8 +428,9 @@ def extract_facts(companyfacts: dict[str, Any]) -> tuple[dict[str, Any], dict[st
         )
 
     limitations.append(
-        "季度流量值取时长 70-110 天的条目（含 10-K 披露的 Q4 三个月值）；"
-        "若公司 XBRL 仅披露累计 YTD 值，最近季度数可能缺 Q2/Q3，需以年报或原文核对。"
+        "季度流量值取时长 70-110 天的条目；缺季常见于 Q4（10-K 无单季比较列）"
+        "或公司仅披露累计 YTD 值（Q2/Q3），缺失已在 completeness 字段逐项标注，"
+        "需以年报或原文核对。"
     )
     limitations.append(
         "companyfacts 为公司自报 XBRL 汇总，可能与财报展示口径（重分类/重述）存在差异；"

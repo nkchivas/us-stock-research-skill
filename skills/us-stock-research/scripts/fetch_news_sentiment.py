@@ -729,10 +729,9 @@ def collect_news_sentiment(
         apewisdom = fut_ape.result()
         stocktwits = fut_st.result()
 
-    return {
+    out: dict[str, Any] = {
         "ticker": sym,
         "company": comp,
-        "cn_name": cn,
         "days": days,
         "limit": limit,
         "sampled_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -751,6 +750,10 @@ def collect_news_sentiment(
             "本脚本仅采集公开媒体与社区温度样本，用于第 3 层「多空叙事与背离过滤」，严禁替代一手 SEC 财报事实。",
         ],
     }
+    # 未提供中文名时不输出空串字段（静默空值会被下游误认为已填充）
+    if cn:
+        out["cn_name"] = cn
+    return out
 
 
 def render_markdown(bundle: dict[str, Any]) -> str:

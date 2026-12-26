@@ -96,5 +96,28 @@ class NaNJsonTest(unittest.TestCase):
             os.unlink(src.name)
 
 
+class VerdictPendingFallbackTest(unittest.TestCase):
+    """实测回归：verdict 缺失/为空时显式「待定」，绝不回退方向性评级。"""
+
+    def _cover(self, verdict):
+        payload = {"meta": {"ticker": "T", "company_name": "C"}, "verdict": verdict}
+        return mod.render_cover(payload)
+
+    def test_missing_verdict_renders_pending(self):
+        html = self._cover({})
+        self.assertIn("待定", html)
+        self.assertIn("PENDING", html)
+        self.assertNotIn("观望等回调", html)
+
+    def test_empty_rating_renders_pending(self):
+        html = self._cover({"rating": "", "points": []})
+        self.assertIn("待定", html)
+
+    def test_valid_rating_unaffected(self):
+        html = self._cover({"rating": "回避", "points": []})
+        self.assertIn("回避", html)
+        self.assertNotIn("待定", html)
+
+
 if __name__ == "__main__":
     unittest.main()

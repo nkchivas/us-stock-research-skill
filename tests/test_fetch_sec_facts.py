@@ -275,6 +275,37 @@ class FetchSecFactsTest(unittest.TestCase):
         self.assertIn("超 18 个月", joined)
         self.assertIn("revenue", joined)
 
+    def test_completeness_flags_missing_quarters(self):
+        """实测回归（NVDA/AAPL 缺 Q4 单季）：年度期内季度缺失必须进 completeness。"""
+        cf = make_companyfacts()
+        # 删除 FY2025 的 Q4 单季条目（模拟 10-K 无单季比较列的真实 XBRL）
+        node = cf["facts"]["us-gaap"]["RevenueFromContractWithCustomerExcludingAssessedTax"]
+        node["units"]["USD"] = [
+            e for e in node["units"]["USD"]
+            if not (e.get("end") == "2025-09-27" and e.get("fp") == "Q4")
+        ]
+        bundle, _ = self._run_collect(cf)
+        comp = bundle["facts"].get("completeness", {})
+        self.assertIn("revenue", comp)
+        gap = [g for g in comp["revenue"] if g["annual_end"] == "2025-09-27"]
+        self.assertEqual(len(gap), 1)
+        self.assertLess(gap[0]["quarters_present"], gap[0]["quarters_expected"])
+        self.assertIn("切勿将", " ".join(bundle["limitations"]))
+
+    def test_completeness_absent_when_full(self):
+        """完整季度序列时不得误报 completeness。"""
+        bundle, _ = self._run_collect(make_companyfacts())
+        self.assertNotIn("completeness", bundle["facts"])
+
+    def test_split_jump_warned(self):
+        """实测回归（NVDA 2024-06 拆股 10:1）：相邻股数跳变须告警未复权。"""
+        cf = make_companyfacts()
+        sh = cf["facts"]["us-gaap"]["CommonStockSharesOutstanding"]["units"]["shares"]
+        sh.append(instant_entry("2026-09-27", 150e9, 2026, "Q4", "2026-11-01", form="10-K"))
+        bundle, _ = self._run_collect(cf)
+        joined = " ".join(bundle["limitations"])
+        self.assertIn("拆股", joined)
+
     def test_missing_tag_records_limitation(self):
         cf = make_companyfacts()
         cf["facts"]["us-gaap"] = {}  # 删除所有标签

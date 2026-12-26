@@ -673,5 +673,55 @@ class TestValidator(unittest.TestCase):
         self.assertIn("macro_sentiment.cards[0].card_tone", errs)
 
 
+# ---------------------------------------------------------------------------
+# 6. 实测回归（2026-12-26 NVDA 对抗核验 CONFIRMED 项）
+# ---------------------------------------------------------------------------
+class TestLiveRegressions(unittest.TestCase):
+    def test_sec_filings_not_shadowed_by_sec_facts(self):
+        """实测：按字母序 sec_facts 先占住 "sec" 导致 sec_filings 被误丢。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "fetch_sec_facts_NVDA.json").write_text("{}", encoding="utf-8")
+            (d / "fetch_sec_filings_NVDA.json").write_text("{}", encoding="utf-8")
+            found, notes = bridge.match_bundle_files(d)
+            self.assertIn("sec_filings", found["sec"].stem)
+            self.assertIn("sec_facts", found["sec_facts"].stem)
+            self.assertFalse(any("忽略重复" in n for n in notes))
+
+    def test_period_label_uses_backpack_period_key(self):
+        """实测：backpack 行用 period 而非 fiscalPeriod，日历近似曾错标 FY。"""
+        self.assertEqual(
+            bridge._period_label(
+                {"date": "2026-10-25", "fiscalYear": 2027, "period": "Q3"}),
+            "FY2027 Q3")
+        self.assertEqual(
+            bridge._period_label(
+                {"date": "2026-09-30", "fiscalYear": 2026, "fiscalPeriod": "Q3"}),
+            "FY2026 Q3")
+
+    def test_consensus_score_weighted_mean(self):
+        out = bridge.build_consensus({"consensus": make_consensus_bundle()})
+        # (1*8 + 2*26 + 3*6 + 4*3 + 5*0) / 43 = 90/43 ≈ 2.09
+        self.assertAlmostEqual(out["score"], 2.09, places=2)
+        self.assertIn("目标价覆盖", out["chart_title"])
+        self.assertIn("评级口径", out["ratings"]["summary_label"])
+
+    def test_13f_mixed_period_badge_and_near_zero(self):
+        cons = make_consensus_bundle()
+        holders = cons["holdings"]["top_institutions"]
+        holders.append(dict(holders[0], rank=2, organization="Stale Fund",
+                            pct_change=-0.0001, direction="基本持平",
+                            report_date="2026-06-30"))
+        out = bridge.build_institutional_13f({"consensus": cons})
+        self.assertIn("混合报告期", out["badge"])
+        self.assertEqual(out["top_holders"][1]["report_date"], "2026-06-30")
+        # -0.0001 不得显示为 "-0.0%"
+        self.assertTrue(out["top_holders"][1]["change"].startswith("+0.0%"))
+
+    def test_13f_single_period_badge_unchanged(self):
+        out = bridge.build_institutional_13f({"consensus": make_consensus_bundle()})
+        self.assertEqual(out["badge"], "季度 T+45 滞后 · 报告期 2026-09-30")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -38,11 +38,20 @@ from typing import Any
 BUNDLE_MATCHERS: list[tuple[str, tuple[str, ...]]] = [
     ("backpack", ("backpack",)),
     ("consensus", ("consensus",)),
+    # 两个 SEC bundle 数据结构不同且都会被宽泛 "sec" 命中：
+    # sec_filings=8-K/Form 4/periodic_filing（bridge 全部 SEC 板块的输入）；
+    # sec_facts=XBRL 财务 facts（供 reconcile_financials 用，bridge 不消费）。
+    # 按字母序 sec_facts 会先占住 "sec" 导致 sec_filings 被误丢（实测 NVDA：
+    # catalysts/sec_audit/footer 全部落空），故拆成两个 kind。
+    ("sec", ("sec_filings", "filings")),
+    ("sec_facts", ("sec_facts",)),
     ("sec", ("sec",)),
     ("news", ("news",)),
     ("market", ("sentiment", "market")),
 ]
-ALL_KINDS = [k for k, _ in BUNDLE_MATCHERS]
+ALL_KINDS = list(dict.fromkeys(k for k, _ in BUNDLE_MATCHERS))
+# bridge 不消费 XBRL facts（那是 reconcile_financials 的输入），缺失不算缺 bundle
+OPTIONAL_KINDS = {"sec_facts"}
 
 # ---------------------------------------------------------------------------
 # 枚举定义（来源：references/html-schema.md）
@@ -286,7 +295,8 @@ def load_bundles(bundle_dir: Path) -> tuple[dict[str, dict[str, Any]], list[str]
     for kind in ALL_KINDS:
         path = found.get(kind)
         if path is None:
-            notes.append(f"缺少 bundle：*{kind}*（相关板块将缺失或降级）")
+            if kind not in OPTIONAL_KINDS:
+                notes.append(f"缺少 bundle：*{kind}*（相关板块将缺失或降级）")
             continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -505,9 +515,13 @@ def build_price_ladder(
 
 
 def _period_label(row: dict[str, Any]) -> str:
-    """← income/cash_flow 行的 fiscalYear+fiscalPeriod（FMP 风格），否则按 date 日历季度近似。"""
+    """← income/cash_flow 行的 fiscalYear+fiscalPeriod（FMP 风格），否则按 date 日历季度近似。
+
+    backpack 行用 `period`（如 "Q3"）而非 `fiscalPeriod`；实测直接用日历年份
+    曾把 NVDA FY2027 Q3 错标为 FY2026 Q4，必须优先取申报自带 fiscalYear。
+    """
     fy = row.get("fiscalYear")
-    fp = str(row.get("fiscalPeriod") or "").strip()
+    fp = str(row.get("fiscalPeriod") or row.get("period") or "").strip()
     if fy is not None and fp:
         return f"FY{int(to_num(fy) or fy)} {fp.upper()[:2]}"
     m = re.match(r"^(\d{4})-(\d{2})-", str(row.get("date") or ""))
@@ -664,8 +678,10 @@ def build_consensus(bundles: dict[str, dict[str, Any]]) -> dict[str, Any]:
     high = _first_num(c, "target_high")
     n_analyst = to_num(c.get("analyst_count"))
     # chart_title ← consensus.analyst_count/target_mean/target_median（确定性文案）
+    # 口径标注：analyst_count 为目标价覆盖家数，与评级分布家数（recommendation_trend
+    # total）可能不同（实测 NVDA 59 vs 65），必须在标题显式区分，否则读者无所适从。
     out["chart_title"] = (
-        f"卖方目标价共识刻度（{int(n_analyst) if n_analyst else 'N/A'} 家 · "
+        f"卖方目标价共识刻度（{int(n_analyst) if n_analyst else 'N/A'} 家目标价覆盖 · "
         f"均值 {fmt_price(mean)} · 中位 {fmt_price(median)}）"
     )
     out["chart_sub"] = f"目标价区间 {fmt_price(low)} – {fmt_price(high)}"
@@ -693,8 +709,21 @@ def build_consensus(bundles: dict[str, dict[str, Any]]) -> dict[str, Any]:
     if total:
         buy_pct = (counts["strong_buy"] + counts["buy"]) / total * 100
         ratings["summary_label"] = (
-            f"{total} 家机构评级分布（买入占比 {buy_pct:.1f}%）"
+            f"{total} 家机构评级分布（评级口径，买入占比 {buy_pct:.1f}%）"
         )
+        # score ← 评级分布加权均值（1=strong_buy … 5=strong_sell），
+        # 质量门 consensus_score 的可复算锚；无分布时退回 recommendation_mean。
+        weighted = (
+            1 * counts["strong_buy"] + 2 * counts["buy"] + 3 * counts["hold"]
+            + 4 * counts["sell"] + 5 * counts["strong_sell"]
+        ) / total
+        out["score"] = round(weighted, 2)
+        rec_key = str(c.get("recommendation_key") or "").strip()
+        if rec_key:
+            out["recommendation_key"] = rec_key
+        rec_mean = _first_num(c, "recommendation_mean")
+        if rec_mean is not None:
+            out["recommendation_mean"] = rec_mean
     out["ratings"] = ratings
 
     # broker_actions ← recent_ratings（date/firm/to_grade/action_cn/target/upside 计算）
@@ -741,10 +770,18 @@ def build_institutional_13f(bundles: dict[str, dict[str, Any]]) -> dict[str, Any
     if inst_cnt:
         title_bits = f"13F 前 {len(holders) or int(inst_cnt)} 大机构持仓（共 {int(inst_cnt):,} 家）"
     out["title"] = title_bits
-    # badge ← 最近一期报告期（top holder report_date）+ T+45 滞后说明（确定性）
-    report_dates = [str(x.get("report_date") or "") for x in holders if x.get("report_date")]
-    rd = max(report_dates) if report_dates else ""
-    out["badge"] = "季度 T+45 滞后" + (f" · 报告期 {rd}" if rd else "")
+    # badge ← 报告期：13F 各行 report_date 可能跨期（实测 NVDA 前 9 行 2026-09-30、
+    # 第 10 行 NORGES BANK 滞后一季 2026-06-30），不得宣称单一报告期。
+    report_dates = sorted({str(x.get("report_date") or "") for x in holders if x.get("report_date")})
+    if not report_dates:
+        out["badge"] = "季度 T+45 滞后"
+    elif len(report_dates) == 1:
+        out["badge"] = f"季度 T+45 滞后 · 报告期 {report_dates[0]}"
+    else:
+        out["badge"] = (
+            f"季度 T+45 滞后 · 混合报告期 {report_dates[0]} 至 {report_dates[-1]}"
+            "（逐行见日期标注）"
+        )
     out["badge_tone"] = "amber"
     if inst_pct is not None:
         out["footnote"] = f"机构合计持股 {inst_pct * 100:.2f}%（Yahoo 13F，仅多头口径）"
@@ -763,13 +800,19 @@ def build_institutional_13f(bundles: dict[str, dict[str, Any]]) -> dict[str, Any
             "pct_out": f"{pct * 100:.2f}%" if pct is not None else "N/A",
         }
         if chg is not None:
-            row["change"] = f"{chg * 100:+.1f}% {direction}"
+            # 近零归一化：-0.0005 显示为 "-0.1%"、-0.0001 显示为 "-0.0%"
+            # 会被误读为数据故障（实测 NVDA Vanguard/Blackrock 行），|chg|≤0.05pp 记 0.0%。
+            chg_disp = 0.0 if abs(chg) <= 0.0005 else chg
+            row["change"] = f"{chg_disp * 100:+.1f}% {direction}"
             if direction == "增持":
                 row["change_tone"] = "up"
             elif direction == "减持":
                 row["change_tone"] = "down"
         else:
             row["change"] = f"0.0% {direction}"
+        rd = str(it.get("report_date") or "").strip()
+        if rd:
+            row["report_date"] = rd  # 逐行标注，配合混合报告期 badge
         rows.append(row)
     # top_holders 为空时渲染器优雅降级，仍输出空数组占位
     out["top_holders"] = rows
@@ -908,7 +951,8 @@ def build_footer(bundles: dict[str, dict[str, Any]]) -> dict[str, Any]:
             if isinstance(ch, dict)
         )
         sources.append(
-            f"**• 新闻与社区舆论：**Google News / Yahoo / Reddit / StockTwits（采样 {_sample_date(newsb, 'sampled_at_utc') or 'N/A'}，共 {n_items} 条索引）。"
+            f"**• 新闻与社区舆论（LLM 素材索引，未直接渲染）：**Google News / Yahoo / Reddit / StockTwits"
+            f"（采样 {_sample_date(newsb, 'sampled_at_utc') or 'N/A'}，共 {n_items} 条索引，供论点/空方排雷引用）。"
         )
     return {
         "title": "数据源核验清单与专业免责声明",
@@ -956,7 +1000,7 @@ def build_payload(
 def build_partial(
     bundles: dict[str, dict[str, Any]], ticker: str, notes: list[str]
 ) -> dict[str, Any]:
-    missing = [k for k in ALL_KINDS if k not in bundles]
+    missing = [k for k in ALL_KINDS if k not in bundles and k not in OPTIONAL_KINDS]
     pending = [
         {"path": path, **spec} for path, spec in JUDGMENT_FIELDS.items()
     ]
