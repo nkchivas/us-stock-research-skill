@@ -36,6 +36,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from typing import Any
@@ -76,6 +77,35 @@ OCC_RE = re.compile(r"^([A-Z0-9]+?)(\d{6})([CP])(\d{8})$")
 
 
 def http_get(
+    url: str,
+    headers: dict[str, str] | None = None,
+    timeout: int = 25,
+    force_ipv4: bool = False,
+    send_chrome_ua: bool = True,
+    retries: int = 3,
+) -> tuple[bool, int | None, str]:
+    """带指数退避重试的 HTTP 获取（审计修复：原先单次请求即成败）。
+
+    429/5xx/网络错误重试，403/404 不重试；保持原 curl 优先、urllib 兜底
+    的双路径与返回 schema 不变。
+    """
+    last_status: int | None = None
+    last_err = "no attempt"
+    for attempt in range(max(1, retries)):
+        ok, status, body_or_err = _http_get_once(
+            url, headers, timeout, force_ipv4, send_chrome_ua
+        )
+        if ok:
+            return True, status, body_or_err
+        last_status, last_err = status, body_or_err
+        if status in (403, 404):
+            break  # 客户端错误重试无意义
+        if attempt < retries - 1:
+            time.sleep(min(1.0 * (2 ** attempt), 8.0))
+    return False, last_status, last_err
+
+
+def _http_get_once(
     url: str,
     headers: dict[str, str] | None = None,
     timeout: int = 25,

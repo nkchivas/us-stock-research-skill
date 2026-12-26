@@ -661,8 +661,9 @@ def render_markdown(bundle: dict[str, Any]) -> str:
             eps_est = row.get("epsEstimated")
             eps_act = row.get("epsActual")
             beat = "未公布"
-            if eps_act is not None and eps_est not in (None, 0):
-                beat = fmt_pct((float(eps_act) - float(eps_est)) / abs(float(eps_est)))
+            _ea, _ee = to_float(eps_act), to_float(eps_est)
+            if _ea is not None and _ee not in (None, 0.0):
+                beat = fmt_pct((_ea - _ee) / abs(_ee))
             lines.append(
                 f"| {fq} | {row.get('date', 'N/A')} | {fmt_usd(eps_est)} | "
                 f"{fmt_usd(eps_act) if eps_act is not None else '-'} | {beat} | "
@@ -725,8 +726,8 @@ def render_markdown(bundle: dict[str, Any]) -> str:
         oi_val = perp_oi[0].get("openInterest") if isinstance(perp_oi, list) and perp_oi else "N/A"
         fr_raw = pm.get("fundingRate")
         fr_str = "N/A"
-        if fr_raw is not None:
-            fr_f = float(fr_raw)
+        fr_f = to_float(fr_raw)
+        if fr_f is not None:
             fr_str = f"{fr_f * 100:+.4f}%/h（年化 {fr_f * 24 * 365 * 100:+.2f}%）"
         lines.append("\n## 6. Backpack 美股永续衍生品情绪")
         lines.append(

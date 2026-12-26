@@ -525,6 +525,17 @@ def parse_form4_xml(
     web_url: str,
     raw_xml_url: str,
 ) -> dict[str, Any]:
+    # 深度防御：拒绝含 DOCTYPE/ENTITY 的远程 XML，防实体膨胀（billion
+    # laughs）攻击面。维持纯标准库约束，不引入 defusedxml 依赖。
+    if "<!DOCTYPE" in xml_text.upper() or "<!ENTITY" in xml_text.upper():
+        return {
+            "ok": False,
+            "filing_date": filing_date,
+            "accession": accession,
+            "web_url": web_url,
+            "raw_xml_url": raw_xml_url,
+            "error": "XML rejected: DOCTYPE/ENTITY declarations not allowed",
+        }
     root = ET.fromstring(xml_text)
 
     def ft(elem: ET.Element | None, path: str) -> str:
