@@ -243,20 +243,26 @@ def _extract_flow(
 
 
 def extract_quarters(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    # 按期 (start,end) 去重而非 (fy,fp)：10-K/10-Q 的比较期列带申报文件自身的
+    # fy/fp（实测 NVDA 10-K 的所有季度比较列均为 fp=FY），按 (fy,fp) 去重会把
+    # 同一申报文件里的多个季度折叠成一个键，丢掉最近季度（实测丢 3 个季度）。
     rows = _extract_flow(
         entries,
         QUARTER_DURATION_DAYS,
-        dedupe_key_fn=lambda e: (e.get("fy"), e.get("fp")),
+        dedupe_key_fn=lambda e: (e.get("start"), e.get("end")),
     )
+    rows.sort(key=lambda e: str(e.get("end") or ""))
     return rows[-QUARTER_LIMIT:]
 
 
 def extract_annuals(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    # 同期理由：年度比较列同样带申报文件的 fy，按期去重才能对齐真实报告期。
     rows = _extract_flow(
         entries,
         ANNUAL_DURATION_DAYS,
-        dedupe_key_fn=lambda e: e.get("fy"),
+        dedupe_key_fn=lambda e: (e.get("start"), e.get("end")),
     )
+    rows.sort(key=lambda e: str(e.get("end") or ""))
     return rows[-ANNUAL_LIMIT:]
 
 
@@ -276,22 +282,38 @@ def extract_instants(
 
 
 def _pick_tag(facts: dict[str, Any], tags: list[str]) -> tuple[str | None, list[dict[str, Any]]]:
-    """按优先级挑选首个有数据的标签，返回 (命中标签, 单位条目列表)。"""
+    """在候选标签中挑选数据最新鲜的标签，返回 (命中标签, 单位条目列表)。
+
+    不以声明优先级直接取首个有数据的标签：公司可能中途换 XBRL 标签
+    （实测 NVDA 2022 年后弃用 RevenueFromContractWithCustomerExcludingAssessedTax
+    改报 Revenues，旧标签数据停在 2022 但仍在 API 中）。故按「最新 filed 日期」
+    在全部有数据的候选中择优，并列时取条目数多者，再并列取列表靠前（原优先级）。
+    """
     us_gaap = facts.get("us-gaap") if isinstance(facts, dict) else None
     if not isinstance(us_gaap, dict):
         return None, []
-    for tag in tags:
+    candidates: list[tuple[str, str, int, int]] = []  # (tag, max_filed, count, priority)
+    for prio, tag in enumerate(tags):
         node = us_gaap.get(tag)
         if not isinstance(node, dict):
             continue
         units = node.get("units")
         if not isinstance(units, dict) or not units:
             continue
-        # 取条目最多的单位（通常为 USD / shares）
         best_unit = max(units.values(), key=lambda u: len(u) if isinstance(u, list) else 0)
-        if isinstance(best_unit, list) and best_unit:
-            return tag, [e for e in best_unit if isinstance(e, dict)]
-    return None, []
+        if not isinstance(best_unit, list) or not best_unit:
+            continue
+        entries = [e for e in best_unit if isinstance(e, dict)]
+        max_filed = max((str(e.get("filed") or "") for e in entries), default="")
+        candidates.append((tag, max_filed, len(entries), prio))
+    if not candidates:
+        return None, []
+    # 最新 filed 优先 -> 条目数多者优先 -> 原列表优先级
+    tag, _filed, _cnt, _prio = max(candidates, key=lambda c: (c[1], c[2], -c[3]))
+    node = us_gaap.get(tag) or {}
+    units = node.get("units") or {}
+    best_unit = max(units.values(), key=lambda u: len(u) if isinstance(u, list) else 0)
+    return tag, [e for e in best_unit if isinstance(e, dict)]
 
 
 def extract_facts(companyfacts: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str], list[str]]:
@@ -326,6 +348,25 @@ def extract_facts(companyfacts: dict[str, Any]) -> tuple[dict[str, Any], dict[st
         deduped = _dedupe_keep_latest_filed(rows, key_fn=lambda e: e.get("end"))
         deduped.sort(key=lambda e: str(e.get("end") or ""))
         out["shares_outstanding"] = [_fmt_entry(e) for e in deduped[-SHARES_LIMIT:]]
+
+    # 数据新鲜度告警：任一科目最新 filed 距今年数过长则提示（XBRL 标签漂移防护）
+    today = dt.date.today()
+    stale_keys = []
+    for key, rows in out.items():
+        if not isinstance(rows, list):
+            continue
+        latest = max((str(r.get("filed") or "")[:10] for r in rows if isinstance(r, dict)), default="")
+        try:
+            filed_d = dt.date.fromisoformat(latest)
+        except ValueError:
+            continue
+        if (today - filed_d).days > 540:
+            stale_keys.append(key)
+    if stale_keys:
+        limitations.append(
+            "以下科目最新 XBRL 条目 filed 已超 18 个月（公司可能更换了披露标签，"
+            "本脚本已按最新 filed 自动择优标签，仍请核对原文）：" + ", ".join(sorted(stale_keys))
+        )
 
     limitations.append(
         "季度流量值取时长 70-110 天的条目（含 10-K 披露的 Q4 三个月值）；"

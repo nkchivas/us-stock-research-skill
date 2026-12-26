@@ -176,6 +176,31 @@ class FetchSecFactsTest(unittest.TestCase):
         # 8-K 条目不得进入：所有季度条目 form 均为 10-Q/10-K
         self.assertTrue(all(q["form"] in ("10-Q", "10-K") for q in bundle["facts"]["revenue_q"]))
 
+    def test_period_dedupe_survives_10k_comparative_columns(self):
+        """实测回归（NVDA）：10-K 内多个季度比较列都带 fp=FY，按 (fy,fp) 去重会折叠丢季度。"""
+        # 单个 10-K 申报含三个季度比较列，fy/fp 均为 (2026, FY)
+        entries = [
+            flow_entry("2025-07-28", "2025-10-26", 57e9, 2026, "FY", "2026-12-09", form="10-K", accn="acc-k"),
+            flow_entry("2026-01-26", "2026-04-26", 81.6e9, 2026, "FY", "2026-12-09", form="10-K", accn="acc-k"),
+            flow_entry("2026-04-27", "2026-07-26", 96.2e9, 2026, "FY", "2026-12-09", form="10-K", accn="acc-k"),
+        ]
+        rows = fsf.extract_quarters(entries)
+        self.assertEqual(len(rows), 3)  # 三个季度全部保留
+        self.assertEqual(rows[-1]["end"], "2026-07-26")
+        self.assertEqual(rows[-1]["val"], 96.2e9)
+
+    def test_annual_period_dedupe_uses_report_period(self):
+        """年度比较列带申报文件 fy：按期去重才能取到真实最近两个报告期。"""
+        entries = [
+            # 10-K FY2026 申报：本年度 + 上年比较列，fy 都标 2026
+            flow_entry("2025-01-27", "2026-01-25", 200e9, 2026, "FY", "2026-02-25", form="10-K", accn="acc-k6"),
+            flow_entry("2024-01-29", "2025-01-26", 130e9, 2026, "FY", "2026-02-25", form="10-K", accn="acc-k6"),
+        ]
+        rows = fsf.extract_annuals(entries)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[-1]["end"], "2026-01-25")
+        self.assertEqual(rows[-1]["val"], 200e9)
+
     def test_dedupe_keeps_latest_filed(self):
         bundle, _ = self._run_collect(make_companyfacts())
         q1_2025 = [q for q in bundle["facts"]["revenue_q"] if q["fy"] == 2025 and q["fp"] == "Q1"]
@@ -221,6 +246,35 @@ class FetchSecFactsTest(unittest.TestCase):
         self.assertEqual(bundle["tags_used"]["revenue"], "Revenues")
         self.assertEqual(len(bundle["facts"]["revenue_q"]), 8)
 
+    def test_pick_tag_prefers_fresher_tag(self):
+        """实测回归（NVDA 2022 后弃用旧收入标签）：候选标签并存时取最新 filed 者。"""
+        cf = make_companyfacts()
+        # 模拟旧标签数据停在 2022（真实 NVDA 场景）
+        for node in cf["facts"]["us-gaap"].values():
+            for unit in node.get("units", {}).values():
+                for e in unit:
+                    e["filed"] = "2022-03-18"
+        # 新标签 Revenues 有最新数据
+        fresh = [dict(e, filed="2026-12-09") for e in cf["facts"]["us-gaap"]["RevenueFromContractWithCustomerExcludingAssessedTax"]["units"]["USD"]]
+        cf["facts"]["us-gaap"]["Revenues"] = {"label": "Revenues", "units": {"USD": fresh}}
+        bundle, _ = self._run_collect(cf)
+        self.assertTrue(bundle["ok"])
+        self.assertEqual(bundle["tags_used"]["revenue"], "Revenues")
+        self.assertGreater(len(bundle["facts"]["revenue_q"]), 0)
+
+    def test_stale_data_records_limitation(self):
+        """所有科目最新 filed 超 18 个月时，limitations 必须点名 stale 科目。"""
+        cf = make_companyfacts()
+        for node in cf["facts"]["us-gaap"].values():
+            for unit in node.get("units", {}).values():
+                for e in unit:
+                    e["filed"] = "2023-01-15"
+        bundle, _ = self._run_collect(cf)
+        self.assertTrue(bundle["ok"])
+        joined = " ".join(bundle["limitations"])
+        self.assertIn("超 18 个月", joined)
+        self.assertIn("revenue", joined)
+
     def test_missing_tag_records_limitation(self):
         cf = make_companyfacts()
         cf["facts"]["us-gaap"] = {}  # 删除所有标签
@@ -258,8 +312,10 @@ class FetchSecFactsTest(unittest.TestCase):
         _, m_http = self._run_collect(make_companyfacts())
         first_calls = m_http.call_count
         self.assertGreaterEqual(first_calls, 2)  # tickers + companyfacts
-        # 第二次：缓存命中，tickers 不再请求
-        with mock.patch.object(fsf, "http_get_json", side_effect=lambda *a, **k: (True, make_companyfacts(), "")) as m2:
+        # 第二次：缓存命中，tickers 不再请求（须同样打桩缓存路径，否则受真实 /tmp 缓存环境污染）
+        with mock.patch.object(fsf, "http_get_json", side_effect=lambda *a, **k: (True, make_companyfacts(), "")) as m2, mock.patch.object(
+            fsf, "TICKERS_CACHE_PATH", self.cache_path
+        ):
             fsf.collect_sec_facts(TEST_TICKER)
         self.assertEqual(m2.call_count, 1)  # 仅 companyfacts
 
